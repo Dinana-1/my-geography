@@ -126,6 +126,10 @@
       builderComposition: '题目构成',
       builderTotal: '题目数量：共 %s 题',
       builderTime: '限时：%s 分钟',
+      builderCuratedMixLabel: '题库 %s% / AI %s%',
+      builderCuratedMixNone: '此题库没有精选池，全部由 AI 出题',
+      builderMixHint: '题库 %s 题 + AI %s 题（含 %s 道论述）；题库题复用已审核精选，论述题始终 AI 联网命题。',
+      builderMixHintNone: '此题库未配置精选池，全部由 AI 出题；论述题始终联网命题。',
       builderTimeHint: '作答进度会自动保存；时间到会自动交卷。',
       builderConfirm: '生成并创建存档',
       builderDec: '%s 题量减一',
@@ -240,7 +244,7 @@
       builderWeightsButton: '权重与规范',
       builderScoreAria: '%s 每题分值',
       builderTotalInvalid: '总分必须正好 100 分；当前为 %s 分。',
-      builderKBHint: 'AI 严格依据知识库抽题并标注 reference_ids；生成约需 1–2 分钟。',
+      builderKBHint: '题库题复用已审核精选（必背优先），其余 AI 依知识库新出；论述题始终 AI 联网命题。',
       builderTooMany: '题量偏多：当前共 %s 题，最多 40 题。',
       builderWeightsTitle: '内容权重与出题规范',
       builderWeightsHint: '只影响抽题概率，不改分值或评分。',
@@ -267,8 +271,8 @@
       correctLabel: '正确',
       wrongLabel: '错误',
       progressHintFill: '填写后自动保存；按既定答案本地判分。',
-      builderGeneratingHint: '正在按《人文地理学》题库出题；已审核的精选题目会直接复用，论述题仍联网核验，请稍候。',
-      builderGeneratingHintFmt: '正在按《%s》题库出题：已审核的精选题目会直接复用，论述题仍联网核验，请稍候。',
+      builderGeneratingHint: '正在按题库组卷：题库题复用已审核精选，其余由 AI 新出，论述题联网核验，请稍候。',
+      builderGeneratingHintFmt: '正在按《%s》题库组卷：题库抽题 %s%，其余由 AI 新出，论述题联网核验，请稍候。',
       kbSummaryDynamic: '知识库：%s · %s 条锚点',
       myLibrariesButton: '我的题库',
       myLibrariesTitle: '我的题库',
@@ -340,6 +344,10 @@
       builderComposition: 'Question Mix',
       builderTotal: 'Total questions: %s',
       builderTime: 'Time limit: %s min',
+      builderCuratedMixLabel: 'Bank %s% / AI %s%',
+      builderCuratedMixNone: 'No curated pool in this bank — all questions AI-written.',
+      builderMixHint: '%s bank + %s AI (incl. %s essays); curated items are reused, essays always AI + web.',
+      builderMixHintNone: 'No curated pool in this bank — all questions AI-written; essays always AI + web.',
       builderTimeHint: 'Progress is saved automatically. The paper auto-submits when time runs out.',
       builderConfirm: 'Generate & Save Archive',
       builderDec: 'Decrease %s count',
@@ -454,7 +462,7 @@
       builderWeightsButton: 'Weights & rules',
       builderScoreAria: '%s points each',
       builderTotalInvalid: 'Total must be exactly 100; currently %s.',
-      builderKBHint: 'KB-grounded; marks reference_ids; follows the template. About 1–2 min.',
+      builderKBHint: 'Curated items are reused; the rest are AI-written from the KB; essays always AI + web.',
       builderTooMany: 'Too many questions: %s selected, maximum is 40.',
       builderWeightsTitle: 'Content weights & authoring rules',
       builderWeightsHint: 'Affects selection only, not points or grading.',
@@ -481,8 +489,8 @@
       correctLabel: 'Correct',
       wrongLabel: 'Wrong',
       progressHintFill: 'Answers save automatically; fixed answers are scored locally.',
-      builderGeneratingHint: 'Composing from the Human Geography bank; approved curated questions are reused and the essay is still checked online. Please wait.',
-      builderGeneratingHintFmt: 'Composing from the %s bank: approved curated questions are reused and the essay is still checked online. Please wait.',
+      builderGeneratingHint: 'Composing from the bank: curated items reused, the rest AI-written; essays web-checked. Please wait.',
+      builderGeneratingHintFmt: 'Composing from the %s bank: %s% curated, the rest AI-written; essays web-checked. Please wait.',
       kbSummaryDynamic: 'Knowledge base: %s · %s anchors',
       myLibrariesButton: 'My Libraries',
       myLibrariesTitle: 'My Libraries',
@@ -2279,6 +2287,14 @@
     if (q && q.chapter != null) return tx('chapterTag', String(q.chapter), q.chapter_title || kbChapterTitle(q.chapter) || '');
     return moduleDisplayName(q && q.module);
   }
+  function defaultCuratedRatio(lib) {
+    if (!libraryCuratedCount(lib)) return 0;
+    const meta = (lib && lib.meta) || {};
+    const raw = meta.curatedMixRatio != null ? meta.curatedMixRatio
+      : (meta.curatedMinRatio != null ? meta.curatedMinRatio : 0.5);
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0.5;
+  }
   function defaultBuilderPlan() {
     const meta = HUMAN_KB.meta || {};
     const tpl = meta.template || {};
@@ -2303,6 +2319,7 @@
         reading: Number.isFinite(+pw.reading) ? +pw.reading : 2,
         reference: Number.isFinite(+pw.reference) ? +pw.reference : 1,
       },
+      curatedRatio: defaultCuratedRatio(HUMAN_KB),
     };
   }
   function coerceBuilderPlan(input) {
@@ -2322,6 +2339,9 @@
       for (const p of ['must', 'reading', 'reference']) {
         if (Number.isFinite(+input.priorityWeights[p])) base.priorityWeights[p] = Math.max(0, Math.min(10, +input.priorityWeights[p]));
       }
+    }
+    if (input.curatedRatio != null && Number.isFinite(+input.curatedRatio)) {
+      base.curatedRatio = Math.max(0, Math.min(1, Math.round(+input.curatedRatio * 100) / 100));
     }
     return base;
   }
@@ -3482,7 +3502,8 @@
     if (aiOperationBusy) return;
     aiOperationBusy = true;
     const genLib = libraryById(plan && plan.libraryId) || HUMAN_KB;
-    openAIBusyModal(tx('builderGeneratingTitle'), tx('builderGeneratingHintFmt', libraryShortName(genLib)));
+    const curatedPct = Math.round((Number(plan && plan.curatedRatio) || 0) * 100);
+    openAIBusyModal(tx('builderGeneratingTitle'), tx('builderGeneratingHintFmt', libraryShortName(genLib), curatedPct));
     try {
       const res = await GeoAI.generatePaper(plan);
       if (!res || !res.paper || !Array.isArray(res.paper.questions) || !res.paper.questions.length) {
@@ -3644,7 +3665,7 @@
     addCentered(modal, tx('builderColScore'), 451, 72, { color: '#bdbdbd', shadow: '#303030' });
     addRightLabel(modal, tx('builderColSubtotal'), 752, 72, { color: '#bdbdbd', shadow: '#303030' });
 
-    const rowTops = [90, 121, 152, 183, 214, 245];
+    const rowTops = [88, 118, 148, 178, 208, 238];
     const rows = HGK_TYPE_ORDER.map((key, i) => ({
       key,
       group: key === 'choice' || key === 'judgment' || key === 'fill' ? 'A' : (key === 'term' || key === 'concept' ? 'B' : 'C'),
@@ -3676,18 +3697,25 @@
       subLabels.push(addRightLabel(modal, '', 752, row.top + 6, { color: COL.hint, shadow: COL.hintShadow }));
     });
 
-    const summaryLabel = addCentered(modal, '', 400, 282, { color: COL.white, shadow: COL.whiteShadow });
-    const weightLabel = addCentered(modal, '', 400, 304, { color: COL.hint, shadow: COL.hintShadow });
+    const summaryLabel = addCentered(modal, '', 400, 272, { color: COL.white, shadow: COL.whiteShadow });
+    const weightLabel = addCentered(modal, '', 400, 292, { color: COL.hint, shadow: COL.hintShadow });
+    const hasCuratedPool = libraryCuratedCount(lib) > 0;
+    const mixSlider = addSlider(modal, {
+      x: 40, y: 310, w: 348, h: 38, min: 0, max: 100, step: 5,
+      get: () => Math.round((Number(draft.curatedRatio) || 0) * 100),
+      set: v => { draft.curatedRatio = Math.round(v) / 100; },
+      label: v => hasCuratedPool ? tx('builderCuratedMixLabel', v, 100 - v) : tx('builderCuratedMixNone'),
+    });
     const slider = addSlider(modal, {
-      x: 40, y: 326, w: 720, h: 38, min: 5, max: 240, step: 5,
+      x: 412, y: 310, w: 348, h: 38, min: 5, max: 240, step: 5,
       get: () => draft.timeLimit,
       set: v => { draft.timeLimit = v; },
       label: v => tx('builderTime', v),
     });
-    const hintLabel = addCentered(modal, tx('builderKBHint'), 400, 368, { color: COL.hint, shadow: COL.hintShadow });
+    const hintLabel = addCentered(modal, tx('builderKBHint'), 400, 350, { color: COL.hint, shadow: COL.hintShadow });
 
     const resetBtn = addButton(modal, {
-      x: 24, y: 390, w: 150, h: 38, text: tx('builderResetTemplate'),
+      x: 24, y: 374, w: 150, h: 38, text: tx('builderResetTemplate'),
       onClick: () => {
         const d = defaultBuilderPlan();
         draft.typeCounts = { ...d.typeCounts };
@@ -3695,22 +3723,24 @@
         draft.chapterWeights = d.chapterWeights.slice();
         draft.priorityWeights = { ...d.priorityWeights };
         draft.timeLimit = d.timeLimit;
+        draft.curatedRatio = d.curatedRatio;
         for (const t of HGK_TYPE_ORDER) scoreInputs[HGK_TYPE_ORDER.indexOf(t)].value = fmtScore(draft.perScore[t]);
         slider.setValue(draft.timeLimit);
+        mixSlider.setValue(Math.round(draft.curatedRatio * 100));
         refresh();
       },
     });
     const weightsBtn = addButton(modal, {
-      x: 180, y: 390, w: 150, h: 38, text: tx('builderWeightsButton'),
+      x: 180, y: 374, w: 150, h: 38, text: tx('builderWeightsButton'),
       onClick: () => openWeightsModal(draft),
     });
     weightsBtn.dataset.action = 'builder-weights';
     resetBtn.dataset.action = 'builder-reset';
     addButton(modal, {
-      x: 336, y: 390, w: 130, h: 38, text: t('gui.cancel'), onClick: closeModal,
+      x: 336, y: 374, w: 130, h: 38, text: t('gui.cancel'), onClick: closeModal,
     }).dataset.action = 'builder-cancel';
     const confirmBtn = addButton(modal, {
-      x: 472, y: 390, w: 292, h: 38, text: tx('builderConfirm'),
+      x: 472, y: 374, w: 292, h: 38, text: tx('builderConfirm'),
       onClick: () => {
         if (confirmBtn.disabled || aiOperationBusy) return;
         const totalTenths = HGK_TYPE_ORDER.reduce((s, t) => s + draft.typeCounts[t] * Math.round(draft.perScore[t] * 10), 0);
@@ -3725,6 +3755,7 @@
           timeLimit: draft.timeLimit,
           chapterWeights: draft.chapterWeights.slice(),
           priorityWeights: { ...draft.priorityWeights },
+          curatedRatio: draft.curatedRatio,
         };
         state.lastPlan = plan;
         closeModal();
@@ -3757,7 +3788,7 @@
       const scoreValid = totalTenths === 1000;
       const countValid = totalCount >= 1 && totalCount <= MAX_TOTAL_QUESTIONS;
       const summary = tx('builderGroupSummary', fmtScore(groupTenths.A / 10), fmtScore(groupTenths.B / 10), fmtScore(groupTenths.C / 10), fmtScore(total));
-      repaintCentered(summaryLabel, summary, 400, 282,
+      repaintCentered(summaryLabel, summary, 400, 272,
         scoreValid && countValid ? { color: '#9df5a0', shadow: '#173c19' } : { color: '#ff9a9a', shadow: '#4a1515' });
       const libChapters = (HUMAN_KB.meta && HUMAN_KB.meta.chapters) || [];
       const keyChapters = (HUMAN_KB.meta && Array.isArray(HUMAN_KB.meta.keyChapters) && HUMAN_KB.meta.keyChapters.length)
@@ -3766,13 +3797,21 @@
       const ow = libChapters.filter(c => !keyChapters.includes(Number(c.chapter))).map(c => draft.chapterWeights[libChapters.findIndex(x => Number(x.chapter) === Number(c.chapter))]).filter(v => v != null);
       const range = arr => { if (!arr.length) return '—'; const mn = Math.min(...arr), mx = Math.max(...arr); return mn === mx ? fmtScore(mn) : (fmtScore(mn) + '–' + fmtScore(mx)); };
       const ws = tx('builderWeightSummary', range(kw), range(ow), fmtScore(draft.priorityWeights.must), fmtScore(draft.priorityWeights.reading), fmtScore(draft.priorityWeights.reference));
-      repaintCentered(weightLabel, ws, 400, 304, { color: COL.hint, shadow: COL.hintShadow });
+      repaintCentered(weightLabel, ws, 400, 292, { color: COL.hint, shadow: COL.hintShadow });
+      // Repaint the mix slider so its label reflects the current type counts
+      // while the draft value itself stays unchanged.
+      mixSlider.setValue(Math.round((Number(draft.curatedRatio) || 0) * 100));
       confirmBtn.disabled = !scoreValid || !countValid || aiOperationBusy;
       attachButtonLabel(confirmBtn, tx('builderConfirm'), confirmBtn.disabled ? { color: COL.disabled, shadow: COL.disabledShadow } : {});
       confirmBtn.setAttribute('aria-label', tx('builderConfirm'));
-      if (!scoreValid) repaintCentered(hintLabel, tx('builderTotalInvalid', fmtScore(total)), 400, 368, { color: '#ff9a9a', shadow: '#4a1515' });
-      else if (totalCount > MAX_TOTAL_QUESTIONS) repaintCentered(hintLabel, tx('builderTooMany', totalCount), 400, 368, { color: '#ff9a9a', shadow: '#4a1515' });
-      else repaintCentered(hintLabel, tx('builderKBHint'), 400, 368, { color: COL.hint, shadow: COL.hintShadow });
+      const nonEssayCount = HGK_TYPE_ORDER.filter(t => t !== 'essay').reduce((s, t) => s + (draft.typeCounts[t] || 0), 0);
+      const bankCount = hasCuratedPool ? Math.round(nonEssayCount * (Number(draft.curatedRatio) || 0)) : 0;
+      const mixHint = hasCuratedPool
+        ? tx('builderMixHint', bankCount, totalCount - bankCount, draft.typeCounts.essay || 0)
+        : tx('builderMixHintNone');
+      if (!scoreValid) repaintCentered(hintLabel, tx('builderTotalInvalid', fmtScore(total)), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
+      else if (totalCount > MAX_TOTAL_QUESTIONS) repaintCentered(hintLabel, tx('builderTooMany', totalCount), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
+      else repaintCentered(hintLabel, mixHint, 400, 350, { color: COL.hint, shadow: COL.hintShadow });
     }
     refresh();
     modal.addEventListener('keydown', e => {

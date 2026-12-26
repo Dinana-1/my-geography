@@ -17,7 +17,7 @@ const TOKEN_FILE = path.join(HERE, 'token.txt');
 const TOKEN = fs.readFileSync(TOKEN_FILE, 'utf8').trim();
 const PORT_START = Number(process.env.MY_GEO_AI_PORT || 17890);
 const PORT_COUNT = 10;
-const PLUGIN_VERSION = '2.9.0';
+const PLUGIN_VERSION = '2.10.0';
 const AI_MAX_BODY = 40 * 1024 * 1024;
 
 const LIB_ROOT = path.join(APP_ROOT, 'knowledge', 'libraries');
@@ -288,6 +288,11 @@ function inspectLibraryFolder(folder, dir) {
   };
   const mustMinRatio = Math.round(clampNum(manifest.mustMinRatio, 0, 1, 0) * 1000) / 1000;
   const curatedMinRatio = Math.round(clampNum(manifest.curatedMinRatio, 0, 1, 0) * 1000) / 1000;
+  // v2.10.0: default share of non-essay slots drawn from the approved
+  // curated pool. curatedMinRatio is kept as the legacy fallback name.
+  const curatedMixRatio = Math.round(clampNum(
+    manifest.curatedMixRatio != null ? manifest.curatedMixRatio : curatedMinRatio,
+    0, 1, 0.5) * 1000) / 1000;
   let curatedQuestions = [];
   let curatedPool = null;
   if (manifest.curatedPoolFile) {
@@ -331,6 +336,7 @@ function inspectLibraryFolder(folder, dir) {
           version: String(rawPool.version || ''),
           count: curatedQuestions.length,
           minRatio: curatedMinRatio,
+          defaultRatio: curatedMixRatio,
           file: String(manifest.curatedPoolFile),
         };
       } else {
@@ -358,7 +364,7 @@ function inspectLibraryFolder(folder, dir) {
     priorities: priorityCounts(entries),
     entriesByChapter: Object.fromEntries(chapters.map(c => [String(c.chapter), c.entryCount])),
     chapters, keyChapters, otherChapters,
-    template, priorityWeights, mustMinRatio, curatedMinRatio,
+    template, priorityWeights, mustMinRatio, curatedMinRatio, curatedMixRatio,
     curatedPool,
     essayReferenceChapters,
     essayThemes,
@@ -376,7 +382,7 @@ function inspectLibraryFolder(folder, dir) {
     source: meta.source, valid, errors, warnings, isDefault: manifest.default === true || folder === 'human-geography' || id === DEFAULT_LIBRARY_ID,
     manifestFile: manifestName, entries, byId, byChapter, chapterIndex: new Map(chapters.map((c, i) => [c.chapter, i])),
     chapters, chapterTitles: Object.fromEntries(chapters.map(c => [String(c.chapter), c.title])),
-    priorities: meta.priorities, template, priorityWeights, mustMinRatio, curatedMinRatio,
+    priorities: meta.priorities, template, priorityWeights, mustMinRatio, curatedMinRatio, curatedMixRatio,
     curatedQuestions, curatedPool, essayReferenceChapters, essayThemes,
     templateId: String(manifest.templateId || id), typeLabels,
     principlesText: principlesDoc ? principlesDoc.text : '', templateText: templateDoc ? templateDoc.text : '', scopeText: scopeDoc ? scopeDoc.text : '',
@@ -548,9 +554,15 @@ function normalizePlan(body, library) {
   }
   if (totalCount < 1) throw new ApiError(400, 'BAD_PLAN', '至少要生成 1 道题');
   if (totalCount > MAX_TOTAL_QUESTIONS) throw new ApiError(400, 'BAD_PLAN', `题量偏多：当前共 ${totalCount} 题，最多 ${MAX_TOTAL_QUESTIONS} 题`);
-  if (totalTenths !== 1000) {
+  // Internal partial plans are used by the v2.10.0 mixed generation flow:
+  // curated pool questions cover part of the paper, and the AI only writes the
+  // remaining slots. A partial plan's score is below 100; the merged paper is
+  // still exactly 100 because the two parts complement each other.
+  const partial = !!(body && body._partial);
+  if (totalTenths !== 1000 && !partial) {
     throw new ApiError(400, 'BAD_PLAN', `整套题总分必须正好是 100 分（当前 ${fmt1(totalTenths / 10)} 分）`);
   }
+  if (partial && totalTenths < 10) throw new ApiError(400, 'BAD_PLAN', '题目分值合计必须大于 0');
   const timeLimit = clampInt(body && body.timeLimit, 5, 240, tpl.timeLimit || 120);
 
   const chapterWeights = [];
@@ -572,8 +584,16 @@ function normalizePlan(body, library) {
   if (typeCounts.fill > 0 && priorityWeights.must <= 0) throw new ApiError(400, 'BAD_PLAN', '有填空题时 must 优先级权重不能为 0');
   const rawMustMin = body && body.mustMinRatio != null ? body.mustMinRatio : (library.mustMinRatio != null ? library.mustMinRatio : 0);
   const mustMinRatio = Math.round(clampNum(rawMustMin, 0, 1, 0) * 1000) / 1000;
-  const rawCuratedMin = body && body.curatedMinRatio != null ? body.curatedMinRatio : (library.curatedMinRatio != null ? library.curatedMinRatio : 0.5);
-  const curatedMinRatio = Math.round(clampNum(rawCuratedMin, 0, 1, 0.5) * 1000) / 1000;
+  // curatedRatio = requested share of NON-ESSAY questions taken from the
+  // approved curated pool (0 = all AI, 0.5 = half/half, 1 = all from pool).
+  // curatedMinRatio is accepted as a legacy alias from older UI versions.
+  const fallbackCurated = library.curatedMixRatio != null
+    ? library.curatedMixRatio
+    : (library.curatedMinRatio != null ? library.curatedMinRatio : 0.5);
+  const rawCurated = body && body.curatedRatio != null
+    ? body.curatedRatio
+    : (body && body.curatedMinRatio != null ? body.curatedMinRatio : fallbackCurated);
+  const curatedRatio = Math.round(clampNum(rawCurated, 0, 1, 0.5) * 1000) / 1000;
   const availableThemes = (library.essayThemes || []).length;
   if (typeCounts.essay > 0 && availableThemes < typeCounts.essay) {
     throw new ApiError(400, 'BAD_PLAN', `题库《${library.title}》只配置了 ${availableThemes} 个论述主题，最多出 ${availableThemes} 道论述题${availableThemes ? '' : '；请在 manifest.json 的 essayThemes 中补充主题'}`);
@@ -588,9 +608,9 @@ function normalizePlan(body, library) {
     chapterNumbers: libChapters.map(c => c.chapter),
     typeCounts, perScore, timeLimit, chapterWeights, priorityWeights,
     mustMinRatio,
-    curatedMinRatio,
+    curatedRatio, curatedMinRatio: curatedRatio,
     excludeAnchorIds: Array.isArray(body && body.excludeAnchorIds) ? body.excludeAnchorIds.map(String) : [],
-    totalCount, totalScore: 100,
+    totalCount, totalScore: round1(totalTenths / 10), partial,
     type_allocation: allocation,
     chapter_weights: chapterWeights.slice(),
     priority_weights: { ...priorityWeights },
@@ -805,13 +825,16 @@ function buildGenerationUser(plan, slide, library, webResearch) {
     ? ['', '【本库题组模板原文（用户提供；示例数字如与本次组卷参数不同，以本次参数为准）】', library.templateText.trim()]
     : [];
 
+  const partNotice = plan.partial
+    ? `本次只生成整套 100 分题组中尚未由题库提供的部分（共 ${plan.totalCount} 题、${fmt1(plan.totalScore)} 分）；其余题目已由已审核的题库题提供，最终合并后整套仍为 100 分。`
+    : '';
   return [
-    `请严格按照题库《${library.title}》自带的出题原则与题组模板，以及下面的具体参数，生成一套满分 100 分的《${shortTitle}》题组。`,
+    `请严格按照题库《${library.title}》自带的出题原则与题组模板，以及下面的具体参数，生成一套满分 ${fmt1(plan.totalScore)} 分的《${shortTitle}》题组。${partNotice ? ' ' + partNotice : ''}`,
     ...principlesBlock,
     ...templateBlock,
     '',
     '【本次组卷参数】',
-    `题组名：${shortTitle}题组；建议用时：${plan.timeLimit} 分钟；总分：100 分（允许小数点后 1 位给分）。`,
+    `题组名：${shortTitle}题组；建议用时：${plan.timeLimit} 分钟；本部分总分：${fmt1(plan.totalScore)} 分（允许小数点后 1 位给分）。`,
     `题型与配分：${allocationLines}。`,
     `A 类（${groupTitles.A}）合计 ${fmt1(groupScores.A)} 分；B 类（${groupTitles.B}）合计 ${fmt1(groupScores.B)} 分；C 类（${groupTitles.C}）合计 ${fmt1(groupScores.C)} 分。`,
     `章节权重（按章节号）：${cw}。`,
@@ -955,6 +978,7 @@ function validateGeneratedPaper(raw, plan, slide, library) {
     const chapter = primary.chapter;
     const q = {
       question_id: 'HGQ-' + String(plan.seed || 0).slice(-6) + '-' + String(i + 1).padStart(2, '0'),
+      question_source: 'ai',
       type,
       chapter,
       chapter_title: kb.chapterTitles[String(chapter)] || '',
@@ -1023,7 +1047,7 @@ function validateGeneratedPaper(raw, plan, slide, library) {
   }
   const defaultTitle = `${library.shortTitle || library.title}题组`;
   const title = String(source.title || defaultTitle).trim().slice(0, 80) || defaultTitle;
-  return { title, totalPoints: 100, questions };
+  return { title, totalPoints: plan.totalScore != null ? plan.totalScore : 100, questions };
 }
 
 /* ------------------------------- grading -------------------------------- */
@@ -1095,6 +1119,109 @@ function safeStaticPath(pathname) {
   const abs = path.resolve(APP_ROOT, rel);
   if (abs !== APP_ROOT && !abs.startsWith(APP_ROOT + path.sep)) return null;
   return abs;
+}
+
+/* ---------------------- curated pool mixing (v2.10.0) ------------------- */
+// Pick `targetCount` approved questions for the non-essay slots. The remainder
+// of the paper is generated live by the AI. Per-type quotas follow the
+// requested type counts (largest-deficit method), and within each type we
+// prefer `must` items first so the combined paper still satisfies the
+// library's mustMinRatio floor; chapters/priorities still steer the weighted
+// draw through curatedMixWeightedOrder.
+function curatedMixWeightedOrder(questions, plan, rng, library) {
+  return questions.map(q => {
+    const ci = library.chapterIndex.has(q.chapter) ? library.chapterIndex.get(q.chapter) : -1;
+    const cw = ci >= 0 ? Number(plan.chapterWeights[ci] || 0) : 0;
+    const pw = Number(plan.priorityWeights[q.primary_priority] || 0);
+    const w = cw * pw;
+    return { q, w, key: w > 0 ? Math.pow(Math.max(rng(), 1e-12), 1 / w) : -1 };
+  }).filter(x => x.w > 0).sort((a, b) => b.key - a.key).map(x => x.q);
+}
+
+function selectCuratedMixForPlan(plan, library, rng, requestedTarget) {
+  const pool = Array.isArray(library.curatedQuestions) ? library.curatedQuestions : [];
+  if (!pool.length) return null;
+  const neTypes = TYPE_ORDER.filter(t => t !== 'essay');
+  const nonEssayCount = neTypes.reduce((s, t) => s + (plan.typeCounts[t] || 0), 0);
+  const requestedCount = Math.max(0, Math.min(nonEssayCount, Math.round(Number(requestedTarget) || 0)));
+  if (requestedCount <= 0) return null;
+  const chapterOn = q => {
+    const ci = library.chapterIndex.has(q.chapter) ? library.chapterIndex.get(q.chapter) : -1;
+    return ci >= 0 && Number(plan.chapterWeights[ci] || 0) > 0;
+  };
+  const priorityOn = q => Number(plan.priorityWeights[q.primary_priority] || 0) > 0;
+  const elig = {};
+  const caps = {};
+  for (const t of neTypes) {
+    elig[t] = pool.filter(q => q.type === t && chapterOn(q) && priorityOn(q));
+    caps[t] = Math.min(Number(plan.typeCounts[t] || 0), elig[t].length);
+  }
+  const capacity = neTypes.reduce((s, t) => s + caps[t], 0);
+  if (capacity <= 0) return null;
+  const target = Math.min(requestedCount, capacity);
+
+  // Allocate by the requested type-count mix without exceeding pool capacity
+  // or the requested count for any type.
+  const alloc = {};
+  for (const t of neTypes) alloc[t] = 0;
+  for (let step = 0; step < target; step++) {
+    let best = null;
+    let bestDeficit = -Infinity;
+    for (const t of neTypes) {
+      if (alloc[t] >= caps[t]) continue;
+      const desired = nonEssayCount > 0 ? ((plan.typeCounts[t] || 0) * target) / nonEssayCount : 0;
+      const deficit = desired - alloc[t];
+      if (deficit > bestDeficit + 1e-9) { best = t; bestDeficit = deficit; }
+      else if (best && Math.abs(deficit - bestDeficit) <= 1e-9 && rng() < 0.5) { bestDeficit = deficit; }
+    }
+    if (!best) break;
+    alloc[best]++;
+  }
+
+  const selected = [];
+  const usedPrimary = new Set();
+  for (const t of neTypes) {
+    const need = alloc[t];
+    if (!need) continue;
+    const list = elig[t];
+    const must = curatedMixWeightedOrder(list.filter(q => q.primary_priority === 'must'), plan, rng, library);
+    const non = curatedMixWeightedOrder(list.filter(q => q.primary_priority !== 'must'), plan, rng, library);
+    const chosen = [];
+    const take = candidates => {
+      for (const q of candidates) {
+        if (chosen.length >= need) break;
+        const aid = Array.isArray(q.reference_ids) ? q.reference_ids[0] : '';
+        if (!aid || usedPrimary.has(aid)) continue;
+        usedPrimary.add(aid);
+        chosen.push(q);
+      }
+    };
+    take(must);
+    if (chosen.length < need) take(non);
+    selected.push(...chosen);
+  }
+  if (!selected.length) return null;
+
+  const anchorIds = new Set();
+  for (const q of selected) if (q.reference_ids && q.reference_ids[0]) anchorIds.add(q.reference_ids[0]);
+  const mustCount = selected.filter(q => q.primary_priority === 'must').length;
+  const mustScore = Math.round(selected
+    .filter(q => q.primary_priority === 'must')
+    .reduce((s, q) => s + Number(plan.perScore[q.type] || 0), 0) * 10) / 10;
+  const nonEssayTenths = neTypes.reduce((s, t) => s + (plan.typeCounts[t] || 0) * Math.round(Number(plan.perScore[t] || 0) * 10), 0);
+  const mustRatio = Number(plan.mustMinRatio || 0);
+  return {
+    questions: selected,
+    anchorIds,
+    poolId: library.curatedPool ? library.curatedPool.id : '',
+    mustCount,
+    mustScore,
+    quotaCount: mustRatio > 0 ? Math.min(nonEssayCount, Math.ceil((plan.totalCount || 0) * mustRatio)) : 0,
+    quotaScore: mustRatio > 0 ? Math.ceil(nonEssayTenths * mustRatio) / 10 : 0,
+    requestedCount,
+    targetCount: requestedCount,
+    actualCount: selected.length,
+  };
 }
 
 /** Start the actual bridge and return the HTTP server + chosen port. */
@@ -1271,7 +1398,7 @@ async function createBridge(ctx) {
 
   function selectCuratedForPlan(plan, library, rng) {
     const pool = Array.isArray(library.curatedQuestions) ? library.curatedQuestions : [];
-    if (!pool.length || !(Number(plan.curatedMinRatio) > 0)) return null;
+    if (!pool.length || !(Number(plan.curatedRatio) > 0)) return null;
     const neTypes = TYPE_ORDER.filter(t => t !== 'essay');
     const neCount = neTypes.reduce((s, t) => s + (plan.typeCounts[t] || 0), 0);
     if (neCount <= 0) return null;
@@ -1350,23 +1477,33 @@ async function createBridge(ctx) {
   function buildCuratedPaperResponse(plan, library, pick, sub) {
     const curatedQuestions = pick.questions.map(q => ({
       ...q,
+      question_source: 'curated',
       score: plan.perScore[q.type],
       points: plan.perScore[q.type],
     }));
-    const essayQuestions = sub && sub.paper && Array.isArray(sub.paper.questions)
+    const aiQuestions = sub && sub.paper && Array.isArray(sub.paper.questions)
       ? sub.paper.questions.map(q => ({
           ...q,
-          score: plan.perScore.essay,
-          points: plan.perScore.essay,
+          question_source: 'ai',
+          score: plan.perScore[q.type],
+          points: plan.perScore[q.type],
         }))
       : [];
-    const questions = [...curatedQuestions, ...essayQuestions];
+    const typeOrder = new Map(TYPE_ORDER.map((t, i) => [t, i]));
+    const questions = [...curatedQuestions, ...aiQuestions]
+      .sort((a, b) => (typeOrder.get(a.type) ?? 99) - (typeOrder.get(b.type) ?? 99));
     const nonEssayQuestions = questions.filter(q => q.type !== 'essay');
     const mustQuestions = nonEssayQuestions.filter(q => q.primary_priority === 'must');
+    const essayQuestions = aiQuestions.filter(q => q.type === 'essay');
+    const aiNonEssayQuestions = aiQuestions.filter(q => q.type !== 'essay');
     const nonEssayScore = nonEssayQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0);
     const mustScore = mustQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0);
     const share = (a, b) => (b > 0 ? Math.round((a / b) * 1000) / 10 : 0);
     const title = (sub && sub.paper && sub.paper.title) || `${library.shortTitle || library.title}题组`;
+    const quotaCount = pick.quotaCount != null ? pick.quotaCount
+      : (plan.mustMinRatio > 0 ? Math.min(nonEssayQuestions.length, Math.ceil(questions.length * plan.mustMinRatio)) : 0);
+    const quotaScore = pick.quotaScore != null ? pick.quotaScore
+      : (plan.mustMinRatio > 0 ? Math.ceil(nonEssayScore * plan.mustMinRatio * 10) / 10 : 0);
     return {
       paper: { title, totalPoints: 100, questions },
       library: { id: library.id, title: library.title, shortTitle: library.shortTitle, version: library.version, folder: library.folder },
@@ -1378,8 +1515,8 @@ async function createBridge(ctx) {
         direct_core_mode: true,
         must_min_ratio: plan.mustMinRatio,
         must_quota: {
-          ratio: plan.mustMinRatio, count: pick.quotaCount, score: pick.quotaScore,
-          designatedCount: pick.mustCount, designatedScore: pick.mustScore,
+          ratio: plan.mustMinRatio, count: quotaCount, score: quotaScore,
+          designatedCount: mustQuestions.length, designatedScore: mustScore,
         },
         priority_share: {
           must_count: mustQuestions.length, non_essay_count: nonEssayQuestions.length,
@@ -1398,10 +1535,15 @@ async function createBridge(ctx) {
         curated_reuse: {
           pool_id: pick.poolId || (library.curatedPool ? library.curatedPool.id : ''),
           pool_count: (library.curatedQuestions || []).length,
-          min_ratio: plan.curatedMinRatio,
+          ratio: plan.curatedRatio,
+          requested_ratio: plan.curatedRatio,
+          min_ratio: plan.curatedRatio,
+          target_count: pick.targetCount != null ? pick.targetCount : curatedQuestions.length,
           used_count: curatedQuestions.length,
           non_essay_count: nonEssayQuestions.length,
           used_ratio: share(curatedQuestions.length, nonEssayQuestions.length),
+          ai_non_essay_count: aiNonEssayQuestions.length,
+          ai_count: aiQuestions.length,
           candidate_ids: curatedQuestions.map(q => q.candidate_id || q.question_id),
           essay_generated_count: essayQuestions.length,
         },
@@ -1412,8 +1554,9 @@ async function createBridge(ctx) {
           priority: q.primary_priority,
           anchor_ids: q.reference_ids,
           theme: q.theme_title || undefined,
-          curated: q.type !== 'essay',
-          candidate_id: q.type !== 'essay' ? (q.candidate_id || undefined) : undefined,
+          source: q.question_source,
+          curated: q.question_source === 'curated',
+          candidate_id: q.question_source === 'curated' ? (q.candidate_id || undefined) : undefined,
         })),
       },
     };
@@ -1441,23 +1584,43 @@ async function createBridge(ctx) {
       }
       themePool = picked;
     }
-    if (!(body && body._skipCurated) && Array.isArray(library.curatedQuestions) && library.curatedQuestions.length) {
-      const curatedPick = selectCuratedForPlan(plan, library, rng);
+    if (!(body && body._skipCurated) && Array.isArray(library.curatedQuestions) && library.curatedQuestions.length && plan.curatedRatio > 0) {
+      const nonEssayCount = TYPE_ORDER.filter(t => t !== 'essay').reduce((s, t) => s + (plan.typeCounts[t] || 0), 0);
+      const requestedCurated = Math.min(nonEssayCount, Math.round(nonEssayCount * plan.curatedRatio));
+      let curatedPick = null;
+      if (requestedCurated >= nonEssayCount && nonEssayCount > 0) {
+        // 100% pool-backed non-essay portion keeps the historic full-pool path.
+        curatedPick = selectCuratedForPlan(plan, library, rng)
+          || selectCuratedMixForPlan(plan, library, rng, requestedCurated);
+      } else if (requestedCurated > 0) {
+        curatedPick = selectCuratedMixForPlan(plan, library, rng, requestedCurated);
+      }
       if (curatedPick) {
+        const curatedByType = {};
+        for (const q of curatedPick.questions) curatedByType[q.type] = (curatedByType[q.type] || 0) + 1;
+        const remainingCounts = {};
+        for (const t of TYPE_ORDER) remainingCounts[t] = (plan.typeCounts[t] || 0) - (curatedByType[t] || 0);
+        const remainingTenths = TYPE_ORDER.reduce((s, t) => s + remainingCounts[t] * Math.round(plan.perScore[t] * 10), 0);
+        const remainingCount = TYPE_ORDER.reduce((s, t) => s + remainingCounts[t], 0);
         let sub = null;
-        if (plan.typeCounts.essay > 0) {
-          const essayTotal = Math.round((100 / plan.typeCounts.essay) * 10) / 10;
+        if (remainingCount > 0) {
+          const remainingNonEssay = TYPE_ORDER.filter(t => t !== 'essay').reduce((s, t) => s + remainingCounts[t], 0);
           const subBody = {
             libraryId: library.id,
-            typeCounts: { choice: 0, judgment: 0, fill: 0, term: 0, concept: 0, essay: plan.typeCounts.essay },
-            perScore: { choice: 1.5, judgment: 1.5, fill: 1.5, term: 5, concept: 5, essay: essayTotal },
+            typeCounts: remainingCounts,
+            perScore: { ...plan.perScore },
             timeLimit: plan.timeLimit,
-            chapterWeights: plan.chapter_weights,
-            priorityWeights: plan.priority_weights,
-            mustMinRatio: 0,
+            chapterWeights: plan.chapter_weights.slice(),
+            priorityWeights: { ...plan.priority_weights },
+            // The combined paper still needs the library's must floor. The AI
+            // part carries the same floor over its remaining non-essay slots,
+            // while curated picks are intentionally must-heavy as well.
+            mustMinRatio: remainingNonEssay > 0 ? plan.mustMinRatio : 0,
+            curatedRatio: 0,
             essayThemeIds: Array.isArray(body && body.essayThemeIds) ? body.essayThemeIds : undefined,
-            excludeAnchorIds: Array.from(curatedPick.anchorIds),
+            excludeAnchorIds: Array.from(new Set([...(plan.excludeAnchorIds || []), ...curatedPick.anchorIds])),
             _skipCurated: true,
+            _partial: remainingTenths !== 1000,
           };
           sub = await generatePaper(subBody);
         }
@@ -1532,7 +1695,7 @@ async function createBridge(ctx) {
         chapter_weights: plan.chapter_weights,
         chapter_numbers: plan.chapterNumbers,
         priority_weights: plan.priority_weights,
-        totalScore: 100, timeLimit: plan.timeLimit,
+        totalScore: plan.totalScore != null ? plan.totalScore : 100, timeLimit: plan.timeLimit,
         web_research: webResearch.map(r => ({ theme: r.title, query: r.query, via: r.via || null, sources: r.sources })),
         slot_plan: slide.slots.map(s => ({
           type: s.type, score: s.score, chapter: s.anchor ? s.anchor.chapter : undefined,
@@ -1540,6 +1703,8 @@ async function createBridge(ctx) {
           anchor_ids: s.anchor ? [s.anchor.id] : s.anchorIds,
           fill_candidates: s.fillCandidates,
           theme: s.theme ? s.theme.title : undefined,
+          source: 'ai',
+          curated: false,
         })),
       },
     };
@@ -1784,3 +1949,11 @@ export function apply(ctx) {
     return () => { disposed = true; if (server) { try { server.close(); } catch (_) {} server = null; } };
   });
 }
+
+// Pure helpers exposed for local regression tests (no runtime effect for DSH).
+export const __test = {
+  loadLibraries,
+  normalizePlan,
+  createSlide,
+  selectCuratedMixForPlan,
+};

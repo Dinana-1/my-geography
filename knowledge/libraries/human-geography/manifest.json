@@ -198,6 +198,7 @@
   "mustMinRatio": 0.75,
   "curatedPoolFile": "curated_pool.json",
   "curatedMinRatio": 0.5,
+  "curatedMixRatio": 0.5,
   "chapterGroupWeights": {
     "key": 3,
     "other": 1

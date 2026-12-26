@@ -97,10 +97,10 @@ knowledge/libraries/<folder>/
 人文地理学题库现在带 **用户已确认的精选池**：`curated_pool.json`（130 道非论述题，来自 2026-12-26 用户确认的 5 套候选稿 v2）。要启用它：
 
 1. 把通过审题的题目 JSON 放在题库文件夹里，**扩展名必须是 `.json`，不要用 `.jsonl`**（加载器会递归扫描所有 `*.jsonl` 作为知识锚点，放错会污染锚点库）；
-2. 在 `manifest.json` 写入 `"curatedPoolFile": "curated_pool.json"`，可选 `"curatedMinRatio": 0.5`（至少要有一半非论述题来自精选池，默认 0.5）；
+2. 在 `manifest.json` 写入 `"curatedPoolFile": "curated_pool.json"`，可选 `"curatedMixRatio": 0.5`（非论述题默认从精选池抽的比例，0–1；未写时回退读旧字段 `curatedMinRatio`，再默认 0.5）；
 3. 题目 JSON 结构参考：`{ "id": "...", "counts": {...}, "questions": [ ... ] }`，每题至少有 `candidate_id`、`question_id`、`type`、`stem`、`reference_ids`、`primary_priority`、`score`，以及题型对应的 `options`/`answer`/`blanks`/`gradingCriteria`；`reference_ids` 必须都能在本库锚点中找到。
 
-当前行为（v2.4.0，人文地理默认模板）：**只要精选池按章节权重等筛选后够覆盖本次非论述题请求**，全部非论述题（26/26）直接从池里按题型、章节权重和 `mustMinRatio` 抽；只有论述题仍现场联网生成。`generation.curated_reuse` 会写 `used_count`/`used_ratio`/`candidate_ids`，`slot_plan` 的 `curated:true` 标记来源；`/api/libraries` 的 `curatedCount`、`meta.curatedPool` 供「我的题库」显示“精选 130 题”。若章节权重等设置使库存不足，当前回退整卷现场生成。
+当前行为（v2.10.0，人文地理默认模板）：`/api/generate-paper` 的 `curatedRatio`（0–1；未传时用 manifest 的 `curatedMixRatio`，默认 **0.5**）控制非论述题中精选池题的比例；生成器界面有 `题库 X% / AI Y%` 滑块（默认 50/50，步进 5%），0% 全部 AI 出题、100% 全部来自精选池（若库存不足则退到部分抽取 + AI 补齐）。题库题按题型配额、章节/优先级权重抽取并优先 `must`；剩余非论述题由 AI 按知识库现场生成后合并，整卷仍校验题型/配分与 `mustMinRatio=0.75`；论述题始终由 AI 联网命题。`generation.curated_reuse` 会写 `ratio`/`target_count`/`used_count`/`used_ratio`/`ai_non_essay_count`/`ai_count`/`candidate_ids`，`slot_plan` 的 `curated:true` 标记来源；`/api/libraries` 的 `curatedCount`、`meta.curatedPool`、`meta.curatedMixRatio` 供「我的题库」/组卷界面使用。
 
 人工筛选 v2 稿里的“作答提示：可从 N 个方面作答”不写入题目字段，由前端按 `gradingCriteria.length` 即时计算；评分要点按方面归并，N 就是方面数。
 
