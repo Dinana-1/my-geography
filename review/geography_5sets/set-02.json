@@ -1,0 +1,1226 @@
+{
+  "ok": true,
+  "paper": {
+    "title": "人文地理学题组",
+    "totalPoints": 100,
+    "questions": [
+      {
+        "question_id": "HGQ-362993-01",
+        "type": "choice",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口转变理论与模式",
+        "stem": "在人口转变五阶段模式中，死亡率先于出生率下降、人口增长逐渐加速的阶段是（ ）。",
+        "question": "在人口转变五阶段模式中，死亡率先于出生率下降、人口增长逐渐加速的阶段是（ ）。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-02-007"
+        ],
+        "primary_priority": "must",
+        "explain": "早期扩张阶段（EE）的特征是死亡率先于出生率下降，人口增长逐渐加速。",
+        "requirements": "",
+        "options": [
+          "高位静止阶段",
+          "早期扩张阶段",
+          "后期扩张阶段",
+          "低位静止阶段"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-362993-02",
+        "type": "choice",
+        "chapter": 2,
+        "chapter_title": "研究主题和核心理论",
+        "topic": "人地关系的主要理论",
+        "stem": "认为技术进步是文化发展的主要因素，并认为随着技术进步自然环境的影响逐渐减弱的人地关系理论是（ ）。",
+        "question": "认为技术进步是文化发展的主要因素，并认为随着技术进步自然环境的影响逐渐减弱的人地关系理论是（ ）。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG02-07-006"
+        ],
+        "primary_priority": "must",
+        "explain": "文化决定论认为自然环境在早期影响较强，技术进步才是文化发展的主要因素，随着技术进步自然环境的影响逐渐减弱。",
+        "requirements": "",
+        "options": [
+          "环境决定论",
+          "或然论",
+          "文化决定论",
+          "协调论"
+        ],
+        "answer": 2
+      },
+      {
+        "question_id": "HGQ-362993-03",
+        "type": "choice",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "人文地理学的主要学科特性",
+        "stem": "人文地理学的综合性决定了它在学科性质上具有什么特点？",
+        "question": "人文地理学的综合性决定了它在学科性质上具有什么特点？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG01-04-009"
+        ],
+        "primary_priority": "must",
+        "explain": "综合性决定了人文地理学是一个横断学科，与社会学、经济学、政治学、文化学、人口学等都有密切联系。",
+        "requirements": "",
+        "options": [
+          "横断学科",
+          "单一分支学科",
+          "纯自然科学",
+          "纯技术学科"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-04",
+        "type": "choice",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口容量与适度人口",
+        "stem": "人口容量受最稀缺、最受限制的资源环境要素约束，不能按资源总量平均值判断容量，这一特征概括为（ ）。",
+        "question": "人口容量受最稀缺、最受限制的资源环境要素约束，不能按资源总量平均值判断容量，这一特征概括为（ ）。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-03-002"
+        ],
+        "primary_priority": "must",
+        "explain": "短板效应说明人口容量受最稀缺、最受限制的资源环境要素约束，其他条件再优越也不能突破这个“短板”规定的上限。",
+        "requirements": "",
+        "options": [
+          "短板效应",
+          "规模效应",
+          "扩散效应",
+          "乘数效应"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-05",
+        "type": "choice",
+        "chapter": 3,
+        "chapter_title": "认识论和分析技术",
+        "topic": "空间分析方法：主要数学模型和应用",
+        "stem": "空间分析方法中，主要数学方法的应用被归纳为多少类？",
+        "question": "空间分析方法中，主要数学方法的应用被归纳为多少类？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG03-02-003"
+        ],
+        "primary_priority": "must",
+        "explain": "空间分析方法中，主要数学方法的应用有十一类，包括数据分布特征分析、分类与分区研究、空间相互作用分析等。",
+        "requirements": "",
+        "options": [
+          "三类",
+          "五类",
+          "十一类",
+          "十四类"
+        ],
+        "answer": 2
+      },
+      {
+        "question_id": "HGQ-362993-06",
+        "type": "choice",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "如何发现人文地理学研究问题",
+        "stem": "人文地理学研究中，好的研究问题应当具有怎样的特点？",
+        "question": "人文地理学研究中，好的研究问题应当具有怎样的特点？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG01-05-001"
+        ],
+        "primary_priority": "reference",
+        "explain": "好问题既要能经世致用，也要能推进学术思辨，并能给其他相关学科提供地理学的学术营养。",
+        "requirements": "",
+        "options": [
+          "只强调学术思辨，不必考虑社会实践",
+          "既重视经世致用，又推动学术思辨，并能为相关学科提供地理学的学术营养",
+          "只需回答现象在哪里，不必形成地理学解释",
+          "只服务于单一学科内部，不与其他学科发生联系"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-362993-07",
+        "type": "choice",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "现代城市发展的动力",
+        "stem": "在现代城市发展的五个动力中，被视为城市化关键动力的是（ ）。",
+        "question": "在现代城市发展的五个动力中，被视为城市化关键动力的是（ ）。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-01-006"
+        ],
+        "primary_priority": "reading",
+        "explain": "科学技术是城市化的关键动力，不断改变城市的生产、交通、生活和空间形态。",
+        "requirements": "",
+        "options": [
+          "经济发展",
+          "农业生产力的发展",
+          "工业化",
+          "科学技术"
+        ],
+        "answer": 3
+      },
+      {
+        "question_id": "HGQ-362993-08",
+        "type": "choice",
+        "chapter": 3,
+        "chapter_title": "认识论和分析技术",
+        "topic": "参考｜其余章节内容",
+        "stem": "从微观个体出发，用时空路径、时空棱柱和制约分析人的活动的时间地理学，由谁在20世纪60年代提出？",
+        "question": "从微观个体出发，用时空路径、时空棱柱和制约分析人的活动的时间地理学，由谁在20世纪60年代提出？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG03-04-011"
+        ],
+        "primary_priority": "reference",
+        "explain": "时间地理学由哈格斯特朗在20世纪60年代提出，用时空路径、时空棱柱和制约分析人的活动，三类制约是能力制约、组合制约、权威制约。",
+        "requirements": "",
+        "options": [
+          "哈格斯特朗",
+          "段义孚",
+          "索亚",
+          "拉采尔"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-09",
+        "type": "choice",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "参考｜其他内容",
+        "stem": "中国城市群已成为国家发展的重要（ ）。",
+        "question": "中国城市群已成为国家发展的重要（ ）。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-08-003"
+        ],
+        "primary_priority": "reference",
+        "explain": "中国城市群已成为国家发展的重要空间战略载体，城市群、都市圈强调多中心、网络化和同城化发展。",
+        "requirements": "",
+        "options": [
+          "空间战略载体",
+          "单一行政层级",
+          "产业淘汰区域",
+          "封闭地方单元"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-10",
+        "type": "choice",
+        "chapter": 6,
+        "chapter_title": "工业的出现与工业区位",
+        "topic": "工业区位论",
+        "stem": "韦伯在提出工业区位论时，采用的方法与哪位学者相似？",
+        "question": "韦伯在提出工业区位论时，采用的方法与哪位学者相似？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG06-02-002"
+        ],
+        "primary_priority": "reading",
+        "explain": "韦伯采用与杜能相似的实证主义方法：先设定条件相同，再推导纯区位规则。",
+        "requirements": "",
+        "options": [
+          "杜能",
+          "克里斯塔勒",
+          "廖什",
+          "哈格斯特朗"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-11",
+        "type": "judgment",
+        "chapter": 2,
+        "chapter_title": "研究主题和核心理论",
+        "topic": "文化扩散的定义及分类",
+        "stem": "判断：刺激扩散是指某种文化事象扩散到新地方后，受当地原因影响无法保留原貌，须作某种程度改变才能在当地存在。",
+        "question": "判断：刺激扩散是指某种文化事象扩散到新地方后，受当地原因影响无法保留原貌，须作某种程度改变才能在当地存在。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG02-05-005"
+        ],
+        "primary_priority": "must",
+        "explain": "刺激扩散强调接受者从原文化中受到“刺激”，产生改造的灵感，使文化事象经改变后在新地方存在。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-12",
+        "type": "judgment",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口的自然结构和人口金字塔",
+        "stem": "判断：若一个人口年龄结构中0—14岁人口比重超过40%、65岁及以上人口比重不足4%，则属于年轻型（增长型），其人口金字塔通常上尖下宽。",
+        "question": "判断：若一个人口年龄结构中0—14岁人口比重超过40%、65岁及以上人口比重不足4%，则属于年轻型（增长型），其人口金字塔通常上尖下宽。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-05-003"
+        ],
+        "primary_priority": "must",
+        "explain": "年轻型（增长型）的0—14岁人口比重大于40%，65岁及以上人口比重小于4%，人口金字塔呈上尖下宽的典型金字塔形。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-13",
+        "type": "judgment",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "城市发展过程",
+        "stem": "判断：城市发展的宏观过程依次表现为向心城市化、郊区城市化、大都市区化和再城市化。",
+        "question": "判断：城市发展的宏观过程依次表现为向心城市化、郊区城市化、大都市区化和再城市化。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-04-001"
+        ],
+        "primary_priority": "must",
+        "explain": "城市发展的宏观过程四阶段为向心城市化、郊区城市化、大都市区化、再城市化。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-14",
+        "type": "judgment",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "城市内部空间结构模型",
+        "stem": "判断：扇形模型由美国土地经济学家霍伊特于1923年提出。",
+        "question": "判断：扇形模型由美国土地经济学家霍伊特于1923年提出。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-06-002"
+        ],
+        "primary_priority": "must",
+        "explain": "扇形模型由霍伊特于1939年提出，不是1923年。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-362993-15",
+        "type": "judgment",
+        "chapter": 3,
+        "chapter_title": "认识论和分析技术",
+        "topic": "实地调查方法步骤",
+        "stem": "判断：为支撑研究阶段性目的而开展的实地调查，可分为发现问题式调查、收集论据式调查和验证假说式调查三类。",
+        "question": "判断：为支撑研究阶段性目的而开展的实地调查，可分为发现问题式调查、收集论据式调查和验证假说式调查三类。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG03-03-001"
+        ],
+        "primary_priority": "must",
+        "explain": "支撑研究阶段性目的的调查分为发现问题式调查、收集论据式调查、验证假说式调查三类。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-362993-16",
+        "type": "fill",
+        "chapter": 2,
+        "chapter_title": "研究主题和核心理论",
+        "topic": "人文地理学五大主题",
+        "stem": "人文地理学的五大主题中，____研究人类活动与环境关系的地理格局，并从地理学视角考察自然与人类活动的相互作用。",
+        "question": "人文地理学的五大主题中，____研究人类活动与环境关系的地理格局，并从地理学视角考察自然与人类活动的相互作用。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG02-01-006"
+        ],
+        "primary_priority": "must",
+        "explain": "文化生态学研究人类活动与环境关系的地理格局，从地理学视角考察自然与人类活动的相互作用。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "文化生态学"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-17",
+        "type": "fill",
+        "chapter": 3,
+        "chapter_title": "认识论和分析技术",
+        "topic": "实地调查方法步骤",
+        "stem": "问卷法的步骤通常为：抽样 → 问卷设计 → ____ → 确定精度误差、修改问卷 → 再调查。",
+        "question": "问卷法的步骤通常为：抽样 → 问卷设计 → ____ → 确定精度误差、修改问卷 → 再调查。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG03-03-006"
+        ],
+        "primary_priority": "must",
+        "explain": "问卷法的步骤是抽样、问卷设计、初测、确定精度误差并修改问卷、再调查。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "初测",
+              "初步测试"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-18",
+        "type": "fill",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口转变理论与模式",
+        "stem": "英国人口学家____于1947年提出人口转变五阶段模式。",
+        "question": "英国人口学家____于1947年提出人口转变五阶段模式。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-02-005"
+        ],
+        "primary_priority": "must",
+        "explain": "英国人口学家布莱克于1947年提出人口转变五阶段模式。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "布莱克",
+              "C. P. 布莱克",
+              "C.P.布莱克"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-19",
+        "type": "fill",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "人文地理学研究对象",
+        "stem": "人文地理学的四种研究范式是____，不是四个并列分支。",
+        "question": "人文地理学的四种研究范式是____，不是四个并列分支。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG01-03-006"
+        ],
+        "primary_priority": "must",
+        "explain": "四种范式是研究取向，不是四个并列分支；前三个主要解释“是什么、在哪里、怎样变”，批判地理学进一步追问“应该怎样”。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "研究取向"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-20",
+        "type": "fill",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "城市内部空间结构模型",
+        "stem": "多核模型由美国地理学家哈里斯和____于1945年提出。",
+        "question": "多核模型由美国地理学家哈里斯和____于1945年提出。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-06-003"
+        ],
+        "primary_priority": "must",
+        "explain": "多核模型由哈里斯和乌尔曼于1945年提出，二人为美国地理学家。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "乌尔曼",
+              "E. L. 乌尔曼"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-21",
+        "type": "term",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "人文地理学的主要学科特性",
+        "stem": "请解释人文地理学的主要学科特性。",
+        "question": "请解释人文地理学的主要学科特性。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG01-04-001"
+        ],
+        "primary_priority": "must",
+        "explain": "人文地理学既有人文社会科学性，又有地理学自身的区域性和综合性。",
+        "requirements": "要求：按核心意思作答，不必逐字复述；应说明其学科属性和主要特性。",
+        "gradingCriteria": [
+          "指出人文地理学是研究地球表层自然环境和人类活动相互作用的交叉学科。",
+          "说明人文地理学具有人文社会科学性。",
+          "说明人文地理学具有地理学自身的区域性。",
+          "说明人文地理学具有地理学自身的综合性。"
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-22",
+        "type": "term",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "如何发现人文地理学研究问题",
+        "stem": "请解释人文地理学研究问题中的“形状”。",
+        "question": "请解释人文地理学研究问题中的“形状”。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG01-05-007"
+        ],
+        "primary_priority": "must",
+        "explain": "“形状”是发现人文地理学研究问题的维度之一，涉及规则度、紧实度、破碎度等，并可联系国土形状、城市街道格局等例子。",
+        "requirements": "要求：说明其内涵，并适当举例。",
+        "gradingCriteria": [
+          "指出形状包括规则度、紧实度、破碎度等。",
+          "说明形状可作为发现人文地理学研究问题的一个维度或切入点。",
+          "能适当举例，如国土形状与国防成本、城市街道格局是否呈棋盘状等。"
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-23",
+        "type": "term",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口容量与适度人口",
+        "stem": "请解释“人口容量（人口承载量）”。",
+        "question": "请解释“人口容量（人口承载量）”。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG04-03-001"
+        ],
+        "primary_priority": "must",
+        "explain": "人口容量即人口承载量，是地球及其各个部分在一定时期、一定条件下所可能容纳和抚养的最多人口数量。",
+        "requirements": "要求：按核心意思作答，不必逐字复述。",
+        "gradingCriteria": [
+          "指出人口容量即人口承载量。",
+          "说明它指地球及其各个部分在一定时期、一定条件下。",
+          "说明它指所可能容纳和抚养的最多人口数量。"
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-24",
+        "type": "term",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "城市内部空间结构模型",
+        "stem": "请解释“同心圆模型”。",
+        "question": "请解释“同心圆模型”。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG07-06-001",
+          "HG07-06-004"
+        ],
+        "primary_priority": "must",
+        "explain": "同心圆模型由伯吉斯于1923年提出，城市以单一核心为中心按不同功能用地向外扩展形成同心圆结构，并分为若干圈层。",
+        "requirements": "要求：说明提出者、基本结构及其主要特点或评价。",
+        "gradingCriteria": [
+          "指出同心圆模型由伯吉斯于1923年提出，他是芝加哥大学社会学家。",
+          "说明城市以单一核心为中心，不同功能用地向外扩展形成同心圆结构。",
+          "说明其由内向外分为中心商务区、过渡区、工人住宅区、（中产阶层）住宅区、通勤区。",
+          "指出它反映20世纪初西方城市的带状结构，属于理想化模型，并具有动态研究城市、实证研究和社会调查的方法论启示。"
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-25",
+        "type": "concept",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口分布",
+        "stem": "请陈述自然因素对人口分布的影响。",
+        "question": "请陈述自然因素对人口分布的影响。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG04-08-003"
+        ],
+        "primary_priority": "must",
+        "explain": "自然因素对人口分布的影响随生产力水平而变化，气候、地形、土壤、水体、矿产资源和自然灾害等都会产生影响。",
+        "requirements": "要求：按核心意思和要点作答，不必逐字复述；应适当举例。",
+        "gradingCriteria": [
+          "说明生产力水平越低，自然因素影响越明显、越重要；随生产力提高，其影响会减小。",
+          "说明气候通过气温和降水影响人口分布，过寒、干燥、湿热地区人口较少。",
+          "说明平原、低地人口稠密，高原则较稀疏；土壤、水体、矿产资源、自然灾害等也会影响人口分布。",
+          "能举例说明，如寒冷极地、干旱沙漠、热带雨林人口稀少，大河两岸、沿海、港口往往人口密集，油田、煤矿等资源发现可吸引人口。"
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-26",
+        "type": "concept",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口的社会经济结构",
+        "stem": "请陈述人口的社会经济结构主要包括哪些方面。",
+        "question": "请陈述人口的社会经济结构主要包括哪些方面。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG04-07-001"
+        ],
+        "primary_priority": "must",
+        "explain": "人口的社会经济结构主要包括行业结构、职业结构、城乡结构、民族结构。",
+        "requirements": "要求：列出主要方面，表述准确。",
+        "gradingCriteria": [
+          "指出主要包括行业结构。",
+          "指出主要包括职业结构。",
+          "指出主要包括城乡结构。",
+          "指出主要包括民族结构。"
+        ]
+      },
+      {
+        "question_id": "HGQ-362993-27",
+        "type": "essay",
+        "chapter": 11,
+        "chapter_title": "尺度、领域、边界和地缘",
+        "topic": "城市政治",
+        "stem": "结合我国粮食安全战略与“大食物观”（践行大农业观、大食物观，全方位、多途径开发食物资源），运用课程中世界农业生产分布、农业景观与农业区位论的知识，并结合第11章关于尺度、领域和地缘政治的视角，论述我国农业生产布局的优化方向，并结合实例说明。",
+        "question": "结合我国粮食安全战略与“大食物观”（践行大农业观、大食物观，全方位、多途径开发食物资源），运用课程中世界农业生产分布、农业景观与农业区位论的知识，并结合第11章关于尺度、领域和地缘政治的视角，论述我国农业生产布局的优化方向，并结合实例说明。",
+        "score": 40,
+        "points": 40,
+        "reference_ids": [
+          "HG11-05-007",
+          "HG11-04-007",
+          "HG05-04-004",
+          "HG05-03-001",
+          "HG05-01-002",
+          "HG05-01-003",
+          "HG05-01-004",
+          "HG05-02-019",
+          "HG05-02-020",
+          "HG05-02-021",
+          "HG05-03-003",
+          "HG11-02-006",
+          "HG11-02-007",
+          "HG11-02-013",
+          "HG11-02-014"
+        ],
+        "primary_priority": "reading",
+        "explain": "本题要求把粮食安全战略与“大食物观”同世界农业生产分布、农业景观、农业区位论以及第11章的尺度、领域和地缘政治视角结合起来，分析我国农业生产布局的优化方向。",
+        "requirements": "要求：观点明确，条理清晰；将国家战略导向与课程知识结合；结合实例说明；答案应体现多尺度与领域视角。",
+        "gradingCriteria": [
+          "能说明世界粮食生产分布受自然条件（光、热、水、土等）、经济因素（市场、成本、交通等）和社会文化条件（饮食结构、消费习惯等）的综合影响，并据此提出农业生产布局应重视自然适宜性、市场条件与消费需求。",
+          "能运用农业区位论说明市场距离、运费和区位地租（R＝销售收入－一般成本－交通成本）影响农业集约化程度和土地利用类型，并指出农业类型选择由区位地租决定、优势区位具有相对性。",
+          "能结合农业景观的地域性与类型（狭义农业生产景观，广义包括农业服务设施景观、农村聚落景观和农业生态景观），提出布局优化需统筹生产、服务、聚落和生态功能。",
+          "能运用地理学第一定律说明相近事物之间关联更强，并据此分析靠近人口稠密区、城市郊区的农业复合功能更明显，观光农业等都市农业具有较大发展潜力。",
+          "能从领域与尺度政治视角，说明农业空间治理是多尺度过程，涉及领域化、再领域化和去领域化，并关注行政区划调整（如撤县设区、撤乡并镇等）对城乡空间组织和农业布局的影响。",
+          "能结合城市政治中的增长联盟与城市政体视角，指出要协调城市增长与农业、生态空间保护，避免单纯增长导向，并能结合城市郊区观光农业、行政区划调整等实例说明。"
+        ],
+        "theme_title": "粮食安全战略与“大食物观”",
+        "web_sources": [
+          {
+            "title": "學習規劃建議每日問答 如何理解把農業建成現代化大產業",
+            "url": "http://big5.www.gov.cn/gate/big5/www.gov.cn/zhengce/202512/content_7053027.htm",
+            "snippet": "第一，構建多元化食物供給體系。把確保國家糧食安全作為發展農業大產業的首要任務，不斷鞏固提升糧食綜合生產能力，全方位夯實糧食安全根基。同時，踐行大農業觀、大食物觀，全方位、多途徑開發食物資源，從耕地資源向整個國土資源拓展、從傳統農作物和畜禽資源向更豐富的生物資源拓展，廣辟食物來源。"
+          },
+          {
+            "title": "如何理解把农业建成现代化大产业",
+            "url": "https://nyncw.cq.gov.cn/zwxx_161/ywxx/202512/t20251230_15279080_wap.html",
+            "snippet": "第一，构建多元化食物供给体系。把确保国家粮食安全作为发展农业大产业的首要任务，不断巩固提升粮食综合生产能力，全方位夯实粮食安全根基。同时，践行大农业观、大食物观，全方位、多途径开发食物资源，从耕地资源向整个国土资源拓展、从传统农作物和畜禽资源向更丰富的生物资源拓展，广辟食物来源。"
+          },
+          {
+            "title": "对十四届全国人大三次会议第3904号建议的答复摘要",
+            "url": "https://www.moa.gov.cn/govpublic/FZJHS/202507/t20250714_6475665.htm",
+            "snippet": "2024年9月，国务院办公厅印发《关于践行大食物观构建多元化食物供给体系的意见》，明确提出探索构建大食物监测统计体系。2025年中央一号文件提出，加快建立粮食和大食物统计监测体系。"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "provider": "deepseek-account",
+    "model": "deepseek-flash",
+    "generatedAt": 1798261922362,
+    "generation": {
+      "template": "human-geography-v1",
+      "kb_id": "human-geography-v1",
+      "kb_version": "2026-12-26",
+      "library_id": "human-geography-v1",
+      "library_title": "人文地理学（第三版）· 用户知识库",
+      "library_folder": "human-geography",
+      "kb_entry_count": 490,
+      "seed": 4226362993,
+      "direct_core_mode": true,
+      "must_min_ratio": 0.75,
+      "must_quota": {
+        "ratio": 0.75,
+        "count": 21,
+        "score": 45,
+        "designatedCount": 21,
+        "designatedScore": 52.5
+      },
+      "priority_share": {
+        "must_count": 21,
+        "non_essay_count": 26,
+        "all_count": 27,
+        "must_count_pct_non_essay": 80.8,
+        "must_count_pct_all": 77.8,
+        "must_score": 52.5,
+        "non_essay_score": 60,
+        "must_score_pct_non_essay": 87.5
+      },
+      "diagram_anchors_excluded": [
+        "HG01-01-001",
+        "HG01-01-002",
+        "HG01-01-003",
+        "HG01-01-004",
+        "HG04-05-001"
+      ],
+      "guideline_files": {
+        "principles": "出题原则_用户提供_v1.md",
+        "template": "标准题组模板_v1.md"
+      },
+      "type_allocation": {
+        "choice": {
+          "count": 10,
+          "perScore": 1.5,
+          "subtotal": 15
+        },
+        "judgment": {
+          "count": 5,
+          "perScore": 1.5,
+          "subtotal": 7.5
+        },
+        "fill": {
+          "count": 5,
+          "perScore": 1.5,
+          "subtotal": 7.5
+        },
+        "term": {
+          "count": 4,
+          "perScore": 5,
+          "subtotal": 20
+        },
+        "concept": {
+          "count": 2,
+          "perScore": 5,
+          "subtotal": 10
+        },
+        "essay": {
+          "count": 1,
+          "perScore": 40,
+          "subtotal": 40
+        }
+      },
+      "chapter_weights": [
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        3
+      ],
+      "chapter_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "priority_weights": {
+        "must": 9,
+        "reading": 2,
+        "reference": 1
+      },
+      "totalScore": 100,
+      "timeLimit": 120,
+      "web_research": [
+        {
+          "theme": "粮食安全战略与“大食物观”",
+          "query": "site:gov.cn 粮食安全 大食物观 2025 政策",
+          "via": "search-api",
+          "sources": [
+            {
+              "title": "學習規劃建議每日問答 如何理解把農業建成現代化大產業",
+              "url": "http://big5.www.gov.cn/gate/big5/www.gov.cn/zhengce/202512/content_7053027.htm",
+              "snippet": "第一，構建多元化食物供給體系。把確保國家糧食安全作為發展農業大產業的首要任務，不斷鞏固提升糧食綜合生產能力，全方位夯實糧食安全根基。同時，踐行大農業觀、大食物觀，全方位、多途徑開發食物資源，從耕地資源向整個國土資源拓展、從傳統農作物和畜禽資源向更豐富的生物資源拓展，廣辟食物來源。"
+            },
+            {
+              "title": "如何理解把农业建成现代化大产业",
+              "url": "https://nyncw.cq.gov.cn/zwxx_161/ywxx/202512/t20251230_15279080_wap.html",
+              "snippet": "日期： 2025-12-30 来源：新华社\n第一，构建多元化食物供给体系。把确保国家粮食安全作为发展农业大产业的首要任务，不断巩固提升粮食综合生产能力，全方位夯实粮食安全根基。同时，践行大农业观、大食物观，全方位、多途径开发食物资源，从耕地资源向整个国土资源拓展、从传统农作物和畜禽资源向更丰富的生物资源拓展，广辟食物来源。"
+            },
+            {
+              "title": "对十四届全国人大三次会议第3904号建议的答复摘要",
+              "url": "https://www.moa.gov.cn/govpublic/FZJHS/202507/t20250714_6475665.htm",
+              "snippet": "一、关于践行大食物观，合理调整粮食统计口径\n2024年9月，国务院办公厅印发《关于践行大食物观构建多元化食物供给体系的意见》，明确提出探索构建大食物监测统计体系。2025年中央一号文件提出，加快建立粮食和大食物统计监测体系。目前，我国粮食统计口径包括谷物、豆类和薯类，已较为全面准确地反映了我国粮食生产状况。\n二、关于强化工作举措，抓好耕地提产能\n农业农村部"
+            },
+            {
+              "title": "补不足 提质量 转方式 强保障 满足人民群众日益增长的营养健康需求",
+              "url": "https://kjs.moa.gov.cn/zcjd/202505/t20250506_6473717.htm",
+              "snippet": "为深入贯彻落实党的二十大和二十届二中、三中全会精神，统筹食物与营养协调发展，支撑健康中国建设，近期，农业农村部联合国家卫生健康委、工业和信息化部印发《中国食物与营养发展纲要（2025—2030年）》（农科技发〔2025〕1号，以下简称《纲要》）。\n是推动食物系统转型，建设农业强国，保障国家食物安全的重要举措；\n大食物观，在保障粮食和重要农产品稳定安全供给的基础上，"
+            }
+          ]
+        }
+      ],
+      "slot_plan": [
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-02-007"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 2,
+          "priority": "must",
+          "anchor_ids": [
+            "HG02-07-006"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 1,
+          "priority": "must",
+          "anchor_ids": [
+            "HG01-04-009"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-03-002"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 3,
+          "priority": "must",
+          "anchor_ids": [
+            "HG03-02-003"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 1,
+          "priority": "reference",
+          "anchor_ids": [
+            "HG01-05-001"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 7,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG07-01-006"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 3,
+          "priority": "reference",
+          "anchor_ids": [
+            "HG03-04-011"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 7,
+          "priority": "reference",
+          "anchor_ids": [
+            "HG07-08-003"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 6,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG06-02-002"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 2,
+          "priority": "must",
+          "anchor_ids": [
+            "HG02-05-005"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-05-003"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 7,
+          "priority": "must",
+          "anchor_ids": [
+            "HG07-04-001"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 7,
+          "priority": "must",
+          "anchor_ids": [
+            "HG07-06-002"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 3,
+          "priority": "must",
+          "anchor_ids": [
+            "HG03-03-001"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG03-03-006",
+            "HG04-03-008",
+            "HG02-01-006",
+            "HG01-03-006",
+            "HG02-07-004",
+            "HG04-02-005",
+            "HG04-02-006",
+            "HG02-01-004",
+            "HG02-03-001",
+            "HG04-05-005",
+            "HG04-04-003",
+            "HG07-06-003",
+            "HG01-05-018",
+            "HG02-05-001",
+            "HG01-03-004",
+            "HG02-05-003",
+            "HG03-01-012",
+            "HG01-05-003",
+            "HG03-01-004",
+            "HG04-02-009"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG03-03-006",
+            "HG04-03-008",
+            "HG02-01-006",
+            "HG01-03-006",
+            "HG02-07-004",
+            "HG04-02-005",
+            "HG04-02-006",
+            "HG02-01-004",
+            "HG02-03-001",
+            "HG04-05-005",
+            "HG04-04-003",
+            "HG07-06-003",
+            "HG01-05-018",
+            "HG02-05-001",
+            "HG01-03-004",
+            "HG02-05-003",
+            "HG03-01-012",
+            "HG01-05-003",
+            "HG03-01-004",
+            "HG04-02-009"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG03-03-006",
+            "HG04-03-008",
+            "HG02-01-006",
+            "HG01-03-006",
+            "HG02-07-004",
+            "HG04-02-005",
+            "HG04-02-006",
+            "HG02-01-004",
+            "HG02-03-001",
+            "HG04-05-005",
+            "HG04-04-003",
+            "HG07-06-003",
+            "HG01-05-018",
+            "HG02-05-001",
+            "HG01-03-004",
+            "HG02-05-003",
+            "HG03-01-012",
+            "HG01-05-003",
+            "HG03-01-004",
+            "HG04-02-009"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG03-03-006",
+            "HG04-03-008",
+            "HG02-01-006",
+            "HG01-03-006",
+            "HG02-07-004",
+            "HG04-02-005",
+            "HG04-02-006",
+            "HG02-01-004",
+            "HG02-03-001",
+            "HG04-05-005",
+            "HG04-04-003",
+            "HG07-06-003",
+            "HG01-05-018",
+            "HG02-05-001",
+            "HG01-03-004",
+            "HG02-05-003",
+            "HG03-01-012",
+            "HG01-05-003",
+            "HG03-01-004",
+            "HG04-02-009"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG03-03-006",
+            "HG04-03-008",
+            "HG02-01-006",
+            "HG01-03-006",
+            "HG02-07-004",
+            "HG04-02-005",
+            "HG04-02-006",
+            "HG02-01-004",
+            "HG02-03-001",
+            "HG04-05-005",
+            "HG04-04-003",
+            "HG07-06-003",
+            "HG01-05-018",
+            "HG02-05-001",
+            "HG01-03-004",
+            "HG02-05-003",
+            "HG03-01-012",
+            "HG01-05-003",
+            "HG03-01-004",
+            "HG04-02-009"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 1,
+          "priority": "must",
+          "anchor_ids": [
+            "HG01-04-001"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 1,
+          "priority": "must",
+          "anchor_ids": [
+            "HG01-05-007"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-03-001"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 7,
+          "priority": "must",
+          "anchor_ids": [
+            "HG07-06-001"
+          ]
+        },
+        {
+          "type": "concept",
+          "score": 5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-08-003"
+          ]
+        },
+        {
+          "type": "concept",
+          "score": 5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-07-001"
+          ]
+        },
+        {
+          "type": "essay",
+          "score": 40,
+          "anchor_ids": [
+            "HG11-05-007",
+            "HG11-04-007",
+            "HG05-04-004",
+            "HG05-03-001"
+          ],
+          "theme": "粮食安全战略与“大食物观”"
+        }
+      ]
+    },
+    "library": {
+      "id": "human-geography-v1",
+      "title": "人文地理学（第三版）· 用户知识库",
+      "shortTitle": "人文地理学",
+      "version": "2026-12-26",
+      "folder": "human-geography"
+    }
+  },
+  "_request": {
+    "libraryId": "human-geography-v1",
+    "typeCounts": {
+      "choice": 10,
+      "judgment": 5,
+      "fill": 5,
+      "term": 4,
+      "concept": 2,
+      "essay": 1
+    },
+    "perScore": {
+      "choice": 1.5,
+      "judgment": 1.5,
+      "fill": 1.5,
+      "term": 5,
+      "concept": 5,
+      "essay": 40
+    },
+    "timeLimit": 120,
+    "chapterWeights": [
+      3,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      1,
+      1,
+      1,
+      3
+    ],
+    "priorityWeights": {
+      "must": 9,
+      "reading": 2,
+      "reference": 1
+    },
+    "excludeAnchorIds": [
+      "HG01-03-003",
+      "HG02-06-002",
+      "HG01-05-012",
+      "HG01-03-005",
+      "HG07-01-001",
+      "HG02-08-003",
+      "HG11-02-002",
+      "HG05-02-011",
+      "HG01-04-006",
+      "HG11-03-008",
+      "HG01-03-002",
+      "HG01-05-015",
+      "HG04-08-001",
+      "HG04-03-006",
+      "HG04-05-004",
+      "HG04-02-015",
+      "HG06-01-001",
+      "HG03-03-004",
+      "HG01-04-002",
+      "HG02-05-004",
+      "HG07-07-001",
+      "HG02-03-003",
+      "HG04-03-004",
+      "HG03-01-011",
+      "HG02-07-001",
+      "HG04-04-002"
+    ]
+  }
+}

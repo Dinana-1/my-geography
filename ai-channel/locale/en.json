@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MY GEOGRAPHY AI channel",
+    "description": "Provides MY GEOGRAPHY with a dedicated local AI channel: scans drop-in question banks under knowledge/libraries/ (each carries its own knowledge anchors, authoring guidelines and template; the built-in Human Geography bank has 490 anchors), uses the active bank to create six question types across A/B/C worth 100 points, samples by chapter and priority weights, validates reference_ids, web-verifies real national-strategy material for essays, and grades against each archive's own bank and knowledge snapshot (including images). Scores and feedback stay in the app and no chat messages are created. It also serves the bank list to the My Libraries screen. While enabled, the app connects automatically to 127.0.0.1:17890, where the app is also served. It listens on localhost only. When disabled, the app shows “You are not connected to AI”."
+  }
+}

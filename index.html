@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MY GEOGRAPHY · Minecraft 1.21.10 Menu</title>
+  <link rel="preload" as="image" href="assets/ui/splash-dinana.gif">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" data-screen="main">
+      <canvas id="panorama" width="800" height="450" aria-hidden="true"></canvas>
+      <div id="scrim" aria-hidden="true"></div>
+
+      <img id="newyear-huage" src="assets/ui/newyear-huage.png" width="965" height="805" alt="" aria-hidden="true" draggable="false">
+
+      <div id="screens">
+        <section id="screen-main" class="screen active" aria-label="Minecraft 主菜单">
+          <img class="logo" src="assets/ui/my-geography-title.png" width="1204" height="171" alt="MY GEOGRAPHY" draggable="false">
+          <img class="edition" src="assets/ui/edition-240x30.png" width="240" height="30" alt="JAVA EDITION" draggable="false">
+
+          <div id="splash-wrap" role="button" tabindex="-1" aria-label="闪烁标语，点击更换">
+            <canvas id="splash"></canvas>
+          </div>
+
+          <button class="mc-btn" id="btn-singleplayer" type="button" style="left:212px;top:201px;width:375px;height:38px" data-action="screen:singleplayer"></button>
+          <button class="mc-btn" id="btn-multiplayer" type="button" style="left:212px;top:246px;width:375px;height:38px" data-action="screen:multiplayer"></button>
+          <button class="mc-btn" id="btn-libraries" type="button" style="left:212px;top:291px;width:375px;height:38px" data-action="screen:libraries"></button>
+
+          <button class="mc-btn" id="btn-language" type="button" style="left:167px;top:359px;width:37px;height:37px" data-action="screen:language" data-tooltip-key="narrator.button.language" aria-label="语言">
+            <img class="icon-btn-img" id="img-language" src="assets/ui/language-28x28.png" width="28" height="28" alt="" draggable="false">
+          </button>
+          <button class="mc-btn" id="btn-options" type="button" style="left:212px;top:359px;width:183px;height:37px" data-action="screen:options"></button>
+          <button class="mc-btn" id="btn-quit" type="button" style="left:403px;top:359px;width:183px;height:37px" data-action="quit"></button>
+          <button class="mc-btn" id="btn-accessibility" type="button" style="left:594px;top:359px;width:37px;height:37px" data-action="screen:accessibility" data-tooltip-key="narrator.button.accessibility" aria-label="辅助功能">
+            <img class="icon-btn-img" id="img-accessibility" src="assets/ui/accessibility-28x28.png" width="28" height="28" alt="" draggable="false">
+          </button>
+
+          <canvas id="version-label" class="floating-label" aria-label="Minecraft 1.21.10"></canvas>
+          <canvas id="copyright-label" class="floating-label" aria-label="© Mojang AB 请勿二次分发！"></canvas>
+        </section>
+
+        <section id="screen-sub" class="screen" aria-live="polite" hidden></section>
+      </div>
+
+      <div id="tooltip" role="tooltip" hidden></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <div id="bye" hidden>
+        <canvas id="bye-title"></canvas>
+        <canvas id="bye-hint"></canvas>
+      </div>
+
+      <div id="splash-intro" role="img" aria-label="开屏动画：猫耳少女与 Dinana">
+        <img id="splash-intro-gif" src="assets/ui/splash-dinana.gif" width="800" height="400" alt="" draggable="false">
+      </div>
+
+      <div id="boot-error" role="alert" hidden></div>
+    </main>
+  </div>
+
+  <audio id="main-music" src="assets/audio/main-menu-bgm.mp3" preload="auto" loop aria-hidden="true" data-track="normal"></audio>
+  <audio id="main-music-newyear" src="assets/audio/main-menu-newyear-bgm.mp3" preload="auto" loop aria-hidden="true" data-track="newyear"></audio>
+
+  <noscript>此页面需要启用 JavaScript 才能显示像素字体和交互。</noscript>
+
+  <script src="js/lang.js"></script>
+  <script src="js/splashes.js"></script>
+  <script src="js/font-data.js"></script>
+  <script src="js/pano-data.js"></script>
+  <script src="js/exam-bank.js"></script>
+  <script src="js/human-geo-kb.js"></script>
+  <script src="js/ai-channel-config.js"></script>
+  <script src="js/ai-channel.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

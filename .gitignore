@@ -1,0 +1,10 @@
+# Build outputs and dependency folders (upload these via GitHub Releases instead)
+release/
+electron/stage/
+electron/node_modules/
+node_modules/
+
+# local logs / editor files
+*.log
+.DS_Store
+Thumbs.db

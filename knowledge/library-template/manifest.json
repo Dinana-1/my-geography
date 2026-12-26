@@ -1,0 +1,36 @@
+{
+  "id": "example-subject-v1",
+  "title": "示例学科 · 题库（请改名）",
+  "shortTitle": "示例学科",
+  "version": "1.0.0",
+  "description": "把本文件夹复制到 knowledge/libraries/ 下，改成你的学科题库。",
+  "source": "示例模板（请替换为你自己的资料）",
+  "chapters": [
+    {"chapter": 1, "title": "第一章标题", "key": true, "defaultWeight": 3},
+    {"chapter": 2, "title": "第二章标题", "key": true, "defaultWeight": 3},
+    {"chapter": 3, "title": "第三章标题", "key": false, "defaultWeight": 1}
+  ],
+  "keyChapters": [1, 2],
+  "otherChapters": [3],
+  "template": {
+    "name": "示例学科标准题组模板",
+    "totalScore": 100,
+    "timeLimit": 90,
+    "typeCounts": {"choice": 10, "judgment": 5, "fill": 5, "term": 4, "concept": 2, "essay": 1},
+    "perScore": {"choice": 1.5, "judgment": 1.5, "fill": 1.5, "term": 5, "concept": 5, "essay": 40}
+  },
+  "priorityWeights": {"must": 3, "reading": 2, "reference": 1},
+  "essayReferenceChapters": [3],
+  "principles": "guidelines.md",
+  "templateFile": "template.md",
+  "scopeFile": "scope.md",
+  "essayThemes": [
+    {
+      "id": "example-theme-1",
+      "title": "示例国家战略主题（请替换为需要联网核实的真实战略）",
+      "chapters": [1, 2, 3],
+      "searchQuery": "site:gov.cn 国家战略 政策 2025",
+      "focus": "结合一项真实国家战略或重要观念，运用前面章节的知识，联系综合章节的视角展开论述，并举例说明。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{"id": "HG05-01-001", "chapter": 5, "topic": "景观与农业景观", "subtopic": "景观的定义和分类", "kind": "agricultural_landscape", "priority": "reading", "text": "在地理学中，景观是指地球表面各种地理现象的综合体，包括自然景观和人文景观两类。"}
+{"id": "HG05-01-002", "chapter": 5, "topic": "景观与农业景观", "subtopic": "景观的定义和分类", "kind": "agricultural_landscape", "priority": "reading", "text": "农业是人类在自然基础上进行的生产活动，因此农业景观属于人文景观。由于人类进行农业生产活动的方式不同，世界各地的农业景观面貌不同，具有明显的地域特征。"}
+{"id": "HG05-01-003", "chapter": 5, "topic": "景观与农业景观", "subtopic": "狭义的农业景观", "kind": "agricultural_landscape", "priority": "reading", "text": "狭义的农业景观指农业生产景观，是农户以直接获取农业经济产出为核心目的的耕地、园地、水陆养殖地、牧场等；这些土地利用直接向人们提供农产品和工业原料，如粮食、水果、油料、肉类等。"}
+{"id": "HG05-01-004", "chapter": 5, "topic": "景观与农业景观", "subtopic": "广义的农业景观", "kind": "agricultural_landscape", "priority": "reading", "text": "广义的农业景观包括农业服务设施景观、农村聚落景观和农业生态景观三大类。"}
+{"id": "HG05-01-005", "chapter": 5, "topic": "景观与农业景观", "subtopic": "广义的农业景观", "kind": "agricultural_landscape", "priority": "reading", "text": "农业服务设施景观：为农业生产提供服务设施，也为城市居民提供旅游服务功能的乡村道路、水利设施、设施农业，以及观光园、采摘园、农家乐等。"}
+{"id": "HG05-01-006", "chapter": 5, "topic": "景观与农业景观", "subtopic": "广义的农业景观", "kind": "agricultural_landscape", "priority": "reading", "text": "农村聚落景观：乡村地区人类各种形式的居住场所，如住宅及其附属建筑（库房、场院等）。"}
+{"id": "HG05-01-007", "chapter": 5, "topic": "景观与农业景观", "subtopic": "广义的农业景观", "kind": "agricultural_landscape", "priority": "reading", "text": "农业生态景观：对乡村区域生态环境维护发挥较大作用，具有土壤保持、涵养水源及生物多样性维护等功能的生态林地、河流水面、湖泊、未利用空地等。"}
+{"id": "HG05-02-001", "chapter": 5, "topic": "农业区位论", "subtopic": "农业区位论是什么", "kind": "agricultural_location", "priority": "reading", "text": "农业区位论是分析农业生产分布格局的代表性理论，由德国学者杜能（J. H. von Thünen）在 19 世纪初提出。杜能关心的问题是：距离及运输费用对农业生产布局有什么影响？"}
+{"id": "HG05-02-002", "chapter": 5, "topic": "农业区位论", "subtopic": "农业区位论是什么", "kind": "agricultural_location", "priority": "reading", "text": "1826 年，杜能出版《孤立国对于农业及国民经济之关系》，简称《孤立国》。他采用实证主义的方法：先提出待验证的命题，再设定假设条件，归纳出农业生产布局的规律，最后解释其形成机制。"}
+{"id": "HG05-02-003", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能的假设条件", "kind": "agricultural_location", "priority": "reading", "text": "孤立国中唯一的大城市位于沃野平原中央，周围是它的农业腹地；平原被未开垦的荒野包围，与外界完全隔绝。"}
+{"id": "HG05-02-004", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能的假设条件", "kind": "agricultural_location", "priority": "reading", "text": "城市是腹地多余农产品的唯一市场，且不从其他区域获得产品供应。"}
+{"id": "HG05-02-005", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能的假设条件", "kind": "agricultural_location", "priority": "reading", "text": "交通手段固定为马车；当时没有火车，也假定没有通航河流。"}
+{"id": "HG05-02-006", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能的假设条件", "kind": "agricultural_location", "priority": "reading", "text": "腹地具有均质性：各地的土壤肥力、气候等地理环境相同。"}
+{"id": "HG05-02-007", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能的假设条件", "kind": "agricultural_location", "priority": "reading", "text": "腹地各地农业经营者的能力和技术条件相同。"}
+{"id": "HG05-02-008", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能的假设条件", "kind": "agricultural_location", "priority": "reading", "text": "腹地经营者都追求最大利润，并且有能力按市场要求调整其农业生产。"}
+{"id": "HG05-02-009", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能的假设条件", "kind": "agricultural_location", "priority": "reading", "text": "运费与距离成正比，运费由产品生产者——农民承担。"}
+{"id": "HG05-02-010", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能推导出的农业地带", "kind": "agricultural_location", "priority": "reading", "text": "在“单一市场、均质平原、只有运输距离不同”的条件下，农业经营类型围绕市场呈同心圆环状分布。由内向外依次为："}
+{"id": "HG05-02-011", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能推导出的农业地带", "kind": "agricultural_location", "priority": "reading", "text": "自由农作带：最靠近城市，生产蔬菜、牛奶、花卉等不易运输和易腐产品；集约化程度很高。"}
+{"id": "HG05-02-012", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能推导出的农业地带", "kind": "agricultural_location", "priority": "reading", "text": "林业带：专门生产林业产品，主要向城市供应木柴；外限取决于城市对木柴的需求量。"}
+{"id": "HG05-02-013", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能推导出的农业地带", "kind": "agricultural_location", "priority": "reading", "text": "作物轮作带：实行六年轮作，轮作中安排稞麦、土豆、大麦、苜蓿、野豌豆等，不设休耕地。"}
+{"id": "HG05-02-014", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能推导出的农业地带", "kind": "agricultural_location", "priority": "reading", "text": "谷草农作带：主要提供谷物和畜产品，经营比较粗放；轮作中牧草比重增加，出现休闲地。"}
+{"id": "HG05-02-015", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能推导出的农业地带", "kind": "agricultural_location", "priority": "reading", "text": "三圃农作带：位于整个谷物种植区的最外围，实行三圃农作制，每年约 1/3 土地休闲。"}
+{"id": "HG05-02-016", "chapter": 5, "topic": "农业区位论", "subtopic": "杜能推导出的农业地带", "kind": "agricultural_location", "priority": "reading", "text": "畜牧带：位于最外围，实行粗放式经营；牲畜可赶往市场、干酪不易腐坏且便于运输。"}
+{"id": "HG05-02-017", "chapter": 5, "topic": "农业区位论", "subtopic": "为什么形成同心圈", "kind": "agricultural_location", "priority": "reading", "text": "不同地点到城市中心的运费差决定了农产品的收益大小；一个地带的农民选择能获得最高净收益的农产品。"}
+{"id": "HG05-02-018", "chapter": 5, "topic": "农业区位论", "subtopic": "为什么形成同心圈", "kind": "agricultural_location", "priority": "reading", "text": "随着与中心城市距离增加，运费上升，原农产品的收益下降；当收益低于其他农产品时，农民就会调整生产方向，土地利用类型随之改变。"}
+{"id": "HG05-02-019", "chapter": 5, "topic": "农业区位论", "subtopic": "为什么形成同心圈", "kind": "agricultural_location", "priority": "reading", "text": "杜能学说的意义：说明市场距离会影响农业生产集约化程度和土地利用类型，并首次确立了农业类型区位存在客观规律性、优势区位具有相对性这两个基本概念。"}
+{"id": "HG05-02-020", "chapter": 5, "topic": "农业区位论", "subtopic": "为什么形成同心圈", "kind": "agricultural_location", "priority": "reading", "text": "杜能假设很严格，现实中几乎不存在；现代交通、冷藏、罐头等技术发展后，市场距离的作用相对下降，自然条件和技术经济条件的地区差异可能更重要。但其基本分析思路没有改变：农业类型的选择由区位地租决定。"}
+{"id": "HG05-02-021", "chapter": 5, "topic": "农业区位论", "subtopic": "为什么形成同心圈", "kind": "agricultural_location", "priority": "reading", "text": "区位地租公式：R（区位地租）＝销售收入－C（一般成本）－T（交通成本）。"}
+{"id": "HG05-03-001", "chapter": 5, "topic": "地理学第一定律", "subtopic": "地理学第一定律", "kind": "geography_law", "priority": "reading", "text": "托布勒（W. Tobler）提出地理学第一定律：**所有事物都相关，但相近的事物比遥远的事物之间关联更强**。"}
+{"id": "HG05-03-002", "chapter": 5, "topic": "地理学第一定律", "subtopic": "地理学第一定律", "kind": "geography_law", "priority": "reading", "text": "“关联强”可以分解为关联类型多、关联次数多等。"}
+{"id": "HG05-03-003", "chapter": 5, "topic": "地理学第一定律", "subtopic": "地理学第一定律", "kind": "geography_law", "priority": "reading", "text": "据此推断：越靠近人口稠密区，乡村农业景观的复合功能越多、功能效益越明显；因此城市郊区农业开发为观光农业的潜力较大。"}
+{"id": "HG05-04-001", "chapter": 5, "topic": "参考｜其余内容", "subtopic": "参考｜其余内容", "kind": "supplement", "priority": "reference", "text": "农业是人们将驯化的动植物的物质和能量转化为人类生活和生产所需物品的过程。狭义农业指耕作业（种植业）；广义农业包括种植业、林业、养殖业、牧业、渔业等。"}
+{"id": "HG05-04-002", "chapter": 5, "topic": "参考｜其余内容", "subtopic": "参考｜其余内容", "kind": "supplement", "priority": "reference", "text": "农业起源有植物多样性地区说、绿洲说、山麓说、边缘地带模型、最佳觅食模式、人口压力说、宴享说等；世界早期农业中心主要有西亚、中国、印度和中南美洲等。"}
+{"id": "HG05-04-003", "chapter": 5, "topic": "参考｜其余内容", "subtopic": "参考｜其余内容", "kind": "supplement", "priority": "reference", "text": "农业经历了原始农业（迁移农业、刀耕火种）、传统农业和现代农业三个阶段；传统农业中形成了旱作农业、水稻农业、游牧业、种植园农业、市场园艺农业、畜牧业等类型。"}
+{"id": "HG05-04-004", "chapter": 5, "topic": "参考｜其余内容", "subtopic": "参考｜其余内容", "kind": "supplement", "priority": "reference", "text": "世界粮食生产分布受自然条件（光、热、水、土等）、经济因素（市场、成本、交通等）和社会文化条件（饮食结构、消费习惯等）的综合影响。"}
+{"id": "HG05-04-005", "chapter": 5, "topic": "参考｜其余内容", "subtopic": "参考｜其余内容", "kind": "supplement", "priority": "reference", "text": "世界主要粮食作物有小麦、水稻、玉米等；经济作物包括棉花、糖料、可可、咖啡等；畜牧业与种植业分布相互联系。"}
+{"id": "HG05-04-006", "chapter": 5, "topic": "参考｜其余内容", "subtopic": "参考｜其余内容", "kind": "supplement", "priority": "reference", "text": "农业发展促进人类定居、人口增长、社会分工、城镇和文明的出现；古埃及、古巴比伦、古印度、中国以及中美洲等早期文明都与农业的发展密切相关。"}
+{"id": "HG05-04-007", "chapter": 5, "topic": "参考｜其余内容", "subtopic": "参考｜其余内容", "kind": "supplement", "priority": "reference", "text": "农业改变地表，影响土壤、植被、水循环等；农业技术、灌溉和土地利用方式也会带来水土流失、盐渍化、森林减少等环境问题。"}

@@ -1,0 +1,642 @@
+/* ------------------------------------------------------------------
+   Minecraft Java Edition 1.21.10 — title screen replica
+   The 800 × 450 stage is intentionally laid out in the pixels of the
+   reference screenshot. JS scales the stage to fit any 16:9 window.
+   ------------------------------------------------------------------ */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: sans-serif;
+  -webkit-font-smoothing: none;
+}
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+img { -webkit-user-drag: none; }
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+#stage {
+  position: relative;
+  flex: none;
+  width: 800px;
+  height: 450px;
+  overflow: hidden;
+  background: #000;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: default;
+}
+
+#panorama {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("assets/fallback-bg.png") center / 100% 100% no-repeat;
+  transition: filter 0.24s ease, transform 0.24s ease;
+}
+#stage:not([data-screen="main"]) #panorama {
+  filter: brightness(0.5) blur(var(--menu-blur, 1.35px));
+  transform: scale(1.015);
+}
+
+#scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.1) 0%, rgba(0,0,0,.42) 100%);
+  transition: opacity 0.24s ease;
+}
+#stage:not([data-screen="main"]) #scrim { opacity: 1; }
+
+/* New Year's Day guest: a transparent cutout of 华哥 that peeks out from the
+   left edge, behind the main-menu widgets. Hidden on every other screen. */
+#newyear-huage {
+  position: absolute;
+  left: -8px;
+  bottom: 0;
+  z-index: 1;
+  height: 306px;
+  width: auto;
+  max-width: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-112%);
+  transition: transform 3.4s cubic-bezier(.18, .72, .22, 1), opacity .9s ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(6px 8px 10px rgba(0, 0, 0, .28));
+  will-change: transform, opacity;
+}
+#newyear-huage.is-in {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+#stage:not([data-screen="main"]) #newyear-huage {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  transform: translateX(-112%) !important;
+  transition: none !important;
+}
+
+#screens { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.screen { position: absolute; inset: 0; pointer-events: none; }
+#screen-sub { overflow: hidden; }
+#screen-sub.enter { animation: sub-screen-in 0.16s ease-out both; }
+@keyframes sub-screen-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ----------------------------- main menu ----------------------------- */
+.logo {
+  position: absolute;
+  left: 75px;
+  top: 49px;
+  width: 650px;
+  height: 92.32px;
+  z-index: 3;
+  pointer-events: none;
+}
+.edition {
+  position: absolute;
+  left: 279px;
+  top: 125px;
+  width: 240px;
+  height: 30px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+#splash-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 255px;
+  height: 15px;
+  z-index: 4;
+  pointer-events: auto;
+  transform-origin: 50% 50%;
+  transform: rotate(-20deg) scale(1.055);
+  cursor: default;
+}
+#splash-wrap canvas { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+
+.floating-label { position: absolute; display: block; pointer-events: none; }
+
+/* ------------------------------ buttons ------------------------------ */
+.mc-btn {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  overflow: visible;
+  background-color: transparent;
+  background-image: url("assets/mc/textures/gui/sprites/widget/button.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.mc-btn:hover:not(:disabled),
+.mc-btn:focus-visible:not(:disabled),
+.mc-btn.selected {
+  background-image: url("assets/mc/textures/gui/sprites/widget/button_highlighted.png");
+}
+.mc-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  filter: brightness(0.94);
+}
+.mc-btn:disabled {
+  background-image: url("assets/mc/textures/gui/sprites/widget/button_disabled.png");
+  cursor: default;
+}
+.mc-label { position: absolute; display: block; pointer-events: none; }
+.mc-btn > .mc-label { z-index: 3; }
+
+.icon-btn-img {
+  position: absolute;
+  left: 4.5px;
+  top: 4.5px;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+
+.trial-gem {
+  position: absolute;
+  left: 320px;
+  top: 12px;
+  z-index: 2;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  background-image: url("assets/mc/textures/gui/sprites/icon/trial_available.png");
+  background-repeat: no-repeat;
+  background-size: 15px 90px;
+  background-position: 0 0;
+}
+.realms-news {
+  position: absolute;
+  left: 343px;
+  top: 6px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+}
+
+/* ------------------------------ tooltip ------------------------------ */
+#tooltip {
+  position: absolute;
+  z-index: 30;
+  display: block;
+  padding: 4px 6px 3px 6px;
+  pointer-events: none;
+  background: rgba(16, 0, 16, 0.94);
+  border: 2px solid #2a0a5e;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #100010;
+  color: #fff;
+  white-space: nowrap;
+}
+#tooltip .mc-label { position: static; }
+
+/* ------------------------------- toast ------------------------------- */
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  z-index: 80;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px 7px;
+  pointer-events: none;
+  background: rgba(17, 6, 22, 0.94);
+  border: 2px solid #4d3282;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #08000c;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast .mc-label { position: static; }
+
+/* ----------------------- generic sub-screen bits ---------------------- */
+.sub-label { position: absolute; display: block; pointer-events: none; z-index: 4; }
+.sub-panel {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.48);
+  border: 2px solid #101010;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.sub-panel.light { background: rgba(20, 20, 24, 0.4); }
+.sub-divider {
+  position: absolute;
+  z-index: 3;
+  height: 1px;
+  pointer-events: none;
+  background: rgba(160, 160, 160, 0.32);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.hint-text { z-index: 4; pointer-events: none; }
+.sub-dots { position: absolute; z-index: 4; pointer-events: none; }
+
+/* ------------------------------ sliders ------------------------------ */
+.mc-slider {
+  position: absolute;
+  height: 38px;
+  z-index: 5;
+  outline: 0;
+  background-color: transparent;
+  background-image: url("assets/mc/textures/gui/sprites/widget/slider.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mc-slider:hover, .mc-slider:focus-visible, .mc-slider.dragging {
+  background-image: url("assets/mc/textures/gui/sprites/widget/slider_highlighted.png");
+}
+.mc-slider .handle {
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 100%;
+  pointer-events: none;
+  background-image: url("assets/mc/textures/gui/sprites/widget/slider_handle.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  transform: translateX(-50%);
+}
+.mc-slider:hover .handle, .mc-slider:focus-visible .handle, .mc-slider.dragging .handle {
+  background-image: url("assets/mc/textures/gui/sprites/widget/slider_handle_highlighted.png");
+}
+.mc-slider .mc-label { z-index: 3; }
+
+/* ----------------------------- language ------------------------------ */
+.lang-row { cursor: pointer; }
+.lang-row.selected { background-image: url("assets/mc/textures/gui/sprites/widget/button_highlighted.png"); }
+
+/* ----------------------------- exam archive --------------------------- */
+.archive-row.selected { background-image: url("assets/mc/textures/gui/sprites/widget/button_highlighted.png"); }
+
+.exam-option.is-selected {
+  background-image: url("assets/mc/textures/gui/sprites/widget/button_highlighted.png");
+  box-shadow: inset 0 0 0 2px #ffe36e, inset 0 0 0 3px #5d4a0d;
+}
+.exam-option.is-correct {
+  background-image: url("assets/mc/textures/gui/sprites/widget/button_highlighted.png");
+  box-shadow: inset 0 0 0 2px #7cf07c, inset 0 0 0 3px #183f18;
+}
+.exam-option.is-wrong {
+  background-image: url("assets/mc/textures/gui/sprites/widget/button_highlighted.png");
+  box-shadow: inset 0 0 0 2px #ff7777, inset 0 0 0 3px #491616;
+}
+
+/* ------------------------- exam / builder modal ----------------------- */
+.exam-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: auto;
+}
+.exam-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 10, 14, 0.64);
+  backdrop-filter: blur(2px);
+}
+.exam-modal-panel {
+  background: rgba(14, 17, 22, 0.94);
+  border: 2px solid #080808;
+  box-shadow: inset 0 0 0 2px #4a4a4a, inset 0 0 0 3px #1b1b1b, 0 0 0 1px #000;
+}
+.exam-modal .sub-divider { z-index: 4; }
+.exam-modal .sub-label, .exam-modal .mc-btn, .exam-modal .mc-slider { z-index: 5; }
+
+/* --------------------- exam reading / answer surface ------------------- */
+.exam-scroll {
+  position: absolute;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 6;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: #737373 rgba(0, 0, 0, 0.3);
+}
+.exam-scroll::-webkit-scrollbar { width: 8px; }
+.exam-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.28); }
+.exam-scroll::-webkit-scrollbar-thumb { background: #6c6c6c; border: 1px solid #292929; }
+.exam-scroll::-webkit-scrollbar-thumb:hover { background: #8a8a8a; }
+.exam-scroll-tail { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+
+.exam-textarea {
+  position: absolute;
+  z-index: 7;
+  resize: none;
+  margin: 0;
+  padding: 9px 11px;
+  background: rgba(5, 8, 12, 0.78);
+  border: 2px solid #777d86;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px #11151a, 0 0 0 1px #000;
+  color: #f4f4f4;
+  caret-color: #ffe36e;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  outline: none;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+}
+.exam-textarea::placeholder { color: #8e97a3; }
+.exam-textarea:focus {
+  border-color: #ffe36e;
+  box-shadow: inset 0 0 0 2px #11151a, 0 0 0 2px rgba(255, 227, 110, 0.42);
+}
+.exam-textarea:disabled { opacity: 0.8; }
+
+.exam-num-input, .exam-fill-input {
+  position: absolute;
+  z-index: 7;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 2px 6px;
+  background: rgba(5, 8, 12, 0.82);
+  border: 2px solid #777d86;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px #11151a, 0 0 0 1px #000;
+  color: #f4f4f4;
+  caret-color: #ffe36e;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+  outline: none;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+}
+.exam-num-input { text-align: center; font-family: Consolas, "Microsoft YaHei", monospace; }
+.exam-fill-input { padding: 5px 10px; font-size: 16px; }
+.exam-num-input::placeholder, .exam-fill-input::placeholder { color: #8e97a3; }
+.exam-num-input:focus, .exam-fill-input:focus {
+  border-color: #ffe36e;
+  box-shadow: inset 0 0 0 2px #11151a, 0 0 0 2px rgba(255, 227, 110, 0.42);
+}
+.exam-num-input::-webkit-inner-spin-button, .exam-num-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.exam-dropzone {
+  position: absolute;
+  z-index: 7;
+  cursor: pointer;
+  pointer-events: auto;
+  background: rgba(43, 50, 62, 0.42);
+  border: 2px dashed #707782;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.52);
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.exam-dropzone:hover {
+  border-color: #b3bbc8;
+  background: rgba(57, 65, 80, 0.5);
+}
+.exam-dropzone .exam-drop-hint { pointer-events: none; z-index: 4; }
+.exam-thumbs {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  z-index: 6;
+  display: flex;
+  gap: 7px;
+  pointer-events: auto;
+}
+.exam-thumb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  background: #101318;
+  border: 2px solid #222;
+  box-shadow: 0 0 0 1px #c1c1c1, inset 0 0 0 1px #000;
+}
+.exam-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.exam-thumb-remove {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  z-index: 9;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #080808;
+  background: #8d2929;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font: bold 13px/14px sans-serif;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.exam-thumb-remove:hover { background: #b33a3a; }
+
+.exam-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: rgba(5, 19, 12, 0.72);
+  border: 4px dashed #8be88e;
+  box-shadow: inset 0 0 0 9px rgba(0, 0, 0, 0.32);
+}
+
+.exam-answer-display {
+  position: absolute;
+  z-index: 7;
+  padding: 10px 12px;
+  background: rgba(5, 8, 12, 0.64);
+  border: 2px solid #666c76;
+  box-shadow: inset 0 0 0 2px #11151a;
+  pointer-events: auto;
+}
+.exam-answer-text {
+  color: #f4f4f4;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.exam-answer-text.is-empty { color: #8e97a3; }
+.exam-review-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.exam-review-images img {
+  display: block;
+  height: 96px;
+  width: auto;
+  max-width: 190px;
+  object-fit: cover;
+  background: #111;
+  border: 2px solid #2c2c2c;
+  box-shadow: 0 0 0 1px #a9a9a9;
+}
+
+/* --------------------------- AI channel UI ----------------------------- */
+.ai-spinner {
+  position: absolute;
+  z-index: 6;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #5a5a5a;
+  border-top-color: #ffe36e;
+  border-radius: 50%;
+  animation: ai-spin 0.8s linear infinite;
+  pointer-events: none;
+}
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+.ai-connect-card {
+  position: absolute;
+  z-index: 6;
+  cursor: grab;
+  pointer-events: auto;
+  background-color: transparent;
+  background-image: url("assets/mc/textures/gui/sprites/widget/button_highlighted.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  border: 2px solid #070707;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 0 0 1px #000;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ai-connect-card:hover, .ai-connect-card:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.24), 0 0 0 2px #ffe36e;
+}
+.ai-connect-card.dragging { opacity: 0.6; cursor: grabbing; }
+.ai-connect-card .mc-label { z-index: 3; }
+
+/* ------------------------------- list -------------------------------- */
+.list-entry {
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+}
+
+/* ----------------------------- splash intro --------------------------- */
+/* The 800×400 hand-drawn GIF sits in the 800×450 logical stage with white
+   letterbox bars; it plays once, then fades out over 2s. */
+#splash-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  opacity: 1;
+  transition: opacity 2s ease;
+  pointer-events: auto;
+  will-change: opacity;
+}
+#splash-intro img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#splash-intro.is-fading { opacity: 0; }
+
+/* ------------------------------ goodbye ------------------------------ */
+#bye {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  pointer-events: auto;
+  cursor: pointer;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+#bye.show { opacity: 1; }
+#bye canvas { display: block; pointer-events: none; }
+
+/* ------------------------------ boot error --------------------------- */
+#boot-error {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: #fff;
+  background: #1b0707;
+  font: 15px/1.5 Consolas, monospace;
+}
+
+/* -------------------------- reduced motion --------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

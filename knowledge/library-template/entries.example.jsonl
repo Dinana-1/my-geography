@@ -1,0 +1,6 @@
+{"id":"EX-01-001","chapter":1,"topic":"示例术语一","kind":"definition","priority":"must","text":"示例术语一的定义：这里是必须背诵、适合考查的准确表述。"}
+{"id":"EX-01-002","chapter":1,"topic":"示例术语二","kind":"definition","priority":"reading","text":"示例术语二的说明：这里是必读理解的知识点。"}
+{"id":"EX-01-003","chapter":1,"topic":"示例原理","kind":"principle","priority":"reading","text":"示例原理：这里是一条可以用于出理解型选择题或判断题的教材表述。"}
+{"id":"EX-02-001","chapter":2,"topic":"示例概念","kind":"definition","priority":"must","text":"示例概念的定义：这里同样需要准确记忆，也可作为填空题锚点。"}
+{"id":"EX-02-002","chapter":2,"topic":"示例人物","kind":"fact","priority":"reference","text":"示例人物及其观点：这里是一条可作参考或干扰项素材的边缘知识。"}
+{"id":"EX-03-001","chapter":3,"topic":"综合案例","kind":"application","priority":"reading","text":"综合案例：这里是可以用于联系前序章节、展开论述的案例性表述。"}

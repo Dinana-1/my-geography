@@ -1,0 +1,1213 @@
+{
+  "ok": true,
+  "paper": {
+    "title": "人文地理学题组",
+    "totalPoints": 100,
+    "questions": [
+      {
+        "question_id": "HGQ-013162-01",
+        "type": "choice",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "如何发现人文地理学研究问题",
+        "stem": "人文地理学切入“一纵”问题、发现研究问题时，主要应从哪一方面入手分析？",
+        "question": "人文地理学切入“一纵”问题、发现研究问题时，主要应从哪一方面入手分析？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG01-05-013"
+        ],
+        "primary_priority": "must",
+        "explain": "人文地理学切入“一纵”问题，要从人类对不同地区自然资源的利用形式和利用强度来分析；决定利用形式和强度的是具有决策权的主体的“三观”以及在其指导下建立的正规和非正规制度和组织机构。",
+        "requirements": "",
+        "options": [
+          "各地自然景观的视觉差异",
+          "人类对不同地区自然资源的利用形式和利用强度",
+          "城市内部功能区的租金高低",
+          "社会群体的人口年龄构成"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-013162-02",
+        "type": "choice",
+        "chapter": 2,
+        "chapter_title": "研究主题和核心理论",
+        "topic": "文化扩散的定义及分类",
+        "stem": "文化扩散首先可以划分为哪两大基本类型？",
+        "question": "文化扩散首先可以划分为哪两大基本类型？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG02-05-001"
+        ],
+        "primary_priority": "must",
+        "explain": "文化扩散首先分为扩展扩散和迁移扩散两大基本类型；传染扩散、等级扩散、刺激扩散属于扩展扩散的具体方式。",
+        "requirements": "",
+        "options": [
+          "传染扩散和等级扩散",
+          "扩展扩散和迁移扩散",
+          "刺激扩散和迁移扩散",
+          "等级扩散和刺激扩散"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-013162-03",
+        "type": "choice",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口容量与适度人口",
+        "stem": "人口容量与适度人口的综合结论强调，合理的人口规模应当怎样？",
+        "question": "人口容量与适度人口的综合结论强调，合理的人口规模应当怎样？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-03-008"
+        ],
+        "primary_priority": "must",
+        "explain": "综合结论指出，合理的人口规模要求在一定时空内实现人口、资源、环境、经济、社会各要素协调可持续发展。",
+        "requirements": "",
+        "options": [
+          "以资源总量平均值为依据实现人口最大增长",
+          "优先扩大人口规模以形成劳动力优势",
+          "在一定时空内实现人口、资源、环境、经济、社会各要素协调可持续发展",
+          "只考虑自然环境和生态系统承受能力"
+        ],
+        "answer": 2
+      },
+      {
+        "question_id": "HGQ-013162-04",
+        "type": "choice",
+        "chapter": 3,
+        "chapter_title": "认识论和分析技术",
+        "topic": "参考｜其余章节内容",
+        "stem": "道德地理学主要关注下列哪一问题？",
+        "question": "道德地理学主要关注下列哪一问题？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG03-04-005"
+        ],
+        "primary_priority": "reference",
+        "explain": "道德地理学由人文主义的“感悟性”延伸而来，主要关注空间行动的道德判断；其弱点是强调内心求善求美，缺少众人接受的实践途径。",
+        "requirements": "",
+        "options": [
+          "地理现象深层结构的决定作用",
+          "工业区位中的运输费用最小化",
+          "人口再生产类型的转变过程",
+          "空间行动中的道德判断"
+        ],
+        "answer": 3
+      },
+      {
+        "question_id": "HGQ-013162-05",
+        "type": "choice",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口的自然结构和人口金字塔",
+        "stem": "按静态划分，人口年龄结构通常分为哪三类？",
+        "question": "按静态划分，人口年龄结构通常分为哪三类？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-05-002"
+        ],
+        "primary_priority": "must",
+        "explain": "人口年龄结构静态分为年轻型、成年型、老年型三类；动态分为增长型、稳定型、减少型三类。",
+        "requirements": "",
+        "options": [
+          "增长型、稳定型、减少型",
+          "年轻型、成年型、老年型",
+          "婴幼儿型、劳动型、老年型",
+          "高出生型、低出生型、负增长型"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-013162-06",
+        "type": "choice",
+        "chapter": 3,
+        "chapter_title": "认识论和分析技术",
+        "topic": "经验主义与实证主义",
+        "stem": "下列哪一项符合经验主义与实证主义认识路径的顺序？",
+        "question": "下列哪一项符合经验主义与实证主义认识路径的顺序？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG03-01-004"
+        ],
+        "primary_priority": "must",
+        "explain": "其认识路径为：感知经验→杂乱的事物→定义、分类、量度→有条理的事物→归纳、概括→法则和理论的建立→解释。",
+        "requirements": "",
+        "options": [
+          "法则和理论→感知经验→归纳、概括→定义、分类与量度→解释",
+          "解释→感知经验→法则和理论→归纳、概括→定义、分类与量度",
+          "感知经验→杂乱事物→定义、分类与量度→有条理的事物→归纳概括→建立法则和理论→解释",
+          "归纳、概括→感知经验→解释→定义、分类与量度→法则和理论"
+        ],
+        "answer": 2
+      },
+      {
+        "question_id": "HGQ-013162-07",
+        "type": "choice",
+        "chapter": 2,
+        "chapter_title": "研究主题和核心理论",
+        "topic": "各文化层次和物质、非物质文化的定义",
+        "stem": "精神文化又称意识文化，它在一个文化系统中处于什么地位？",
+        "question": "精神文化又称意识文化，它在一个文化系统中处于什么地位？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG02-04-004"
+        ],
+        "primary_priority": "reading",
+        "explain": "精神文化又称意识文化，包括价值观念、思维方式、道德情操、审美情趣、宗教感情、民族性格等，是文化整体的核心部分。",
+        "requirements": "",
+        "options": [
+          "满足衣食住行需要的基础层",
+          "文化整体的核心部分",
+          "具有强制性的正规制度",
+          "以物理实体为载体的有形文化"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-013162-08",
+        "type": "choice",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "城市发展过程",
+        "stem": "向心城市化阶段的主要表现是什么？",
+        "question": "向心城市化阶段的主要表现是什么？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-04-002"
+        ],
+        "primary_priority": "reading",
+        "explain": "向心城市化表现为区域要素和人口向城市聚集，城市数量、规模和城市人口比重上升，第二、第三产业成为主导。",
+        "requirements": "",
+        "options": [
+          "城市中心区人口向郊区迁移并带动产业扩散",
+          "城市由单中心向多中心大都市区演变",
+          "中产阶级回迁中心城区使旧城再开发",
+          "区域要素和人口向城市聚集，城市数量、规模和城市人口比重上升"
+        ],
+        "answer": 3
+      },
+      {
+        "question_id": "HGQ-013162-09",
+        "type": "choice",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口转变理论与模式",
+        "stem": "中国自20世纪70年代初实施大规模计划生育后，出生率迅速下降，1990年代自然增长率降至约1.0%。按人口转变五阶段模式，这时的中国已进入哪一阶段？",
+        "question": "中国自20世纪70年代初实施大规模计划生育后，出生率迅速下降，1990年代自然增长率降至约1.0%。按人口转变五阶段模式，这时的中国已进入哪一阶段？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-02-015"
+        ],
+        "primary_priority": "must",
+        "explain": "中国在20世纪70年代初开始大规模计划生育后，出生率迅速下降，1990年代自然增长率降至1.0%左右，进入后期扩张阶段。",
+        "requirements": "",
+        "options": [
+          "高位静止阶段",
+          "早期扩张阶段",
+          "后期扩张阶段",
+          "减退阶段"
+        ],
+        "answer": 2
+      },
+      {
+        "question_id": "HGQ-013162-10",
+        "type": "choice",
+        "chapter": 11,
+        "chapter_title": "尺度、领域、边界和地缘",
+        "topic": "城市政治",
+        "stem": "城市政治地理学主要关注城市化过程中哪些方面的关系？",
+        "question": "城市政治地理学主要关注城市化过程中哪些方面的关系？",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG11-05-001"
+        ],
+        "primary_priority": "reading",
+        "explain": "城市政治地理学从区位传统、计量革命和激进地理学发展而来，关注城市化过程中资本、权力和空间的关系。",
+        "requirements": "",
+        "options": [
+          "气候、土壤和水文的关系",
+          "资本、权力和空间的关系",
+          "选区边界、投票倾向和议席分配的关系",
+          "民族、语言和宗教的静态分布"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-013162-11",
+        "type": "judgment",
+        "chapter": 11,
+        "chapter_title": "尺度、领域、边界和地缘",
+        "topic": "城市政治",
+        "stem": "判断：城市企业主义批评认为，它可能忽视公共服务和社会公正，并造成城市景观趋同。",
+        "question": "判断：城市企业主义批评认为，它可能忽视公共服务和社会公正，并造成城市景观趋同。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG11-05-004"
+        ],
+        "primary_priority": "reading",
+        "explain": "城市企业主义以吸引投资、提升城市形象、举办大型活动和改善基础设施来促进增长；批评认为它可能忽视公共服务和社会公正，并造成城市景观趋同。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-013162-12",
+        "type": "judgment",
+        "chapter": 11,
+        "chapter_title": "尺度、领域、边界和地缘",
+        "topic": "城市政治",
+        "stem": "判断：经济特区、高新区、大学城等政策特区，是城市通过特殊制度和空间安排吸引资本、生产新的政治—制度空间的形式。",
+        "question": "判断：经济特区、高新区、大学城等政策特区，是城市通过特殊制度和空间安排吸引资本、生产新的政治—制度空间的形式。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG11-05-005"
+        ],
+        "primary_priority": "reading",
+        "explain": "政策特区是城市通过特殊制度和空间安排吸引资本、生产新的政治—制度空间的形式。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-013162-13",
+        "type": "judgment",
+        "chapter": 6,
+        "chapter_title": "工业的出现与工业区位",
+        "topic": "工业区位论",
+        "stem": "判断：韦伯工业区位论认为，理想的工业区位应选在生产费用最低的地点。",
+        "question": "判断：韦伯工业区位论认为，理想的工业区位应选在生产费用最低的地点。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG06-02-003"
+        ],
+        "primary_priority": "reading",
+        "explain": "韦伯认为影响工业区位的因素主要有原料和燃料费用、劳动力成本、运费以及集聚等，理想工业区位应选在生产费用最低的地点。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0
+      },
+      {
+        "question_id": "HGQ-013162-14",
+        "type": "judgment",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口出生与死亡的统计指标",
+        "stem": "判断：平均预期寿命反映该时期人口的平均寿命，平均预期寿命高也就等于长寿。",
+        "question": "判断：平均预期寿命反映该时期人口的平均寿命，平均预期寿命高也就等于长寿。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-01-008"
+        ],
+        "primary_priority": "reading",
+        "explain": "平均预期寿命根据年龄别死亡率计算，反映的是死亡水平，不是该时期人口的平均寿命；平均预期寿命高也不等于长寿。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-013162-15",
+        "type": "judgment",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "现代城市发展的动力",
+        "stem": "判断：工业化是城市化的后续动力，第三产业是城市化的直接动力。",
+        "question": "判断：工业化是城市化的后续动力，第三产业是城市化的直接动力。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-01-005",
+          "HG07-01-004"
+        ],
+        "primary_priority": "reading",
+        "explain": "工业化是城市化的直接动力，第三产业是城市化的后续动力，题干把二者颠倒了。",
+        "requirements": "",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1
+      },
+      {
+        "question_id": "HGQ-013162-16",
+        "type": "fill",
+        "chapter": 2,
+        "chapter_title": "研究主题和核心理论",
+        "topic": "人文地理学五大主题",
+        "stem": "文化通过同代人传播而不断扩大覆盖区域的过程，称为____。",
+        "question": "文化通过同代人传播而不断扩大覆盖区域的过程，称为____。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG02-01-003"
+        ],
+        "primary_priority": "must",
+        "explain": "同代人之间的传播使文化覆盖的区域扩大，这一过程就是文化扩散。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "文化扩散"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-17",
+        "type": "fill",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口转变理论与模式",
+        "stem": "在人口转变五阶段模式中，出生率继续下降并开始低于死亡率、人口出现负增长的阶段是____阶段。",
+        "question": "在人口转变五阶段模式中，出生率继续下降并开始低于死亡率、人口出现负增长的阶段是____阶段。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG04-02-010"
+        ],
+        "primary_priority": "must",
+        "explain": "减退阶段出生率继续下降并开始低于死亡率，人口出现负增长。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "减退"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-18",
+        "type": "fill",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "人文地理学的主要学科特性",
+        "stem": "人文地理学既有人文社会科学性，又有地理学自身的区域性和____。",
+        "question": "人文地理学既有人文社会科学性，又有地理学自身的区域性和____。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG01-04-001"
+        ],
+        "primary_priority": "must",
+        "explain": "人文地理学是研究地球表层自然环境和人类活动相互作用的交叉学科，既有人文社会科学性，又有地理学自身的区域性和综合性。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "综合性"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-19",
+        "type": "fill",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "如何发现人文地理学研究问题",
+        "stem": "人文地理学研究问题的发现路径包括从社会实践发现问题、从学术概念理论体系发现问题，以及从____发现问题。",
+        "question": "人文地理学研究问题的发现路径包括从社会实践发现问题、从学术概念理论体系发现问题，以及从____发现问题。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG01-05-002"
+        ],
+        "primary_priority": "must",
+        "explain": "发现人文地理学研究问题的三条路径是：从社会实践发现问题、从学术概念理论体系发现问题、从研究方法发现问题。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "研究方法"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-20",
+        "type": "fill",
+        "chapter": 7,
+        "chapter_title": "聚落与城市发展",
+        "topic": "城市内部空间结构模型",
+        "stem": "城市内部空间结构的多核模型由美国地理学家哈里斯与____在1945年提出。",
+        "question": "城市内部空间结构的多核模型由美国地理学家哈里斯与____在1945年提出。",
+        "score": 1.5,
+        "points": 1.5,
+        "reference_ids": [
+          "HG07-06-003"
+        ],
+        "primary_priority": "must",
+        "explain": "多核模型由美国地理学家哈里斯和乌尔曼于1945年提出。",
+        "requirements": "",
+        "blanks": [
+          {
+            "answers": [
+              "乌尔曼"
+            ]
+          }
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-21",
+        "type": "term",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口结构对区域发展的影响",
+        "stem": "请解释“民族结构对区域发展的影响”。",
+        "question": "请解释“民族结构对区域发展的影响”。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG04-06-006"
+        ],
+        "primary_priority": "reading",
+        "explain": "本题考查人口结构对区域发展影响中的民族结构维度。",
+        "requirements": "要求：按核心意思作答，不必逐字复述。",
+        "gradingCriteria": [
+          "民族构成与分布会影响区域文化和社会关系",
+          "民族结构会影响公共服务和区域政策",
+          "统一多民族国家要重视民族结构的区域差异"
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-22",
+        "type": "term",
+        "chapter": 5,
+        "chapter_title": "农业起源、发展和分布",
+        "topic": "农业区位论",
+        "stem": "请解释农业区位论中距中心城市距离变化与土地利用类型变化之间的关系。",
+        "question": "请解释农业区位论中距中心城市距离变化与土地利用类型变化之间的关系。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG05-02-018"
+        ],
+        "primary_priority": "reading",
+        "explain": "本题考查农业区位论中距离、运费、收益与土地利用类型调整之间的关系。",
+        "requirements": "要求：按核心意思作答，不必逐字复述。",
+        "gradingCriteria": [
+          "随着与中心城市距离增加，运费上升",
+          "原农产品的收益随之下降",
+          "当收益低于其他农产品时，农民会调整生产方向，土地利用类型随之改变"
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-23",
+        "type": "term",
+        "chapter": 3,
+        "chapter_title": "认识论和分析技术",
+        "topic": "空间分析方法：主要数学模型和应用",
+        "stem": "请解释“地理系统优化调控研究”。",
+        "question": "请解释“地理系统优化调控研究”。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG03-02-015"
+        ],
+        "primary_priority": "reading",
+        "explain": "本题考查空间分析方法主要数学模型和应用中的地理系统优化调控研究。",
+        "requirements": "要求：按核心意思作答，不必逐字复述。",
+        "gradingCriteria": [
+          "属于空间分析方法中数学模型应用的一类研究",
+          "运用系统控制论、大系统理论、灰色系统控制理论等",
+          "研究对象是人地系统的优化调控"
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-24",
+        "type": "term",
+        "chapter": 4,
+        "chapter_title": "人口和区域发展",
+        "topic": "人口的自然结构和人口金字塔",
+        "stem": "请解释“年轻型人口年龄结构”。",
+        "question": "请解释“年轻型人口年龄结构”。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG04-05-003"
+        ],
+        "primary_priority": "must",
+        "explain": "本题考查人口年龄结构中年轻型（增长型）的划分指标和人口金字塔形态。",
+        "requirements": "要求：按核心意思作答，不必逐字复述。",
+        "gradingCriteria": [
+          "0—14岁人口比重大于40%",
+          "60岁及以上人口比重小于5%，65岁及以上人口比重小于4%",
+          "老少比小于15%，年龄中位数小于20岁",
+          "人口金字塔呈上尖下宽的典型金字塔形"
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-25",
+        "type": "concept",
+        "chapter": 11,
+        "chapter_title": "尺度、领域、边界和地缘",
+        "topic": "城市政治",
+        "stem": "请陈述城市治理中政府力、市场力与社会力的作用关系。",
+        "question": "请陈述城市治理中政府力、市场力与社会力的作用关系。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG11-05-006"
+        ],
+        "primary_priority": "reading",
+        "explain": "本题考查城市政治中政府力、市场力和社会力对城市空间的作用。",
+        "requirements": "要求：按核心意思作答，不必逐字复述。",
+        "gradingCriteria": [
+          "城市治理中存在政府力、市场力、社会力三种力量",
+          "三种力量围绕城市空间资源展开领域化、再领域化和去领域化",
+          "三种力量共同塑造城市空间"
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-26",
+        "type": "concept",
+        "chapter": 1,
+        "chapter_title": "绪论",
+        "topic": "人文地理学研究对象",
+        "stem": "请陈述人文地理学区域研究范式的基本内容。",
+        "question": "请陈述人文地理学区域研究范式的基本内容。",
+        "score": 5,
+        "points": 5,
+        "reference_ids": [
+          "HG01-03-003"
+        ],
+        "primary_priority": "must",
+        "explain": "本题考查人文地理学研究对象中的区域研究范式。",
+        "requirements": "要求：按核心意思作答，不必逐字复述。",
+        "gradingCriteria": [
+          "人类活动发生在特定地域",
+          "人文地理学并不研究人文现象的所有方面",
+          "从地域的观点研究人文现象的区域差异、区域分布、区域特征及其形成过程、发展规律和演变趋向"
+        ]
+      },
+      {
+        "question_id": "HGQ-013162-27",
+        "type": "essay",
+        "chapter": 11,
+        "chapter_title": "尺度、领域、边界和地缘",
+        "topic": "政治地理学的研究对象与发展",
+        "stem": "结合高质量共建“一带一路”和推动构建人类命运共同体的战略实践，运用课程中政治地理学关于政治与空间、领域和边界的知识，工业分布中区域协作与全球一体化的知识，以及城市地域结构演变动力的知识，论述共建“一带一路”的空间影响与治理意义，并举例说明。",
+        "question": "结合高质量共建“一带一路”和推动构建人类命运共同体的战略实践，运用课程中政治地理学关于政治与空间、领域和边界的知识，工业分布中区域协作与全球一体化的知识，以及城市地域结构演变动力的知识，论述共建“一带一路”的空间影响与治理意义，并举例说明。",
+        "score": 40,
+        "points": 40,
+        "reference_ids": [
+          "HG11-01-001",
+          "HG11-05-008",
+          "HG06-01-008",
+          "HG07-07-002"
+        ],
+        "primary_priority": "reading",
+        "explain": "命题意图：以共建“一带一路”和人类命运共同体为真实战略背景，考查政治地理学关于权力、领域与边界的视角，工业分布的区域协作与全球一体化因素，以及城市地域结构演变的集聚力与离散力，并注意城市与区域治理的多尺度性。",
+        "requirements": "要求：观点明确，条理清晰，结合实例说明。",
+        "gradingCriteria": [
+          "能说明政治地理学研究政治现象的分布、空间联系和空间差异，并分析权力和冲突如何作用于空间、生产不同尺度的领域和边界，以及领域和边界如何反作用于政治决策和行动",
+          "能运用工业分布中的区域协作和全球一体化因素，说明区域合作组织、跨区域跨国企业合作和生产环节转移对工业布局的影响，并据此分析共建“一带一路”对产业协作和空间布局的影响",
+          "能运用城市地域结构演变的两大动力——集聚力与离散力，说明节点城市和区域空间扩展中的集聚与扩散关系",
+          "能从治理角度指出，城市政体理论偏重政治偏好而弱化政策分析、多集中城市层面而忽略多尺度、强调经济力量而对国家制度调节关注不足，据此说明共建“一带一路”的空间治理需要多尺度和制度调节视角",
+          "能结合具体合作案例说明空间影响或治理意义，论述有实例支撑"
+        ],
+        "theme_title": "共建“一带一路”倡议与人类命运共同体",
+        "web_sources": [
+          {
+            "title": "国家国际发展合作署举行2025年第四季度例行记者会（全文稿）",
+            "url": "http://www.cidca.gov.cn/20251230/23a1c09102d74905831206b6306b76d2/c.html",
+            "snippet": "习近平主席提出构建人类命运共同体重要理念，中国愿同各方深化发展合作，共同高质量共建“一带一路”。"
+          },
+          {
+            "title": "不断拓展高质量共建“一带一路” 共赢发展新空间",
+            "url": "https://yndrc.yn.gov.cn/ztzl/ynzdfwrrydyljs/ywsdlb/202512/t20251230_3742800.html",
+            "snippet": "坚持共商共建共享，提升务实合作质效，推动“十五五”时期高质量共建“一带一路”工作不断取得新进展新成效。"
+          },
+          {
+            "title": "习近平外交思想研究中心：新征程上续写构建人类命运共同体的时代华章",
+            "url": "http://www.nopss.gov.cn/n1/2025/1230/c219544-40635496.html",
+            "snippet": "坚定不移推进高质量共建“一带一路”，为推动构建人类命运共同体作出更大贡献。"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "provider": "deepseek-account",
+    "model": "deepseek-flash",
+    "generatedAt": 1798258211790,
+    "generation": {
+      "template": "human-geography-v1",
+      "kb_id": "human-geography-v1",
+      "kb_version": "2026-12-26",
+      "library_id": "human-geography-v1",
+      "library_title": "人文地理学（第三版）· 用户知识库",
+      "library_folder": "human-geography",
+      "kb_entry_count": 490,
+      "seed": 4077013162,
+      "direct_core_mode": true,
+      "diagram_anchors_excluded": [
+        "HG01-01-002",
+        "HG01-01-003",
+        "HG04-05-001"
+      ],
+      "guideline_files": {
+        "principles": "出题原则_用户提供_v1.md",
+        "template": "标准题组模板_v1.md"
+      },
+      "type_allocation": {
+        "choice": {
+          "count": 10,
+          "perScore": 1.5,
+          "subtotal": 15
+        },
+        "judgment": {
+          "count": 5,
+          "perScore": 1.5,
+          "subtotal": 7.5
+        },
+        "fill": {
+          "count": 5,
+          "perScore": 1.5,
+          "subtotal": 7.5
+        },
+        "term": {
+          "count": 4,
+          "perScore": 5,
+          "subtotal": 20
+        },
+        "concept": {
+          "count": 2,
+          "perScore": 5,
+          "subtotal": 10
+        },
+        "essay": {
+          "count": 1,
+          "perScore": 40,
+          "subtotal": 40
+        }
+      },
+      "chapter_weights": [
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        3
+      ],
+      "chapter_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "priority_weights": {
+        "must": 3,
+        "reading": 2,
+        "reference": 1
+      },
+      "totalScore": 100,
+      "timeLimit": 120,
+      "web_research": [
+        {
+          "theme": "共建“一带一路”倡议与人类命运共同体",
+          "query": "site:gov.cn 共建一带一路 人类命运共同体 2025 政策",
+          "via": "search-api",
+          "sources": [
+            {
+              "title": "国家国际发展合作署举行2025年第四季度例行记者会（全文稿）",
+              "url": "http://www.cidca.gov.cn/20251230/23a1c09102d74905831206b6306b76d2/c.html",
+              "snippet": "习近平主席提出构建人类命运共同体重要理念，已经从理念主张发展成为科学体系，从美好愿景转化为丰富实践，从中国倡议扩大为国际共识。\n中国愿同各方深化发展合作，共同高质量共建“一带一路”，认真落实全球发展倡议，全球安全倡议，全球文明倡议，全球治理倡议，让中国式现代化发展成果更多更好惠及各国人民，为构建人类命运共同体作出更大贡献。\n二是服务共建“一带一路”和落实四大全球倡议。"
+            },
+            {
+              "title": "深入学习贯彻习近平外交思想 谱写中国特色大国外交壮丽新篇",
+              "url": "https://hochiminhcity.china-consulate.gov.cn/xwdt/202601/t20260128_11846383.html",
+              "snippet": "### 深入学习贯彻习近平外交思想 谱写中国特色大国外交壮丽新篇\n2026-01-28 10:42\n一、党的二十届四中全会为新征程上中国外交作出战略部署\n二、周边命运共同体建设取得重要进展\n理论层面，中央周边工作会议确立了周边命运共同体理论体系。2025年4月召开的中央周边工作会议，系统总结新时代以来周边工作的成就和经验，明确了今后一个时期周边工作的目标任务和思路举措。"
+            },
+            {
+              "title": "不断拓展高质量共建“一带一路” 共赢发展新空间",
+              "url": "https://yndrc.yn.gov.cn/ztzl/ynzdfwrrydyljs/ywsdlb/202512/t20251230_3742800.html",
+              "snippet": "“十五五”时期是基本实现社会主义现代化夯实基础、全面发力的关键时期，必须坚持以习近平新时代中国特色社会主义思想为指导，统筹发展和安全，坚持共商共建共享，提升务实合作质效，推动“十五五”时期高质量共建“一带一路”工作不断取得新进展新成效，为实现中华民族伟大复兴和推动构建人类命运共同体作出新的更大贡献。\n一、深入学习领会党的二十届四中全会精神\n三、扎实推进“十五五”时期高质量共建“一带一路”走深走实"
+            },
+            {
+              "title": "习近平外交思想研究中心：新征程上续写构建人类命运共同体的时代华章",
+              "url": "http://www.nopss.gov.cn/n1/2025/1230/c219544-40635496.html",
+              "snippet": "##### 习近平外交思想研究中心2025年12月30日09:28来源：光明日报\n2023年12月，习近平总书记在中央外事工作会议上发表重要讲话，...实现路径、...基本支撑、\n（二）扎实推进高质量共建“一带一路”\n习近平总书记在《习近平谈治国理政》第五卷中指出，要坚持一张蓝图绘到底，一茬接着一茬干，勇于战胜各种风险挑战，坚定不移推进高质量共建“一带一路”，为推动构建人类命运共同体作出更大贡献。"
+            }
+          ]
+        }
+      ],
+      "slot_plan": [
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 1,
+          "priority": "must",
+          "anchor_ids": [
+            "HG01-05-013"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 2,
+          "priority": "must",
+          "anchor_ids": [
+            "HG02-05-001"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-03-008"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 3,
+          "priority": "reference",
+          "anchor_ids": [
+            "HG03-04-005"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-05-002"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 3,
+          "priority": "must",
+          "anchor_ids": [
+            "HG03-01-004"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 2,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG02-04-004"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 7,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG07-04-002"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-02-015"
+          ]
+        },
+        {
+          "type": "choice",
+          "score": 1.5,
+          "chapter": 11,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG11-05-001"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 11,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG11-05-004"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 11,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG11-05-005"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 6,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG06-02-003"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 4,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG04-01-008"
+          ]
+        },
+        {
+          "type": "judgment",
+          "score": 1.5,
+          "chapter": 7,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG07-01-005"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG02-03-001",
+            "HG04-03-005",
+            "HG02-07-002",
+            "HG03-01-006",
+            "HG04-03-009",
+            "HG04-02-010",
+            "HG01-04-001",
+            "HG03-03-002",
+            "HG02-01-003",
+            "HG04-03-007",
+            "HG03-01-012",
+            "HG02-03-002",
+            "HG01-03-005",
+            "HG01-05-012",
+            "HG04-03-001",
+            "HG02-07-004",
+            "HG07-06-003",
+            "HG01-05-002",
+            "HG01-04-007",
+            "HG04-02-007"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG02-03-001",
+            "HG04-03-005",
+            "HG02-07-002",
+            "HG03-01-006",
+            "HG04-03-009",
+            "HG04-02-010",
+            "HG01-04-001",
+            "HG03-03-002",
+            "HG02-01-003",
+            "HG04-03-007",
+            "HG03-01-012",
+            "HG02-03-002",
+            "HG01-03-005",
+            "HG01-05-012",
+            "HG04-03-001",
+            "HG02-07-004",
+            "HG07-06-003",
+            "HG01-05-002",
+            "HG01-04-007",
+            "HG04-02-007"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG02-03-001",
+            "HG04-03-005",
+            "HG02-07-002",
+            "HG03-01-006",
+            "HG04-03-009",
+            "HG04-02-010",
+            "HG01-04-001",
+            "HG03-03-002",
+            "HG02-01-003",
+            "HG04-03-007",
+            "HG03-01-012",
+            "HG02-03-002",
+            "HG01-03-005",
+            "HG01-05-012",
+            "HG04-03-001",
+            "HG02-07-004",
+            "HG07-06-003",
+            "HG01-05-002",
+            "HG01-04-007",
+            "HG04-02-007"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG02-03-001",
+            "HG04-03-005",
+            "HG02-07-002",
+            "HG03-01-006",
+            "HG04-03-009",
+            "HG04-02-010",
+            "HG01-04-001",
+            "HG03-03-002",
+            "HG02-01-003",
+            "HG04-03-007",
+            "HG03-01-012",
+            "HG02-03-002",
+            "HG01-03-005",
+            "HG01-05-012",
+            "HG04-03-001",
+            "HG02-07-004",
+            "HG07-06-003",
+            "HG01-05-002",
+            "HG01-04-007",
+            "HG04-02-007"
+          ]
+        },
+        {
+          "type": "fill",
+          "score": 1.5,
+          "priority": "must",
+          "fill_candidates": [
+            "HG02-03-001",
+            "HG04-03-005",
+            "HG02-07-002",
+            "HG03-01-006",
+            "HG04-03-009",
+            "HG04-02-010",
+            "HG01-04-001",
+            "HG03-03-002",
+            "HG02-01-003",
+            "HG04-03-007",
+            "HG03-01-012",
+            "HG02-03-002",
+            "HG01-03-005",
+            "HG01-05-012",
+            "HG04-03-001",
+            "HG02-07-004",
+            "HG07-06-003",
+            "HG01-05-002",
+            "HG01-04-007",
+            "HG04-02-007"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 4,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG04-06-006"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 5,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG05-02-018"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 3,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG03-02-015"
+          ]
+        },
+        {
+          "type": "term",
+          "score": 5,
+          "chapter": 4,
+          "priority": "must",
+          "anchor_ids": [
+            "HG04-05-003"
+          ]
+        },
+        {
+          "type": "concept",
+          "score": 5,
+          "chapter": 11,
+          "priority": "reading",
+          "anchor_ids": [
+            "HG11-05-006"
+          ]
+        },
+        {
+          "type": "concept",
+          "score": 5,
+          "chapter": 1,
+          "priority": "must",
+          "anchor_ids": [
+            "HG01-03-003"
+          ]
+        },
+        {
+          "type": "essay",
+          "score": 40,
+          "anchor_ids": [
+            "HG11-01-001",
+            "HG11-05-008",
+            "HG06-01-008",
+            "HG07-07-002"
+          ],
+          "theme": "共建“一带一路”倡议与人类命运共同体"
+        }
+      ]
+    },
+    "library": {
+      "id": "human-geography-v1",
+      "title": "人文地理学（第三版）· 用户知识库",
+      "shortTitle": "人文地理学",
+      "version": "2026-12-26",
+      "folder": "human-geography"
+    }
+  },
+  "_request": {
+    "libraryId": "human-geography-v1",
+    "typeCounts": {
+      "choice": 10,
+      "judgment": 5,
+      "fill": 5,
+      "term": 4,
+      "concept": 2,
+      "essay": 1
+    },
+    "perScore": {
+      "choice": 1.5,
+      "judgment": 1.5,
+      "fill": 1.5,
+      "term": 5,
+      "concept": 5,
+      "essay": 40
+    },
+    "timeLimit": 120,
+    "chapterWeights": [
+      3,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      1,
+      1,
+      1,
+      3
+    ],
+    "priorityWeights": {
+      "must": 3,
+      "reading": 2,
+      "reference": 1
+    },
+    "excludeAnchorIds": [
+      "HG07-02-002",
+      "HG07-07-007",
+      "HG04-04-002",
+      "HG01-04-009",
+      "HG07-03-004",
+      "HG07-07-003",
+      "HG03-03-001",
+      "HG11-02-014",
+      "HG05-02-019",
+      "HG01-04-002",
+      "HG05-03-001",
+      "HG02-01-004",
+      "HG01-03-002",
+      "HG11-05-002",
+      "HG06-01-006",
+      "HG02-07-001",
+      "HG02-07-003",
+      "HG02-06-003",
+      "HG02-05-006",
+      "HG07-06-001",
+      "HG02-08-003",
+      "HG04-03-006",
+      "HG04-03-011",
+      "HG01-05-018",
+      "HG04-02-013",
+      "HG08-02-001",
+      "HG04-07-001",
+      "HG01-06-004",
+      "HG04-01-004",
+      "HG03-04-007",
+      "HG11-03-004",
+      "HG06-01-007",
+      "HG04-05-004",
+      "HG02-07-005",
+      "HG04-02-011",
+      "HG08-01-004",
+      "HG09-01-004",
+      "HG03-01-013",
+      "HG04-02-005",
+      "HG03-04-011",
+      "HG01-01-004",
+      "HG02-01-006",
+      "HG04-03-002",
+      "HG02-05-002",
+      "HG07-07-001",
+      "HG07-06-002",
+      "HG11-05-003",
+      "HG07-04-003",
+      "HG03-01-015",
+      "HG01-05-015",
+      "HG03-03-005",
+      "HG04-07-002"
+    ]
+  }
+}

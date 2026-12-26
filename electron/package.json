@@ -1,0 +1,13 @@
+{
+  "name": "my-geography-desktop",
+  "version": "2.9.0",
+  "private": true,
+  "description": "我的地理 — MY GEOGRAPHY 桌面版（Electron 便携版）",
+  "main": "main.cjs",
+  "scripts": {
+    "package": "node ../tools/build_electron.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1"
+  }
+}

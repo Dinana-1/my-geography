@@ -1,0 +1,32 @@
+{
+  "name": "@local/my-geography-ai-channel",
+  "version": "2.9.0",
+  "private": true,
+  "type": "module",
+  "description": "MY GEOGRAPHY 的专用 DeepSeek AI 通道：从 knowledge/libraries/ 加载可插拔题库与出题准则，按当前题库生成并批改，存档按各自题库快照批改。",
+  "exports": {
+    ".": "./ai-channel/index.js",
+    "./locale/*.json": "./ai-channel/locale/*.json",
+    "./icon": "./ai-channel/icon.svg"
+  },
+  "files": [
+    "ai-channel",
+    "index.html",
+    "styles.css",
+    "app.js",
+    "js",
+    "assets",
+    "knowledge",
+    "preview*.png",
+    "README.md",
+    "logo-ai/README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./ai-channel/cordis.patch.yml"
+    }
+  }
+}

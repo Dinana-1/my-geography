@@ -1,0 +1,4 @@
+- insert:
+    - id: my-geography-ai-channel
+      name: '@local/my-geography-ai-channel'
+      config: {}
