@@ -2,7 +2,7 @@
 
 ## 下载
 
-[下载我的地理 v2.9.0 便携版（Windows，约 182MB）](https://github.com/Dinana-1/my-geography/releases/latest/download/%E6%88%91%E7%9A%84%E5%9C%B0%E7%90%86-%E4%BE%BF%E6%90%BA%E7%89%88-2.9.0.zip)
+[下载我的地理 v2.9.0 便携版（Windows，约 182MB）](https://github.com/Dinana-1/my-geography/releases/latest/download/my-geography-2.9.0-portable.zip)
 
 打开 **`index.html`** 即可直接运行（双击、`file://` 均可，纯静态页面，无需自建服务器）。查看存档、继续作答、查看已交卷试卷等本地功能离线可用；**AI 出题、主观题批改和图片上传评分需要连接 DeepSeek**（通过下文自带的专用 AI 通道，使用 DeepSeek Harness 已登录的模型账号）。
 
