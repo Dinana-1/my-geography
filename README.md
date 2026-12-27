@@ -2,11 +2,11 @@
 
 ## 下载
 
-[下载我的地理 v2.10.0 便携版（Windows，约 182MB）](https://github.com/Dinana-1/my-geography/releases/latest/download/my-geography-2.10.0-portable.zip)
+[下载我的地理 v2.10.1 便携版（Windows，约 182MB）](https://github.com/Dinana-1/my-geography/releases/latest/download/my-geography-2.10.1-portable.zip)
 
 打开 **`index.html`** 即可直接运行（双击、`file://` 均可，纯静态页面，无需自建服务器）。查看存档、继续作答、查看已交卷试卷等本地功能离线可用；**AI 出题、主观题批改和图片上传评分需要连接 DeepSeek**（通过下文自带的专用 AI 通道，使用 DeepSeek Harness 已登录的模型账号）。
 
-> **Windows 桌面版（v2.10.0）**：本机已构建 **Electron 便携版**。双击桌面快捷方式 **`我的地理`**（经典 Minecraft 草方块图标）启动，程序位于 `C:\Users\laojun\Desktop\我的地理-便携版\我的地理.exe`。把桌面快捷方式拖进新的 DeepSeek 会话即可安装/启用 AI 通道；详见下文「Electron 便携版 · 我的地理」。
+> **Windows 桌面版（v2.10.1）**：本机已构建 **Electron 便携版**。双击桌面快捷方式 **`我的地理`**（经典 Minecraft 草方块图标）启动，程序位于 `C:\Users\laojun\Desktop\我的地理-便携版\我的地理.exe`。把桌面快捷方式拖进新的 DeepSeek 会话即可安装/启用 AI 通道；详见下文「Electron 便携版 · 我的地理」。
 
 ![开屏动画预览（猫耳少女与 Dinana）](preview-splash.png)
 
@@ -44,7 +44,7 @@
 
 主菜单在 **800 × 450** 的基准舞台上按参考截图逐像素排布，再按窗口大小等比缩放（16:9 等比居中，其它比例自动加黑边）。
 
-- **Electron 便携版（v2.10.0）**：`我的地理.exe` 双击即用、无需安装；1280×720 窗口（F11 全屏）、经典草方块图标、标题「我的地理」。便携版根目录同时是合法的 DeepSeek 插件包，桌面快捷方式带 `--dsh-plugin-root` 参数和连接说明，拖进会话即可让 AI 安装本地 AI 通道。v2.10.0 起「生成新的套题」可调 **题库 / AI 混合比例**，默认 50% / 50%。
+- **Electron 便携版（v2.10.1）**：`我的地理.exe` 双击即用、无需安装；1280×720 窗口（F11 全屏）、经典草方块图标、标题「我的地理」。便携版根目录同时是合法的 DeepSeek 插件包，桌面快捷方式带 `--dsh-plugin-root` 参数和连接说明，拖进会话即可让 AI 安装本地 AI 通道。v2.10.0 起「生成新的套题」可调 **题库 / AI 混合比例**，默认 50% / 50%；v2.10.1 修复答卷/成绩界面鼠标滚轮无法滚动。
 - **开屏动画**：打开应用先播放用户自己的手绘动画 `assets/ui/splash-dinana.gif`（去水印版：800×400、25fps、100 帧、4.68 秒、**只播一遍**），铺在 800×450 舞台内（上下白边与白底融为一体）；**播完立即用 2 秒淡出**，随后主菜单才可操作（总遮挡约 6.68 秒；`#screens` 在播放期间 `inert`，避免误点）。动画结束后 `window.__MC_SPLASH_DONE=true`、`document.documentElement.dataset.splash="done"`，并派发 `mc:splash-done` 事件；`window.__MC.splashDone` 可查询。GIF 本身移除了「画世界 Pro」水印并做了相邻帧混合补帧；原文件 `未命名画布.gif` 未改动。
 - **主界面背景音乐**：开屏完全结束后才开始播放从用户视频提取的 BGM（已裁掉开头静音），循环播放并带淡入淡出；离开主界面即淡出停止，回来从头播放。选项页可开关（默认开）、调节音量，并在常规曲 / 元旦特辑之间切换；**1 月 1 日当天自动替换为元旦特辑**。详见下文「主界面背景音乐」。
 - **元旦华哥**：**1 月 1 日当天**开屏结束进入主界面后，华哥的透明抠图从**左侧用 3.4 秒缓慢滑入**，停在菜单按钮/标题后面（不挡点击）；离开主界面即隐藏，回到主界面或跨零点进入元旦会重新滑入。详见下文「元旦华哥」。
@@ -117,17 +117,17 @@
 - **入场动画**：进入主界面后，`#newyear-huage` 从 `translateX(-112%)` 在 **3.4 秒**内按 `cubic-bezier(.18,.72,.22,1)` 缓慢滑到 `translateX(0)`，同时 0.9 秒淡入；初始顶边 y=144，高 306px，停在左侧 x≈-8..359。放在 `#screens` 下层（z-index 1），**不挡标题和任何按钮**，`pointer-events:none`。实测开屏刚结束时在屏幕左侧外（x≈-419，opacity 0），1.0s 时 x≈-73，2.1s 时 x≈-14，3.4s 后停在 x=-8、opacity 1。
 - **重播/隐藏**：`openScreen()` 切到任何子界面（或退出黑屏）立即隐藏；回到 `main` 会重新从左侧滑入；`checkMainMusicDateRollover()` 每 20 秒 + `visibilitychange` 检查日期，跨零点变 1 月 1 日会自动出现，变 1 月 2 日会自动隐藏；也受 `prefers-reduced-motion` 的全站即时模式影响。`window.__MC.newYearGuestShown` / `newYearGuest` 可调试；预览图 `preview-newyear-huage.png`。
 
-### Electron 便携版 · 我的地理（v2.10.0）
+### Electron 便携版 · 我的地理（v2.10.1）
 
 ![Electron 桌面版实测主界面（1280×720 内容区，1920×1080 物理像素）](preview-electron.png)
 
-- **成品位置**：桌面快捷方式 **`C:\Users\laojun\Desktop\我的地理.lnk`** → 桌面文件夹 `我的地理-便携版\我的地理.exe`（`C:\Users\laojun\Desktop\我的地理-便携版\`，约 400MB；工作区备份 `release\我的地理-便携版\`；另有可转移压缩包 `release\我的地理-便携版-2.10.0.zip`，约 182MB）。便携版根目录同时是完整 DSH 插件包（`package.json` `@local/my-geography-ai-channel@2.10.0`、`ai-channel/`、`knowledge/`、`assets/`、`js/`、`token.txt`）；Electron 本体在 `resources\app.asar`。
+- **成品位置**：桌面快捷方式 **`C:\Users\laojun\Desktop\我的地理.lnk`** → 桌面文件夹 `我的地理-便携版\我的地理.exe`（`C:\Users\laojun\Desktop\我的地理-便携版\`，约 400MB；工作区备份 `release\我的地理-便携版\`；另有可转移压缩包 `release\我的地理-便携版-2.10.1.zip`，约 182MB）。便携版根目录同时是完整 DSH 插件包（`package.json` `@local/my-geography-ai-channel@2.10.1`、`ai-channel/`、`knowledge/`、`assets/`、`js/`、`token.txt`）；Electron 本体在 `resources\app.asar`。
 - **图标/名字**：快捷方式名 **`我的地理`**，图标为最经典的 Minecraft 草方块（[Minecraft Wiki: Grass_Block_JE7_BE6.png](https://minecraft.wiki/images/Grass_Block_JE7_BE6.png)，300×300 透明源图），已生成多尺寸 `assets/ui/app-icon.ico`（16–256px）与 `app-icon.png`；exe 也内嵌同一图标，窗口/任务栏/快捷方式一致。
 - **窗口**：`electron/main.cjs` 创建 1280×720 内容区、最小 800×450、居中、隐藏菜单栏的窗口（标题「我的地理」，单实例锁）；`preload.cjs` 用 `contextBridge` 注入 `window.MC_DESKTOP`（`pluginRoot / portableRoot / exePath / shortcutPath / userData / appVersion`）。启用 `autoplay-policy=no-user-gesture-required`，保证开屏后背景音乐自动播放（实测 `paused=false, volume=0.7, duration=181.47`）；F11 切换全屏、Esc 退出全屏；外链交给系统浏览器；`page-title-updated` 阻止页面标题覆盖窗口标题。
 - **AI 连接（拖快捷方式）**：快捷方式目标为 `...\我的地理.exe`，参数 `--dsh-plugin-root="C:\Users\laojun\Desktop\我的地理-便携版"`，Description 写明「拖此快捷方式到 DeepSeek 对话即可连接 AI…插件根目录/状态地址」，根目录另有 `连接AI说明-给DeepSeek.txt`。新会话里把 `我的地理.lnk` 拖入发送，AI 按说明把便携版根目录作为 DSH 插件组合包安装并启用即可；应用内的连接弹窗/拖拽卡片现在也指向 `pluginRoot`（便携版根目录，而不是 app.asar），并新增「或把桌面快捷方式“我的地理”拖进 DeepSeek」提示；`buildAIConnectPayload()` 里带上了快捷方式目标与 `--dsh-plugin-root` 说明。
 - **数据位置**：Electron 用户数据在 `%APPDATA%\MyGeography`（音乐/音量/曲目设置、题库缓存、存档与图片都在这里）；和之前浏览器里的 `file://` localStorage **不是同一份**，旧浏览器数据不会自动迁入。
 - **构建**：`electron/`（`main.cjs`、`preload.cjs`、`package.json`）、`tools/build_electron.mjs`（复制 `index.html/styles.css/app.js/js/assets/knowledge` + wrapper 到 stage，用 `@electron/packager@20.3.1` + Electron `45.8.2` win32-x64/asar 打包，自动把插件文件放到便携版根目录并写 `连接AI说明-给DeepSeek.txt` / `使用说明.txt`）、`tools/install_electron_desktop.ps1`（复制到桌面并创建 `我的地理.lnk`）。重新构建：`pnpm --dir electron install` → `node tools/build_electron.mjs` → `powershell -ExecutionPolicy Bypass -File tools/install_electron_desktop.ps1`。
-- **实测**：从桌面快捷方式启动，窗口标题「我的地理」；页面 `inner=1280×721`、DPR 1.5，WebGL 全景/像素字/按钮正常；开屏 6.68s 结束后背景音乐自动播放；`window.MC_DESKTOP.pluginRoot`、`exePath` 指向桌面便携版，`__MC.aiConnectPayload` 与 AI 弹窗的本地插件路径都显示桌面便携版根目录；`__MC.GeoAI.ensureConnected()` 返回 `connected:true`、`provider:deepseek-account`、`model:deepseek-flash`、`channelVersion:2.10.0`；无异常/console error。另核对快捷方式 `TargetPath`、`Arguments`、`IconLocation`、`Description` 均正确，exe 提取图标为草方块。
+- **实测**：从桌面快捷方式启动，窗口标题「我的地理」；页面 `inner=1280×721`、DPR 1.5，WebGL 全景/像素字/按钮正常；开屏 6.68s 结束后背景音乐自动播放；`window.MC_DESKTOP.pluginRoot`、`exePath` 指向桌面便携版，`__MC.aiConnectPayload` 与 AI 弹窗的本地插件路径都显示桌面便携版根目录；`__MC.GeoAI.ensureConnected()` 返回 `connected:true`、`provider:deepseek-account`、`model:deepseek-flash`、`channelVersion:2.10.1`；无异常/console error。另核对快捷方式 `TargetPath`、`Arguments`、`IconLocation`、`Description` 均正确，exe 提取图标为草方块。v2.10.1 已修复答卷/成绩复阅界面滚轮滚动（见下）。
 
 ## 我的题库：可插拔知识库与出题准则
 
@@ -270,7 +270,7 @@
 
 ## 专用 AI 通道（DeepSeek Harness 插件）
 
-静态页面本身无法调用你已登录的 DeepSeek 账号。应用自带**只监听本机回环地址**的 DSH Host 插件 `@local/my-geography-ai-channel`（当前版本 2.10.0）作为专用 AI 通道：
+静态页面本身无法调用你已登录的 DeepSeek 账号。应用自带**只监听本机回环地址**的 DSH Host 插件 `@local/my-geography-ai-channel`（当前版本 2.10.1）作为专用 AI 通道：
 
 - **应用侧** `js/ai-channel.js`：启动探测 `127.0.0.1:17890–17899` 的 `/api/status`（带 `X-Geo-AI-Token`）；离线 2.2 秒重试、在线 5 秒复检；变成在线后自动关闭连接弹窗、续跑挂起的生成/批改，并重新同步题库列表。`js/ai-channel-config.js` 与 `ai-channel/token.txt` 是共享令牌。另提供 `GET /api/libraries` 给「我的题库」。
 - **插件侧** `ai-channel/index.js`：每次请求重新扫描 `knowledge/libraries/*`（每个文件夹是一个题库：锚点 JSONL + 准则/模板 Markdown + `manifest.json`；不缓存目录列表），启动本地 HTTP 服务并直接提供应用静态文件：
@@ -294,7 +294,7 @@
 - **元旦特辑 + 双曲目切换（v2.7.0）**：新增 `assets/audio/main-menu-newyear-bgm.mp3`（源 `8bcca512...mp4`，裁掉 0–0.58s 静音与尾部静音，197.00s，96kbps，2.36MB，0.8s 淡入 / 1.5s 淡出）。`1 月 1 日`（本地日期）自动用元旦特辑替换主界面音乐（仍遵守开屏结束、只在 main、开关/音量、离开停止规则）；平时选项页「音乐曲目」按钮可在常规 / 元旦特辑间切换，默认常规并持久化 `musicTrack`。元旦当天曲目按钮显示「元旦特辑（今日自动）」、点击仅提示不切换；1 月 2 日起恢复 `musicTrack` 偏好。20 秒日期轮询 + `visibilitychange` 让跨年开着应用也自动换曲。两首都用独立 `<audio loop preload=auto>`，用 `ensureMusicTrackSource` 切换活动元素并从头播放；`window.__MC` 增加 `musicTrack / loadedMusicTrack / mainMusic`。`preview-options.png` / `preview-options-newyear.png` 已更新。
 - **元旦华哥（v2.8.0）**：把用户上传的 1158×832 截图用 BiRefNet 抠成透明人像，修掉截图悬浮工具条遮挡的发顶（镜像补发 + 平滑轮廓）和左肩绿叶造成的缺口（inpaint），成品 `assets/ui/newyear-huage.png`（965×805）；记录在 `newyear-huage/`。1 月 1 日开屏结束进入主界面后，华哥在菜单下层从左侧 `translateX(-112%)` 用 3.4 秒缓慢滑入到 `translateX(0)`（同时 0.9s 淡入），`pointer-events:none` 不挡任何按钮；切到子界面立即隐藏，回 main / 跨零点变元旦会重新滑入，1 月 2 日隐藏。`window.__MC.newYearGuestShown` / `newYearGuest` 可查；`preview-newyear-huage.png` 已更新。
 - **Electron 便携版（v2.9.0）**：新增 `electron/main.cjs`、`preload.cjs`、`package.json` 与 `tools/build_electron.mjs`；用 `@electron/packager` 20.3.1 + Electron 45.8.2 打包为 win32-x64/asar 的 `我的地理.exe`（1280×720 窗口、F11 全屏、单实例、标题「我的地理」、autoplay policy 已放开）。图标用 Minecraft Wiki 经典草方块 `Grass_Block_JE7_BE6.png` 生成 `assets/ui/app-icon.ico`（16–256px）+ `app-icon.png`，exe/窗口/快捷方式统一。便携版根目录同时放完整 DSH 插件文件（`package.json`、`ai-channel/`、`knowledge/`、`assets/`、`js/`）；`preload` 注入 `window.MC_DESKTOP`，`getLocalAppDir()` 改取 `pluginRoot` 而非 app.asar 路径，AI 拖拽/复制指令会指向便携版根目录。桌面快捷方式 `我的地理.lnk` 由 `tools/install_electron_desktop.ps1` 创建：目标 `我的地理.exe`、参数 `--dsh-plugin-root="<便携版>"`、草方块图标、Description 含连接指引；根目录有 `连接AI说明-给DeepSeek.txt`、`使用说明.txt`。用户数据在 `%APPDATA%\MyGeography`。实测快捷方式启动、渲染、开屏、音乐、`GeoAI` 连接（2.9.0）均正常。
-- **题库 / AI 混合出题（v2.10.0）**：应要求「可以 AI 出题也可以用题库的，默认一半一半，生成的时候可以调」：builder 新增 `题库 X% / AI Y%` 滑块（0–100%，步进 5%，默认 50/50，实时显示预计 `题库 + AI` 题数），`plan.curatedRatio` 随 `/api/generate-paper` 发送；后端 `normalizePlan` 读 `curatedRatio`（默认 manifest `curatedMixRatio=0.5`），`selectCuratedMixForPlan` 按题型配额、章节/优先级权重抽取精选题库题并优先 `must`，其余非论述题通过 `_partial` 子卷交给 AI 现场生成，合并后保持原题量/配分与 `mustMinRatio=0.75`；论述题始终 AI 联网命题。记录 `generation.curated_reuse` 与 `slot_plan[].curated`。已实测 50/50、25/75、100/0、0/100 四种比例及真实 UI 生成（详见上）；Electron 便携版重新打包为 v2.10.0，README/使用说明同步。
+- **答卷 / 成绩复阅滚轮修复（v2.10.1）**：用户反馈评分/查看答卷界面滚轮不能滑动。根因是 `.exam-scroll` 位于 `pointer-events:none` 的 `.screen` 内，却没有像按钮/输入框那样为自身设置 `pointer-events:auto`，鼠标滚轮命中测试直接穿透到背景；滚动条虽能显示，但滚轮事件无法送达滚动容器。给 `.exam-scroll` 加 `pointer-events:auto`（及 `overscroll-behavior:contain`），不改变层级、点击或按钮行为。用 headless Chrome 复现验证：修复前 `pointerEvents=none`、`scrollHeight=2045/clientHeight=334`、在滚动区中心派发 `mouseWheel deltaY=360` 后 `scrollTop` 仍为 0；修复后 `pointerEvents=auto`、`scrollTop` 从 0 变为 360。考试作答界面与「查看答卷」均用同一个 `.exam-scroll`，同步生效。Electron 便携版重新打包为 v2.10.1。
 - 若退出 DeepSeek 账号，`/api/status` 返回 `connected:false` 和登录原因，应用仍显示 `您没有连接ai`；离线期间「我的题库」显示内置/上次缓存的题库并标注来源，不能发现新文件夹。
 
 ### 在另一台电脑上连接（拖拽到 DeepSeek）

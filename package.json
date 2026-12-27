@@ -1,6 +1,6 @@
 {
   "name": "@local/my-geography-ai-channel",
-  "version": "2.10.0",
+  "version": "2.10.1",
   "private": true,
   "type": "module",
   "description": "MY GEOGRAPHY 的专用 DeepSeek AI 通道：从 knowledge/libraries/ 加载可插拔题库与出题准则，支持 AI / 精选题库混合组卷，按当前题库生成并批改，存档按各自题库快照批改。",

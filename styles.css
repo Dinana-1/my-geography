@@ -362,6 +362,11 @@ img { -webkit-user-drag: none; }
   overflow-x: hidden;
   z-index: 6;
   outline: none;
+  /* The exam/review scroller sits inside .screen (pointer-events:none).
+     Without its own hit target the mouse wheel falls through to the
+     background and cannot scroll the answer/review content. */
+  pointer-events: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #737373 rgba(0, 0, 0, 0.3);
 }

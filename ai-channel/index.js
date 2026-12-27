@@ -17,7 +17,7 @@ const TOKEN_FILE = path.join(HERE, 'token.txt');
 const TOKEN = fs.readFileSync(TOKEN_FILE, 'utf8').trim();
 const PORT_START = Number(process.env.MY_GEO_AI_PORT || 17890);
 const PORT_COUNT = 10;
-const PLUGIN_VERSION = '2.10.0';
+const PLUGIN_VERSION = '2.10.1';
 const AI_MAX_BODY = 40 * 1024 * 1024;
 
 const LIB_ROOT = path.join(APP_ROOT, 'knowledge', 'libraries');
