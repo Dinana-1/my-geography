@@ -2,13 +2,11 @@
 
 ## 下载
 
-[下载我的地理 v2.10.1 便携版（Windows，约 182MB）](https://github.com/Dinana-1/my-geography/releases/latest/download/my-geography-2.10.1-portable.zip)
+[下载我的地理 v2.11.0 便携版（Windows，约 182MB）](https://github.com/Dinana-1/my-geography/releases/latest/download/my-geography-2.11.0-portable.zip)
 
 打开 **`index.html`** 即可直接运行（双击、`file://` 均可，纯静态页面，无需自建服务器）。查看存档、继续作答、查看已交卷试卷等本地功能离线可用；**AI 出题、主观题批改和图片上传评分需要连接 DeepSeek**（通过下文自带的专用 AI 通道，使用 DeepSeek Harness 已登录的模型账号）。
 
-> **Windows 桌面版（v2.10.1）**：本机已构建 **Electron 便携版**。双击桌面快捷方式 **`我的地理`**（经典 Minecraft 草方块图标）启动，程序位于 `C:\Users\laojun\Desktop\我的地理-便携版\我的地理.exe`。把桌面快捷方式拖进新的 DeepSeek 会话即可安装/启用 AI 通道；详见下文「Electron 便携版 · 我的地理」。
-
-![开屏动画预览（猫耳少女与 Dinana）](preview-splash.png)
+> **Windows 桌面版（v2.11.0）**：本机已构建 **Electron 便携版**。双击桌面快捷方式 **`我的地理`**（经典 Minecraft 草方块图标）启动，程序位于 `C:\Users\laojun\Desktop\我的地理-便携版\我的地理.exe`。把桌面快捷方式拖进新的 DeepSeek 会话即可安装/启用 AI 通道；详见下文「Electron 便携版 · 我的地理」。
 
 ![主菜单预览](preview.png)
 
@@ -23,6 +21,8 @@
 ![查看当前题库的出题原则与标准题组模板原文](preview-guidelines.png)
 
 ![生成新的套题](preview-builder.png)
+
+![生成套题时的 Minecraft 世界生成加载界面](preview-worldgen.png)
 
 ![章节权重与优先级权重](preview-weights.png)
 
@@ -44,10 +44,10 @@
 
 主菜单在 **800 × 450** 的基准舞台上按参考截图逐像素排布，再按窗口大小等比缩放（16:9 等比居中，其它比例自动加黑边）。
 
-- **Electron 便携版（v2.10.1）**：`我的地理.exe` 双击即用、无需安装；1280×720 窗口（F11 全屏）、经典草方块图标、标题「我的地理」。便携版根目录同时是合法的 DeepSeek 插件包，桌面快捷方式带 `--dsh-plugin-root` 参数和连接说明，拖进会话即可让 AI 安装本地 AI 通道。v2.10.0 起「生成新的套题」可调 **题库 / AI 混合比例**，默认 50% / 50%；v2.10.1 修复答卷/成绩界面鼠标滚轮无法滚动。
-- **开屏动画**：打开应用先播放用户自己的手绘动画 `assets/ui/splash-dinana.gif`（去水印版：800×400、25fps、100 帧、4.68 秒、**只播一遍**），铺在 800×450 舞台内（上下白边与白底融为一体）；**播完立即用 2 秒淡出**，随后主菜单才可操作（总遮挡约 6.68 秒；`#screens` 在播放期间 `inert`，避免误点）。动画结束后 `window.__MC_SPLASH_DONE=true`、`document.documentElement.dataset.splash="done"`，并派发 `mc:splash-done` 事件；`window.__MC.splashDone` 可查询。GIF 本身移除了「画世界 Pro」水印并做了相邻帧混合补帧；原文件 `未命名画布.gif` 未改动。
-- **主界面背景音乐**：开屏完全结束后才开始播放从用户视频提取的 BGM（已裁掉开头静音），循环播放并带淡入淡出；离开主界面即淡出停止，回来从头播放。选项页可开关（默认开）、调节音量，并在常规曲 / 元旦特辑之间切换；**1 月 1 日当天自动替换为元旦特辑**。详见下文「主界面背景音乐」。
-- **元旦华哥**：**1 月 1 日当天**开屏结束进入主界面后，华哥的透明抠图从**左侧用 3.4 秒缓慢滑入**，停在菜单按钮/标题后面（不挡点击）；离开主界面即隐藏，回到主界面或跨零点进入元旦会重新滑入。详见下文「元旦华哥」。
+- **Electron 便携版（v2.11.0）**：`我的地理.exe` 双击即用、无需安装；1280×720 窗口（F11 全屏）、经典草方块图标、标题「我的地理」。便携版根目录同时是合法的 DeepSeek 插件包，桌面快捷方式带 `--dsh-plugin-root` 参数和连接说明，拖进会话即可让 AI 安装本地 AI 通道。v2.10.0 起「生成新的套题」可调 **题库 / AI 混合比例**，默认 50% / 50%；v2.10.1 修复答卷/成绩界面鼠标滚轮；**v2.11.0 移除开场动画、题量自动配分（总分恒为 100）、生成套题改用 Minecraft 世界生成加载界面**。
+- **开场动画（v2.11.0 已移除）**：不再播放以前的 GIF 开屏；`index.html` 中 `#splash-intro` 和预加载已删除，启动后直接进入主菜单（`window.__MC_SPLASH_DONE=true`，不再设置 `#screens.inert`）。旧 `assets/ui/splash-dinana.gif` 与 `preview-splash.png` 仅留作历史文件，不再加载或显示。
+- **主界面背景音乐**：打开应用进入主界面后播放从用户视频提取的 BGM（已裁掉开头静音），循环播放并带淡入淡出；离开主界面即淡出停止，回来从头播放。选项页可开关（默认开）、调节音量，并在常规曲 / 元旦特辑之间切换；**1 月 1 日当天自动替换为元旦特辑**。详见下文「主界面背景音乐」。
+- **元旦华哥**：**1 月 1 日当天**进入主界面后，华哥的透明抠图从**左侧用 3.4 秒缓慢滑入**，停在菜单按钮/标题后面（不挡点击）；离开主界面即隐藏，回到主界面或跨零点进入元旦会重新滑入。详见下文「元旦华哥」。
 - **真实全景背景**：直接使用 1.21.10 的 `panorama_0..5.png` 六面体，通过 WebGL2 实时采样成立方体贴图；初始视角与截图一致（`yaw 0° / pitch -10° / FOV 85°`）。
   - 载入后先停留约 0.65 秒，然后开始极慢地自动环视。
   - 鼠标在背景空白处按住左右拖动，可以自由环视整片 360° 村庄全景。
@@ -102,7 +102,7 @@
 - **常规曲**：`assets/audio/main-menu-bgm.mp3` 由 `cc796789eadc125abc07f2783f51ceb1.mp4`（183.16 秒）提取。0–1.65 秒为数字静音、首个非零采样在 1.69065 秒，从 **1.68 秒**起裁剪；输出 **181.47 秒、48kHz、单声道、96kbps MP3**（2.18MB），首尾 0.8 秒淡入 / 1.5 秒淡出。
 - **元旦特辑**：`assets/audio/main-menu-newyear-bgm.mp3` 由 `8bcca512aba367f7473b58559dab08f7.mp4`（198.01 秒）提取。0–0.596 秒为数字静音、最后非零采样在 197.57856 秒、其后到 197.99 秒为静音；裁成 **[0.58s, 197.58s]**，输出 **197.00 秒、48kHz、单声道、96kbps MP3**（2.36MB），同样首尾 0.8 秒淡入 / 1.5 秒淡出。`tools/build_main_menu_bgm.py` 可重建两首（不带参数重建两首，`newyear` 只重建元旦曲）。
 - **元旦自动替换**：以浏览器本地日期为准，`month === 0 && date === 1` 时有效曲目固定为 `newyear`（不看 `musicTrack` 偏好、也不改写偏好）；其它日期按 `state.options.musicTrack`（默认 `normal`）。实测模拟 `2027-01-01`（`pref=normal`）启动后自动播放 197 秒元旦特辑；设为 1 月 2 日即恢复常规曲。选项页当天的「音乐曲目」按钮显示「元旦特辑（今日自动）」，点击只弹提示不切换；平时点击在常规曲 / 元旦特辑间循环，并立即切换音频源（两首 `<audio>` 都 `preload="auto"`）。跨年时开着应用也会自动换曲：每 20 秒检查日期 + `visibilitychange`，实测 2026-12-31 23:59:50 → 2027-01-01 00:00:05 后自动切到元旦特辑并从头播放。
-- **何时播放**：只有开屏动画完全结束（`__MC_SPLASH_DONE=true`）且当前屏幕是 `main`、未进入退出黑屏、`mainMusicOn=true` 且有效音量 > 0 时才播放。从别的界面回到主界面、或退出黑屏回到主界面时，从 0 秒重头播放；初次打开应用时等开屏 4.68s 播放 + 2s 淡出结束后才开始。
+- **何时播放**：当前屏幕是 `main`、未进入退出黑屏、`mainMusicOn=true` 且有效音量 > 0 时播放。从别的界面回到主界面、或退出黑屏回到主界面时，从 0 秒重头播放；v2.11.0 移除开屏后，启动直接开始。
 - **离开即停**：`openScreen()` 切到 `singleplayer / multiplayer / libraries / options / language / accessibility / exam / exam-result` 等任何非 main 屏幕时，用 0.5 秒淡出后暂停并把 `currentTime` 归零；点击「退出游戏」进入黑屏时同样停止。切回 main 时重头播放。当前曲目对应的 `<audio loop>` 循环播放。
 - **音量/开关**：选项页「主界面音乐：开/关」（`data-action="toggle-main-music"`，默认开）与「主界面音乐：N%」滑块；`audio.volume = (主音量/100) × (主界面音乐/100)`。开关、音量、`musicTrack` 都写入 `localStorage['my-geography.main-music.v1']`，本机刷新后仍生效。
 - **自动播放被拦时**：若浏览器不允许无手势播放，`audio.play()` 被拒后会显示「浏览器限制了自动播放：点击页面任意位置即可开启主界面音乐。」；第一次点击/按键后自动开始（若那一击打开的是子界面，则回到主界面时开始）。
@@ -113,21 +113,21 @@
 ### 元旦华哥（v2.8.0）
 
 - **素材与抠图**：用户上传的 1158×832 截图先经本机 ComfyUI 0.46.0 + BiRefNet（`birefnet.safetensors`）做软 alpha 人像分割，再修掉截图顶部悬浮工具条压住的发顶（右侧头发镜像补纹理 + 平滑发冠轮廓）和左肩被绿叶遮挡处（轮廓补连续 + 衣料/花朵颜色 inpaint、清除残留绿色）；裁成 **965×805** 透明 PNG `assets/ui/newyear-huage.png`（722KB）。原图、蒙版、成品与详细处理记录在 [`newyear-huage/`](newyear-huage/README.md)。
-- **出现规则**：只在本地日期为 **1 月 1 日**、开屏动画完全结束（`__MC_SPLASH_DONE=true`）、当前屏幕为 `main`、未退出黑屏时显示；其它日期和子界面完全透明/不可见。
+- **出现规则**：只在本地日期为 **1 月 1 日**、当前屏幕为 `main`、未退出黑屏时显示；其它日期和子界面完全透明/不可见。
 - **入场动画**：进入主界面后，`#newyear-huage` 从 `translateX(-112%)` 在 **3.4 秒**内按 `cubic-bezier(.18,.72,.22,1)` 缓慢滑到 `translateX(0)`，同时 0.9 秒淡入；初始顶边 y=144，高 306px，停在左侧 x≈-8..359。放在 `#screens` 下层（z-index 1），**不挡标题和任何按钮**，`pointer-events:none`。实测开屏刚结束时在屏幕左侧外（x≈-419，opacity 0），1.0s 时 x≈-73，2.1s 时 x≈-14，3.4s 后停在 x=-8、opacity 1。
 - **重播/隐藏**：`openScreen()` 切到任何子界面（或退出黑屏）立即隐藏；回到 `main` 会重新从左侧滑入；`checkMainMusicDateRollover()` 每 20 秒 + `visibilitychange` 检查日期，跨零点变 1 月 1 日会自动出现，变 1 月 2 日会自动隐藏；也受 `prefers-reduced-motion` 的全站即时模式影响。`window.__MC.newYearGuestShown` / `newYearGuest` 可调试；预览图 `preview-newyear-huage.png`。
 
-### Electron 便携版 · 我的地理（v2.10.1）
+### Electron 便携版 · 我的地理（v2.11.0）
 
 ![Electron 桌面版实测主界面（1280×720 内容区，1920×1080 物理像素）](preview-electron.png)
 
-- **成品位置**：桌面快捷方式 **`C:\Users\laojun\Desktop\我的地理.lnk`** → 桌面文件夹 `我的地理-便携版\我的地理.exe`（`C:\Users\laojun\Desktop\我的地理-便携版\`，约 400MB；工作区备份 `release\我的地理-便携版\`；另有可转移压缩包 `release\我的地理-便携版-2.10.1.zip`，约 182MB）。便携版根目录同时是完整 DSH 插件包（`package.json` `@local/my-geography-ai-channel@2.10.1`、`ai-channel/`、`knowledge/`、`assets/`、`js/`、`token.txt`）；Electron 本体在 `resources\app.asar`。
+- **成品位置**：桌面快捷方式 **`C:\Users\laojun\Desktop\我的地理.lnk`** → 桌面文件夹 `我的地理-便携版\我的地理.exe`（`C:\Users\laojun\Desktop\我的地理-便携版\`，约 400MB；工作区备份 `release\我的地理-便携版\`；另有可转移压缩包 `release\我的地理-便携版-2.11.0.zip`，约 182MB）。便携版根目录同时是完整 DSH 插件包（`package.json` `@local/my-geography-ai-channel@2.11.0`、`ai-channel/`、`knowledge/`、`assets/`、`js/`、`token.txt`）；Electron 本体在 `resources\app.asar`。
 - **图标/名字**：快捷方式名 **`我的地理`**，图标为最经典的 Minecraft 草方块（[Minecraft Wiki: Grass_Block_JE7_BE6.png](https://minecraft.wiki/images/Grass_Block_JE7_BE6.png)，300×300 透明源图），已生成多尺寸 `assets/ui/app-icon.ico`（16–256px）与 `app-icon.png`；exe 也内嵌同一图标，窗口/任务栏/快捷方式一致。
 - **窗口**：`electron/main.cjs` 创建 1280×720 内容区、最小 800×450、居中、隐藏菜单栏的窗口（标题「我的地理」，单实例锁）；`preload.cjs` 用 `contextBridge` 注入 `window.MC_DESKTOP`（`pluginRoot / portableRoot / exePath / shortcutPath / userData / appVersion`）。启用 `autoplay-policy=no-user-gesture-required`，保证开屏后背景音乐自动播放（实测 `paused=false, volume=0.7, duration=181.47`）；F11 切换全屏、Esc 退出全屏；外链交给系统浏览器；`page-title-updated` 阻止页面标题覆盖窗口标题。
 - **AI 连接（拖快捷方式）**：快捷方式目标为 `...\我的地理.exe`，参数 `--dsh-plugin-root="C:\Users\laojun\Desktop\我的地理-便携版"`，Description 写明「拖此快捷方式到 DeepSeek 对话即可连接 AI…插件根目录/状态地址」，根目录另有 `连接AI说明-给DeepSeek.txt`。新会话里把 `我的地理.lnk` 拖入发送，AI 按说明把便携版根目录作为 DSH 插件组合包安装并启用即可；应用内的连接弹窗/拖拽卡片现在也指向 `pluginRoot`（便携版根目录，而不是 app.asar），并新增「或把桌面快捷方式“我的地理”拖进 DeepSeek」提示；`buildAIConnectPayload()` 里带上了快捷方式目标与 `--dsh-plugin-root` 说明。
 - **数据位置**：Electron 用户数据在 `%APPDATA%\MyGeography`（音乐/音量/曲目设置、题库缓存、存档与图片都在这里）；和之前浏览器里的 `file://` localStorage **不是同一份**，旧浏览器数据不会自动迁入。
 - **构建**：`electron/`（`main.cjs`、`preload.cjs`、`package.json`）、`tools/build_electron.mjs`（复制 `index.html/styles.css/app.js/js/assets/knowledge` + wrapper 到 stage，用 `@electron/packager@20.3.1` + Electron `45.8.2` win32-x64/asar 打包，自动把插件文件放到便携版根目录并写 `连接AI说明-给DeepSeek.txt` / `使用说明.txt`）、`tools/install_electron_desktop.ps1`（复制到桌面并创建 `我的地理.lnk`）。重新构建：`pnpm --dir electron install` → `node tools/build_electron.mjs` → `powershell -ExecutionPolicy Bypass -File tools/install_electron_desktop.ps1`。
-- **实测**：从桌面快捷方式启动，窗口标题「我的地理」；页面 `inner=1280×721`、DPR 1.5，WebGL 全景/像素字/按钮正常；开屏 6.68s 结束后背景音乐自动播放；`window.MC_DESKTOP.pluginRoot`、`exePath` 指向桌面便携版，`__MC.aiConnectPayload` 与 AI 弹窗的本地插件路径都显示桌面便携版根目录；`__MC.GeoAI.ensureConnected()` 返回 `connected:true`、`provider:deepseek-account`、`model:deepseek-flash`、`channelVersion:2.10.1`；无异常/console error。另核对快捷方式 `TargetPath`、`Arguments`、`IconLocation`、`Description` 均正确，exe 提取图标为草方块。v2.10.1 已修复答卷/成绩复阅界面滚轮滚动（见下）。
+- **实测**：从桌面快捷方式启动，窗口标题「我的地理」；页面 `inner=1280×721`、DPR 1.5，WebGL 全景/像素字/按钮正常；v2.11.0 无开屏，打开后背景音乐自动播放；`window.MC_DESKTOP.pluginRoot`、`exePath` 指向桌面便携版，`__MC.aiConnectPayload` 与 AI 弹窗的本地插件路径都显示桌面便携版根目录；`__MC.GeoAI.ensureConnected()` 返回 `connected:true`、`provider:deepseek-account`、`model:deepseek-flash`、`channelVersion:2.11.0`；无异常/console error。另核对快捷方式 `TargetPath`、`Arguments`、`IconLocation`、`Description` 均正确，exe 提取图标为草方块。v2.10.1 已修复答卷/成绩复阅界面滚轮滚动（见下）。
 
 ## 我的题库：可插拔知识库与出题准则
 
@@ -190,8 +190,8 @@
 - **直问核心 & 图示/矩阵类锚点排除（v2.2.0）**：按用户“不要考依赖图表的题；除论述题外所有题直接考核心定义结论”的要求，出题提示词新增第 9 条“直问核心重点｜除论述题外”：非论述题必须直接考锚点的核心定义、核心结论、关键分类或核心特征，不用无关情景包装、不从举例/修饰语/边角细节出偏题；填空题只挖 1–12 字核心术语/关键词/结论。抽题时会自动排除带图示/矩阵特征的锚点（当前人文地理库 5 条：HG01-01-001～004 的地理视角矩阵坐标与 HG04-05-001 的人口金字塔中轴/横条），5 套候选稿的主锚点、填空候选与检索上下文都不含这 5 条。
 - **B 类主观题**：名词解释、概念陈述不要求逐字复述；按核心意思与要点给分，`gradingCriteria` 2–5 条。**v2.3.1 题面提示**：题干下方显示“作答提示：可从 N 个方面作答”，N 取该题 `gradingCriteria` 的条数；评分要点按“方面”归并，每条对应一个可作答方面。提示只给方面数，不泄露要点或答案；答题界面与 Word 审题稿均显示。
 - **C 类论述题**：按 `结合真实国家战略/观念 + 教材中前面章节知识（并参考综合章节）+ 论述 + 可结合实例` 的样式；每次先通过 DeepSeek Harness 的 `web.search` **联网检索真实政策材料**（官方来源优先，失败会重试/报错 503 `WEB_UNAVAILABLE`，不臆造），再生成题干；国家战略材料只用于核对政策表述，不作为知识库外课程内容。人文地理库默认 7 个主题：粮食安全与大食物观、双碳与生态文明、乡村振兴与城乡融合、新型城镇化、区域协调发展、积极应对人口老龄化、共建“一带一路”与人类命运共同体。
-- **标准模板 v1（可调）**：默认 `选择题10×1.5 + 判断题5×1.5 + 填空题5×1.5 = A30；名词解释4×5 + 概念陈述2×5 = B30；论述题1×40 = C40；总分100`。题量、每题分值均可调（**必须合计正好 100 分**，允许 0.1 分小数）；章节权重和优先级权重也可在「权重与规范」里逐章调整（v2.3.0 按用户要求：`must=9 / reading=2 / reference=1`，必背权重档占 75%）；权重只影响抽中概率，不改分值、不计入评分。生成存档的 `generation` 中保留 `seed / type_allocation / chapter_weights / priority_weights / web_research / slot_plan` 与 `guideline_files`。
-- **分数线与赋分**：整套 100 分；主观题由 AI 按对应题库依据与评分要点给分，**支持 0.1 分**；客观题本地判分，填空题按空给分；论述题默认分值高于 A/B 类（可自己改，改了以你的设置为准）。
+- **标准模板 v1（v2.11.0 起自动配分）**：默认 `选择题10 + 判断题5 + 填空题5 + 名词解释4 + 概念陈述2 + 论述题1` 仍是 `A30 / B30 / C40`；现在只需改**题量**，每题分值自动算：以模板每题分值作权重（选择/判断/填空 1.5、名词解释/概念陈述 5、论述 40），按 `Σ题量×权重` 归一化到 **100 分**；若权重除不尽，用最大余数法逐题按 0.1 分微调（例如某类显示 `1–1.1`），保证 `Σ每题得分=100.0`。章节权重和优先级权重仍可在「权重与规范」里逐章调整（v2.3.0 按用户要求：`must=9 / reading=2 / reference=1`，必背权重档占 75%）；权重只影响抽中概率，不改分值、不计入评分。生成存档的 `generation` 中保留 `seed / type_allocation / chapter_weights / priority_weights / web_research / slot_plan` 与 `guideline_files`。
+- **分数线与赋分**：整套固定 100 分；主观题由 AI 按对应题库依据与评分要点给分，**支持 0.1 分**；客观题本地判分，填空题按空给分；自动配分保留“论述高、选填低”的相对权重（默认论述每题 40 分，是选择题 1.5 分的约 27 倍）。旧接口只传 `perScore` 的调用方式仍兼容。
 - **英语界面/英文题库**：题库名称、章节名和准则正文可以自定义；英语界面下题库条目/模板原文照常随当前库使用（设计为中文课程资料；若要做纯英文题库，请把 `text`、准则/模板与题干方向写成英文）。
 
 以下截图中的三道主观题评分都来自真实运行：例如名词解释题作答后被判 16/16，并明确引用了知识库条目 `HG02-01-008`；论述题按积极应对人口老龄化国家战略出题，联网检索到政府/部委来源并显示在答卷底部。
@@ -225,7 +225,7 @@
 
 ### 「生成新的套题」组卷菜单（照用户规范的六类题型与 100 分制）
 
-菜单是覆盖整个舞台的 Minecraft 深色面板，顶部写着当前题库的 **`知识库：<shortTitle> · N 条锚点`**（初始人文地理为 `知识库：人文地理学 · 490 条锚点`）与 **`题库模板 · 满分 100 分`**，右上角是 `AI 已连接`。六行题型与配分可直接编辑；默认配分与章节权重来自当前题库的 manifest，切换题库后随之变化：
+菜单是覆盖整个舞台的 Minecraft 深色面板，顶部写着当前题库的 **`知识库：<shortTitle> · N 条锚点`**（初始人文地理为 `知识库：人文地理学 · 490 条锚点`）与 **`题库模板 · 满分 100 分`**，右上角是 `AI 已连接`。六行**题量**可直接编辑，`每题分值（自动）` 列按题量实时重算；默认配分与章节权重来自当前题库的 manifest，切换题库后随之变化：
 
 | 类别 | 题型 | 默认题量 × 每题分值 | 作答 / 判分 |
 | --- | --- | --- | --- |
@@ -236,13 +236,14 @@
 | B 主观题 | 概念陈述 | 2 × 5 = 10 分 | 同上 |
 | C 主观题 | 论述题 | 1 × 40 = 40 分 | 文本输入框＋可拖入图片，AI 依据第 11 章与前序章节锚点、评分要点和联网核实的国家战略材料给分 |
 
-- 每行用 `−` / `+` 改题量；`每题分值` 是可直接输入的 number 输入框（0.1 分步进）；行尾自动算小计。
-- 底部实时显示 `A 类 30 分 · B 类 30 分 · C 类 40 分 ｜ 总分 100 / 100 分`。**整套题必须正好 100 分**，否则确认按钮禁用并红字提示当前分数；总题量上限 40。默认完全等于用户模板的示例（A30+B30+C40，27 题）。
+- 每行用 `−` / `+` 改题量；`每题分值（自动）` 是**只读**计算值（如默认仍是 `1.5 / 1.5 / 1.5 / 5 / 5 / 40`；除不尽时显示 `1–1.1` 这样的范围，0.1 分差用最大余数法分配），行尾小计与分组总分实时更新；总题量上限 40。
+- 底部实时显示 `A 类 … 分 · B 类 … 分 · C 类 … 分 ｜ 总分 100 / 100 分`，不论怎样调题量都会自动凑满 100（v2.11.0 起不再要求手动把分值调成 100，也不是每题固定分数）。例如把 `论述题` 调到 2、`选择题` 减到 8、`判断题` 增到 6 后：选择 8×1.1=8.8、判断 6×1.1=6.6、填空 5×约1.1=5.4、名词解释 4×3.6=14.4、概念陈述 2×3.6=7.2、论述 2×28.8=57.6，总分 100。默认题量仍完全等于用户模板示例（A30+B30+C40，27 题）。
 - **题库 / AI 混合出题（v2.10.0）**：组卷面板新增 `题库 X% / AI Y%` 滑块（0–100%，步进 5%，默认 **50% / 50%**），生成时可随时调；例如默认 27 题模板下 50% = 13 道精选题库题 + 13 道 AI 新出非论述题 + 1 道 AI 论述题（题库提问量取整）。比例只作用于非论述题——**论述题不在精选池中，始终由 AI 联网核验命题**。题库题从已审核 `curated_pool.json` 按题型配额、章节/优先级权重抽取并优先 `must`；剩余题走原来的 AI 抽锚点现场出题链路，合并后仍校验题型、分值、锚点引用与 `mustMinRatio=0.75`。面板实时显示预计数量（如 `题库 13 题 + AI 14 题（含 1 道论述）`）；点「恢复标准模板」会连比例一起恢复为 50%。请求与存档的 `generation.curated_reuse` 记录 `ratio / target_count / used_count / ai_non_essay_count / ai_count / candidate_ids`，`slot_plan[].curated` 标出每道题来源。
 - **权重与规范**：可进入当前题库的章节权重输入（人文地理默认 11 章；重点章 1、2、3、4、6、7、11 = 3，其余 5、8、9、10 = 1；其他题库按自己的章节数与 `defaultWeight`）和 `must 9 / reading 2 / reference 1` 的优先级权重；章节权重设 0 即排除该章；章节超过 12 个时该区域可滚动。另有 manifest 级必背下限 `mustMinRatio=0.75`：当次生成的非论述题必背题量/必背分值不低于 75%（论述题不计入）；权重只影响抽题概率，不影响题目分值和评分。
-- **恢复标准模板**：一键回到题量、分值、限时 120 分钟、默认权重与 50/50 混合比例。修改在点「生成并创建存档」前不会写入状态；取消 / Esc / 点遮罩丢弃；去权重页再返回保留当前草稿。
-- **生成并创建存档**：走专用 AI 通道。真实流程是——按权重抽锚点 → 检索本次相关锚点（不整本塞入）→ 论述题联网核验真实国家战略材料 → 一次生成六类结构化题目与评分要点 → 服务端逐项校验 `reference_ids`、数量、题型、锚点归属、总分、JSON 与**是否引用了不存在的图/表** → 成功后创建存档。期间显示「AI 正在出题」；失败可重试且不会写入坏存档。
+- **恢复标准模板**：一键回到题量、自动分值、限时 120 分钟、默认权重与 50/50 混合比例。修改在点「生成并创建存档」前不会写入状态；取消 / Esc / 点遮罩丢弃；去权重页再返回保留当前草稿。
+- **生成并创建存档**：走专用 AI 通道。真实流程是——按权重抽锚点 → 检索本次相关锚点（不整本塞入）→ 论述题联网核验真实国家战略材料 → 一次生成六类结构化题目与评分要点 → 服务端逐项校验 `reference_ids`、数量、题型、锚点归属、总分、JSON 与**是否引用了不存在的图/表** → 成功后创建存档。**生成期间改为 Minecraft 世界生成加载界面（v2.11.0）**：深色泥土纹理铺满舞台，`正在生成新的世界 / Loading world · Building terrain` 像素字，绿色进度条，阶段文案随进度从「正在构建地形…」→「正在准备生成区域：X%」→「正在加载地形…」→「正在进入世界…」，底部黄色提示每 6.5 秒轮换；请求没有真实进度事件，所以进度条按估算时间缓动，只有 API 真正返回才跳到 100%，完成后约 0.48s 关闭并创建存档。旧「AI 正在出题」小弹窗只保留给主观题批改使用；生成失败仍可重试且不写入坏存档。
 - 实测耗时（2026-12-27，v2.10.0）：默认 27 题模板下 **题库 100%** 14.0 秒（26 题库 + 1 论述）、**50%** 29.7 秒（13 + 13 + 1 论述；真实 UI 点击 26.9 秒）、**25%** 34.2 秒（7 题库 + 19 AI + 1 论述）、**0%** 96.2 秒（27 全 AI）。纯题库越少耗时越接近原来的整卷现场生成；此前 v2.4.0 的 26/26 全题库实测 9.5–18.8 秒仍可复现。
+- 实测（v2.11.0，2026-12-28）：无开屏直接主界面；把题量调到「选择8/判断6/填空5/名解4/概念2/论述2」后，面板显示 1.1 / 1.1 / 1–1.1 / 3.6 / 3.6 / 28.8，自动小计合计 100（40 分制改为 2 篇论述 57.6 分）；真实 UI 生成成功，存档 27 题、总 100 分、`Σ题目points=100`，题型点数与面板一致（例：填空 4×1.1+1×1.0=5.4）；世界生成加载界面出现且进度条从 11% 递增，生成完成后自动关窗并建存档。
 - 生成结果写进存档的 `plan` 与 `generation`：`type_allocation`、`chapter_weights`、`priority_weights`、`seed`、`web_research`、`slot_plan` 等，便于复现当次比例；学生卷内不显示这些权重。
 
 ### 答题界面：六种题型
@@ -270,7 +271,7 @@
 
 ## 专用 AI 通道（DeepSeek Harness 插件）
 
-静态页面本身无法调用你已登录的 DeepSeek 账号。应用自带**只监听本机回环地址**的 DSH Host 插件 `@local/my-geography-ai-channel`（当前版本 2.10.1）作为专用 AI 通道：
+静态页面本身无法调用你已登录的 DeepSeek 账号。应用自带**只监听本机回环地址**的 DSH Host 插件 `@local/my-geography-ai-channel`（当前版本 2.11.0）作为专用 AI 通道：
 
 - **应用侧** `js/ai-channel.js`：启动探测 `127.0.0.1:17890–17899` 的 `/api/status`（带 `X-Geo-AI-Token`）；离线 2.2 秒重试、在线 5 秒复检；变成在线后自动关闭连接弹窗、续跑挂起的生成/批改，并重新同步题库列表。`js/ai-channel-config.js` 与 `ai-channel/token.txt` 是共享令牌。另提供 `GET /api/libraries` 给「我的题库」。
 - **插件侧** `ai-channel/index.js`：每次请求重新扫描 `knowledge/libraries/*`（每个文件夹是一个题库：锚点 JSONL + 准则/模板 Markdown + `manifest.json`；不缓存目录列表），启动本地 HTTP 服务并直接提供应用静态文件：
@@ -295,6 +296,7 @@
 - **元旦华哥（v2.8.0）**：把用户上传的 1158×832 截图用 BiRefNet 抠成透明人像，修掉截图悬浮工具条遮挡的发顶（镜像补发 + 平滑轮廓）和左肩绿叶造成的缺口（inpaint），成品 `assets/ui/newyear-huage.png`（965×805）；记录在 `newyear-huage/`。1 月 1 日开屏结束进入主界面后，华哥在菜单下层从左侧 `translateX(-112%)` 用 3.4 秒缓慢滑入到 `translateX(0)`（同时 0.9s 淡入），`pointer-events:none` 不挡任何按钮；切到子界面立即隐藏，回 main / 跨零点变元旦会重新滑入，1 月 2 日隐藏。`window.__MC.newYearGuestShown` / `newYearGuest` 可查；`preview-newyear-huage.png` 已更新。
 - **Electron 便携版（v2.9.0）**：新增 `electron/main.cjs`、`preload.cjs`、`package.json` 与 `tools/build_electron.mjs`；用 `@electron/packager` 20.3.1 + Electron 45.8.2 打包为 win32-x64/asar 的 `我的地理.exe`（1280×720 窗口、F11 全屏、单实例、标题「我的地理」、autoplay policy 已放开）。图标用 Minecraft Wiki 经典草方块 `Grass_Block_JE7_BE6.png` 生成 `assets/ui/app-icon.ico`（16–256px）+ `app-icon.png`，exe/窗口/快捷方式统一。便携版根目录同时放完整 DSH 插件文件（`package.json`、`ai-channel/`、`knowledge/`、`assets/`、`js/`）；`preload` 注入 `window.MC_DESKTOP`，`getLocalAppDir()` 改取 `pluginRoot` 而非 app.asar 路径，AI 拖拽/复制指令会指向便携版根目录。桌面快捷方式 `我的地理.lnk` 由 `tools/install_electron_desktop.ps1` 创建：目标 `我的地理.exe`、参数 `--dsh-plugin-root="<便携版>"`、草方块图标、Description 含连接指引；根目录有 `连接AI说明-给DeepSeek.txt`、`使用说明.txt`。用户数据在 `%APPDATA%\MyGeography`。实测快捷方式启动、渲染、开屏、音乐、`GeoAI` 连接（2.9.0）均正常。
 - **答卷 / 成绩复阅滚轮修复（v2.10.1）**：用户反馈评分/查看答卷界面滚轮不能滑动。根因是 `.exam-scroll` 位于 `pointer-events:none` 的 `.screen` 内，却没有像按钮/输入框那样为自身设置 `pointer-events:auto`，鼠标滚轮命中测试直接穿透到背景；滚动条虽能显示，但滚轮事件无法送达滚动容器。给 `.exam-scroll` 加 `pointer-events:auto`（及 `overscroll-behavior:contain`），不改变层级、点击或按钮行为。用 headless Chrome 复现验证：修复前 `pointerEvents=none`、`scrollHeight=2045/clientHeight=334`、在滚动区中心派发 `mouseWheel deltaY=360` 后 `scrollTop` 仍为 0；修复后 `pointerEvents=auto`、`scrollTop` 从 0 变为 360。考试作答界面与「查看答卷」均用同一个 `.exam-scroll`，同步生效。Electron 便携版重新打包为 v2.10.1。
+- **v2.11.0（2026-12-28）**：移除开场动画（`index.html` 删除 `#splash-intro` + 预加载，启动直接主菜单；旧 GIF 仅留档）；题量自动配分（builder 只调题量，`每题分值（自动）` 为只读，基于模板权重把总分精确归一到 100；`slotScores` 作为逐题分数发送，服务端按 `typeTenths/slotTenths` 校验并保留，0.1 分余数用最大余数法补齐；文档和 `type_allocation` 同步）；生成套题改用 Minecraft 经典世界生成加载界面（`assets/ui/dirt-loading.png` 深色泥土 64×64 无缝底纹、白色像素字 `正在生成新的世界 / Loading world · Building terrain`、绿色进度条、阶段文案和轮换提示；进度按估算时间缓动，API 返回后 100% 并等待 0.48s 退场；旧 spinner 只留给批改）。实测：无开屏、builder 默认自动分值仍是 1.5/1.5/1.5/5/5/40；题量 8/6/5/4/2/2 时自动 1.1/1.1/1–1.1/3.6/3.6/28.8、合计 100；真实 UI 生成 27 题成功且 `Σpoints=100`；加载界面显示进度 11%→成功自动关窗。`dirt-loading.png` 取自 Minecraft Wiki 的旧版加载界面截图（泥土 64px 重复周期）；仅用于本应用界面风格。
 - 若退出 DeepSeek 账号，`/api/status` 返回 `connected:false` 和登录原因，应用仍显示 `您没有连接ai`；离线期间「我的题库」显示内置/上次缓存的题库并标注来源，不能发现新文件夹。
 
 ### 在另一台电脑上连接（拖拽到 DeepSeek）

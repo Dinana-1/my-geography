@@ -160,6 +160,7 @@
       libraryId: plan.libraryId || null,
       typeCounts: plan.typeCounts,
       perScore: plan.perScore,
+      slotScores: plan.slotScores,
       timeLimit: plan.timeLimit,
       chapterWeights: plan.chapterWeights,
       priorityWeights: plan.priorityWeights,

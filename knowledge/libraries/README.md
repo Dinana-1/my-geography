@@ -84,7 +84,7 @@ knowledge/libraries/<folder>/
 ```
 
 - `id` 是存档归属的稳定标识：**建好以后不要随便改**。改题库内容/版本号不会影响旧存档的引用快照；`id` 改了会被当成另一个题库。
-- `template.typeCounts` / `perScore` 是打开组卷时显示的默认值，**合计必须可按调整到 100 分**；标准模板要求总分固定 100，界面会强制校验，服务端也会再校验。
+- `template.typeCounts` / `perScore` 是打开组卷时的默认题量和相对分值权重。v2.11.0 起界面只改题量，按 `perScore` 权重自动归一化每题分值（允许 0.1 分微调）使总分恒为 100；`perScore` 仍作为旧接口的固定分值默认值，服务端兼容无 `slotScores` 的请求并继续校验总分 100。
 - `chapters[].defaultWeight` 是章节默认抽题权重（0–10，0 表示不出该章）；`key: true` 的章会标记为重点章。
 - `priorityWeights` 是三档优先级权重（0–10）。
 - `essayReferenceChapters` 是论述题必须结合的“综合章节”，例如人文地理学为 `[11]`；省略时会尝试用所有 `essayThemes` 章节的交集，再不行取最后一章。

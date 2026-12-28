@@ -17,7 +17,7 @@ const TOKEN_FILE = path.join(HERE, 'token.txt');
 const TOKEN = fs.readFileSync(TOKEN_FILE, 'utf8').trim();
 const PORT_START = Number(process.env.MY_GEO_AI_PORT || 17890);
 const PORT_COUNT = 10;
-const PLUGIN_VERSION = '2.10.1';
+const PLUGIN_VERSION = '2.11.0';
 const AI_MAX_BODY = 40 * 1024 * 1024;
 
 const LIB_ROOT = path.join(APP_ROOT, 'knowledge', 'libraries');
@@ -541,7 +541,6 @@ function normalizePlan(body, library) {
   const typeCounts = {};
   const perScore = {};
   let totalCount = 0;
-  let totalTenths = 0;
   for (const t of TYPE_ORDER) {
     typeCounts[t] = clampInt(srcCounts[t] != null ? srcCounts[t] : (tpl.typeCounts || {})[t], 0, MAX_COUNT[t], 0);
     const raw = srcScores[t] != null ? srcScores[t] : (tpl.perScore || {})[t];
@@ -550,10 +549,44 @@ function normalizePlan(body, library) {
       throw new ApiError(400, 'BAD_PLAN', `${TYPE_LABELS[t]}的每题分值必须大于 0`);
     }
     totalCount += typeCounts[t];
-    totalTenths += typeCounts[t] * Math.round(perScore[t] * 10);
   }
   if (totalCount < 1) throw new ApiError(400, 'BAD_PLAN', '至少要生成 1 道题');
   if (totalCount > MAX_TOTAL_QUESTIONS) throw new ApiError(400, 'BAD_PLAN', `题量偏多：当前共 ${totalCount} 题，最多 ${MAX_TOTAL_QUESTIONS} 题`);
+  // v2.11.0: the builder auto-balances points from the chosen type counts and
+  // sends one score per question (slotScores, in TYPE_ORDER order). Per-question
+  // scores may differ by 0.1 when the weights do not divide evenly, so that the
+  // whole paper always sums to exactly 100.0. Legacy callers without
+  // slotScores keep the old uniform perScore behaviour.
+  const srcSlotScores = body && Array.isArray(body.slotScores) ? body.slotScores : null;
+  if (srcSlotScores && srcSlotScores.length !== totalCount) {
+    throw new ApiError(400, 'BAD_PLAN', `slotScores 数量应为 ${totalCount}，实际为 ${srcSlotScores.length}`);
+  }
+  let slotCursor = 0;
+  const slotTenths = [];
+  const typeTenths = {};
+  const typeScoreTenths = {};
+  let totalTenths = 0;
+  for (const t of TYPE_ORDER) {
+    typeTenths[t] = 0;
+    typeScoreTenths[t] = [];
+    for (let i = 0; i < typeCounts[t]; i++) {
+      let tenths;
+      if (srcSlotScores) {
+        const v = Number(srcSlotScores[slotCursor++]);
+        tenths = Math.round(v * 10);
+        if (!Number.isFinite(v) || tenths < 1) {
+          throw new ApiError(400, 'BAD_PLAN', `${TYPE_LABELS[t]}第 ${i + 1} 题分值无效（slotScores）`);
+        }
+      } else {
+        tenths = Math.round(perScore[t] * 10);
+      }
+      typeTenths[t] += tenths;
+      typeScoreTenths[t].push(tenths);
+      slotTenths.push(tenths);
+      totalTenths += tenths;
+    }
+    if (srcSlotScores && typeCounts[t] > 0) perScore[t] = round1(typeTenths[t] / (10 * typeCounts[t]));
+  }
   // Internal partial plans are used by the v2.10.0 mixed generation flow:
   // curated pool questions cover part of the paper, and the AI only writes the
   // remaining slots. A partial plan's score is below 100; the merged paper is
@@ -601,7 +634,7 @@ function normalizePlan(body, library) {
 
   const allocation = {};
   for (const t of TYPE_ORDER) {
-    allocation[t] = { count: typeCounts[t], perScore: perScore[t], subtotal: round1(typeCounts[t] * perScore[t]) };
+    allocation[t] = { count: typeCounts[t], perScore: perScore[t], subtotal: round1(typeTenths[t] / 10) };
   }
   return {
     libraryId: library.id,
@@ -611,10 +644,38 @@ function normalizePlan(body, library) {
     curatedRatio, curatedMinRatio: curatedRatio,
     excludeAnchorIds: Array.isArray(body && body.excludeAnchorIds) ? body.excludeAnchorIds.map(String) : [],
     totalCount, totalScore: round1(totalTenths / 10), partial,
+    slotTenths, typeTenths, typeScoreTenths,
     type_allocation: allocation,
     chapter_weights: chapterWeights.slice(),
     priority_weights: { ...priorityWeights },
   };
+}
+
+function typeTotalTenths(plan, t) {
+  if (plan && plan.typeTenths && plan.typeTenths[t] != null) return Number(plan.typeTenths[t]) || 0;
+  return (Number(plan && plan.typeCounts && plan.typeCounts[t]) || 0) * Math.round(Number(plan && plan.perScore && plan.perScore[t]) * 10 || 0);
+}
+function typeAvgTenths(plan, t) {
+  const n = Number(plan && plan.typeCounts && plan.typeCounts[t]) || 0;
+  return n > 0 ? typeTotalTenths(plan, t) / n : Math.round(Number(plan && plan.perScore && plan.perScore[t]) * 10 || 0);
+}
+// Assign the plan's per-slot tenths to the merged question list. Questions are
+// grouped by type in TYPE_ORDER; within a type the exact 0.1-point variants are
+// interchangeable, and together they always add up to the plan's type total.
+function assignPlanQuestionScores(plan, questions) {
+  const buckets = {};
+  for (const t of TYPE_ORDER) {
+    const arr = plan.typeScoreTenths && Array.isArray(plan.typeScoreTenths[t]) ? plan.typeScoreTenths[t] : null;
+    buckets[t] = arr ? arr.slice() : [];
+  }
+  for (const q of questions) {
+    const arr = buckets[q.type] || [];
+    if (arr.length) {
+      const tenths = arr.shift();
+      q.score = round1(tenths / 10);
+      q.points = q.score;
+    }
+  }
 }
 
 /* --------------------------- generation planning ------------------------ */
@@ -625,7 +686,12 @@ function createSlide(plan, library, rng, themeOptions) {
   const eligible = kb.entries.filter(e => !isDiagramCentricAnchor(e));
   const eligibleSet = new Set(eligible.map(e => e.id));
   const slots = [];
-  for (const t of TYPE_ORDER) for (let n = 0; n < plan.typeCounts[t]; n++) slots.push({ type: t, score: plan.perScore[t] });
+  let slotScoreIndex = 0;
+  for (const t of TYPE_ORDER) for (let n = 0; n < plan.typeCounts[t]; n++) {
+    const tenths = Array.isArray(plan.slotTenths) ? plan.slotTenths[slotScoreIndex] : null;
+    slotScoreIndex++;
+    slots.push({ type: t, score: tenths != null ? tenths / 10 : plan.perScore[t] });
+  }
   const nonEssaySlots = slots.filter(s => s.type !== 'essay');
   const mustMinRatio = Number(plan.mustMinRatio || 0);
   const mustSlots = new Set();
@@ -800,9 +866,17 @@ function buildGenerationSystem(library) {
 function buildGenerationUser(plan, slide, library, webResearch) {
   const labels = { ...TYPE_LABELS, ...(library.typeLabels || {}) };
   const groupTitles = { A: '选择题、判断题、填空题', B: '名词解释、概念陈述', C: '论述题' };
-  const allocationLines = TYPE_ORDER.map(t => `${GROUP_OF[t]}类 ${labels[t]}：${plan.typeCounts[t]} 题 × ${fmt1(plan.perScore[t])} 分 = ${fmt1(plan.typeCounts[t] * plan.perScore[t])} 分`).join('；');
+  const typeTenthsOf = t => (plan.typeTenths && plan.typeTenths[t] != null)
+    ? plan.typeTenths[t]
+    : (plan.typeCounts[t] || 0) * Math.round(Number(plan.perScore[t] || 0) * 10);
+  const allocationLines = TYPE_ORDER.map(t => {
+    const n = plan.typeCounts[t] || 0;
+    const total = typeTenthsOf(t) / 10;
+    const avg = n > 0 ? total / n : 0;
+    return `${GROUP_OF[t]}类 ${labels[t]}：${n} 题 × 平均 ${fmt1(avg)} 分 = ${fmt1(total)} 分`;
+  }).join('；');
   const groupScores = { A: 0, B: 0, C: 0 };
-  for (const t of TYPE_ORDER) groupScores[GROUP_OF[t]] += plan.typeCounts[t] * plan.perScore[t];
+  for (const t of TYPE_ORDER) groupScores[GROUP_OF[t]] += typeTenthsOf(t) / 10;
   const cw = plan.chapterWeights.map((w, i) => `${plan.chapterNumbers[i]}:${fmt1(w)}`).join(' ');
   const pw = `must=${fmt1(plan.priorityWeights.must)}，reading=${fmt1(plan.priorityWeights.reading)}，reference=${fmt1(plan.priorityWeights.reference)}`;
   const synthesisLabels = (library.essayReferenceChapters || []).map(n => `第${n}章`).join('、') || '综合章节';
@@ -1478,32 +1552,28 @@ async function createBridge(ctx) {
     const curatedQuestions = pick.questions.map(q => ({
       ...q,
       question_source: 'curated',
-      score: plan.perScore[q.type],
-      points: plan.perScore[q.type],
     }));
     const aiQuestions = sub && sub.paper && Array.isArray(sub.paper.questions)
       ? sub.paper.questions.map(q => ({
           ...q,
           question_source: 'ai',
-          score: plan.perScore[q.type],
-          points: plan.perScore[q.type],
         }))
       : [];
     const typeOrder = new Map(TYPE_ORDER.map((t, i) => [t, i]));
     const questions = [...curatedQuestions, ...aiQuestions]
       .sort((a, b) => (typeOrder.get(a.type) ?? 99) - (typeOrder.get(b.type) ?? 99));
+    assignPlanQuestionScores(plan, questions);
     const nonEssayQuestions = questions.filter(q => q.type !== 'essay');
     const mustQuestions = nonEssayQuestions.filter(q => q.primary_priority === 'must');
     const essayQuestions = aiQuestions.filter(q => q.type === 'essay');
     const aiNonEssayQuestions = aiQuestions.filter(q => q.type !== 'essay');
-    const nonEssayScore = nonEssayQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0);
-    const mustScore = mustQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0);
+    const nonEssayScore = round1(nonEssayQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0));
+    const mustScore = round1(mustQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0));
     const share = (a, b) => (b > 0 ? Math.round((a / b) * 1000) / 10 : 0);
     const title = (sub && sub.paper && sub.paper.title) || `${library.shortTitle || library.title}题组`;
-    const quotaCount = pick.quotaCount != null ? pick.quotaCount
-      : (plan.mustMinRatio > 0 ? Math.min(nonEssayQuestions.length, Math.ceil(questions.length * plan.mustMinRatio)) : 0);
-    const quotaScore = pick.quotaScore != null ? pick.quotaScore
-      : (plan.mustMinRatio > 0 ? Math.ceil(nonEssayScore * plan.mustMinRatio * 10) / 10 : 0);
+    const nonEssayTenths = TYPE_ORDER.filter(t => t !== 'essay').reduce((s, t) => s + typeTotalTenths(plan, t), 0);
+    const quotaCount = plan.mustMinRatio > 0 ? Math.min(nonEssayQuestions.length, Math.ceil(questions.length * plan.mustMinRatio)) : 0;
+    const quotaScore = plan.mustMinRatio > 0 ? Math.ceil(nonEssayTenths * plan.mustMinRatio) / 10 : 0;
     return {
       paper: { title, totalPoints: 100, questions },
       library: { id: library.id, title: library.title, shortTitle: library.shortTitle, version: library.version, folder: library.folder },
@@ -1600,7 +1670,20 @@ async function createBridge(ctx) {
         for (const q of curatedPick.questions) curatedByType[q.type] = (curatedByType[q.type] || 0) + 1;
         const remainingCounts = {};
         for (const t of TYPE_ORDER) remainingCounts[t] = (plan.typeCounts[t] || 0) - (curatedByType[t] || 0);
-        const remainingTenths = TYPE_ORDER.reduce((s, t) => s + remainingCounts[t] * Math.round(plan.perScore[t] * 10), 0);
+        // Give the sub-plan the exact remaining per-question tenths from the
+        // outer auto-score allocation, so its prompt/validation use the same
+        // numbers that the merged paper will show. Curated questions take the
+        // leading entries of each type's score bucket; the AI part takes the rest.
+        const remainingByType = {};
+        let remainingTenths = 0;
+        for (const t of TYPE_ORDER) {
+          const all = (plan.typeScoreTenths && plan.typeScoreTenths[t]) || [];
+          const take = t === 'essay' ? 0 : (curatedByType[t] || 0);
+          const arr = all.slice(take, take + remainingCounts[t]);
+          remainingByType[t] = arr;
+          remainingTenths += arr.reduce((s, v) => s + v, 0);
+        }
+        const remainingSlotScores = TYPE_ORDER.flatMap(t => remainingByType[t].map(v => v / 10));
         const remainingCount = TYPE_ORDER.reduce((s, t) => s + remainingCounts[t], 0);
         let sub = null;
         if (remainingCount > 0) {
@@ -1609,6 +1692,7 @@ async function createBridge(ctx) {
             libraryId: library.id,
             typeCounts: remainingCounts,
             perScore: { ...plan.perScore },
+            slotScores: remainingSlotScores,
             timeLimit: plan.timeLimit,
             chapterWeights: plan.chapter_weights.slice(),
             priorityWeights: { ...plan.priority_weights },
@@ -1667,8 +1751,8 @@ async function createBridge(ctx) {
     if (!parsedPaper) throw new ApiError(502, 'AI_BAD_OUTPUT', `AI 生成的试卷未通过题库/模板校验：${lastErr ? lastErr.message : '未知错误'}`);
     const nonEssayQuestions = parsedPaper.questions.filter(q => q.type !== 'essay');
     const mustQuestions = nonEssayQuestions.filter(q => q.primary_priority === 'must');
-    const nonEssayScore = nonEssayQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0);
-    const mustScore = mustQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0);
+    const nonEssayScore = round1(nonEssayQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0));
+    const mustScore = round1(mustQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0));
     const share = (a, b) => (b > 0 ? Math.round((a / b) * 1000) / 10 : 0);
     return {
       paper: parsedPaper,

@@ -128,7 +128,7 @@
       builderTime: '限时：%s 分钟',
       builderCuratedMixLabel: '题库 %s% / AI %s%',
       builderCuratedMixNone: '此题库没有精选池，全部由 AI 出题',
-      builderMixHint: '题库 %s 题 + AI %s 题（含 %s 道论述）；题库题复用已审核精选，论述题始终 AI 联网命题。',
+      builderMixHint: '题库 %s 题 + AI %s 题（含 %s 道论述）；分值按题量自动配（论述高、选填低），合计 100 分。',
       builderMixHintNone: '此题库未配置精选池，全部由 AI 出题；论述题始终联网命题。',
       builderTimeHint: '作答进度会自动保存；时间到会自动交卷。',
       builderConfirm: '生成并创建存档',
@@ -236,13 +236,13 @@
       builderSpecBadge: '题库模板 · 满分 100 分',
       builderColType: '题型',
       builderColCount: '题量',
-      builderColScore: '每题分值',
+      builderColScore: '每题分值（自动）',
       builderColSubtotal: '小计',
       builderGroupSummary: 'A 类 %s 分 · B 类 %s 分 · C 类 %s 分　｜　总分 %s / 100 分',
       builderWeightSummary: '权重：重点章×%s 其他章×%s ｜ must×%s reading×%s reference×%s',
       builderResetTemplate: '恢复标准模板',
       builderWeightsButton: '权重与规范',
-      builderScoreAria: '%s 每题分值',
+      builderScoreAria: '%s 自动每题分值',
       builderTotalInvalid: '总分必须正好 100 分；当前为 %s 分。',
       builderKBHint: '题库题复用已审核精选（必背优先），其余 AI 依知识库新出；论述题始终 AI 联网命题。',
       builderTooMany: '题量偏多：当前共 %s 题，最多 40 题。',
@@ -273,6 +273,19 @@
       progressHintFill: '填写后自动保存；按既定答案本地判分。',
       builderGeneratingHint: '正在按题库组卷：题库题复用已审核精选，其余由 AI 新出，论述题联网核验，请稍候。',
       builderGeneratingHintFmt: '正在按《%s》题库组卷：题库抽题 %s%，其余由 AI 新出，论述题联网核验，请稍候。',
+      worldgenAria: '正在生成新的套题世界',
+      worldgenTitle: '正在生成新的世界',
+      worldgenSubTitle: 'Loading world · Building terrain',
+      worldgenStageBuilding: '正在构建地形… %s%',
+      worldgenStagePreparing: '正在准备生成区域：%s%',
+      worldgenStageFinishing: '正在加载地形… %s%',
+      worldgenStageDone: '正在进入世界…',
+      worldgenTip1: '提示：先想清楚题目的核心概念，再组织答案。',
+      worldgenTip2: '提示：论述题先列要点，再逐条展开论证。',
+      worldgenTip3: '提示：选择题先排除明显错误的选项。',
+      worldgenTip4: '提示：错题比新题更值得回头复习。',
+      worldgenTip5: '提示：题库题来自已审核精选池，论述题始终由 AI 联网命题。',
+      worldgenTip6: '提示：生成期间请保持 DeepSeek Harness 运行。',
       kbSummaryDynamic: '知识库：%s · %s 条锚点',
       myLibrariesButton: '我的题库',
       myLibrariesTitle: '我的题库',
@@ -346,7 +359,7 @@
       builderTime: 'Time limit: %s min',
       builderCuratedMixLabel: 'Bank %s% / AI %s%',
       builderCuratedMixNone: 'No curated pool in this bank — all questions AI-written.',
-      builderMixHint: '%s bank + %s AI (incl. %s essays); curated items are reused, essays always AI + web.',
+      builderMixHint: '%s bank + %s AI (incl. %s essays); points auto-balanced by count (essays high, objective low) to 100.',
       builderMixHintNone: 'No curated pool in this bank — all questions AI-written; essays always AI + web.',
       builderTimeHint: 'Progress is saved automatically. The paper auto-submits when time runs out.',
       builderConfirm: 'Generate & Save Archive',
@@ -454,13 +467,13 @@
       builderSpecBadge: 'Bank template · 100 pts',
       builderColType: 'Type',
       builderColCount: 'Count',
-      builderColScore: 'Points each',
+      builderColScore: 'Points each (auto)',
       builderColSubtotal: 'Subtotal',
       builderGroupSummary: 'Class A %s · Class B %s · Class C %s  |  Total %s / 100',
       builderWeightSummary: 'Weights: key×%s other×%s | must×%s reading×%s reference×%s',
       builderResetTemplate: 'Reset template',
       builderWeightsButton: 'Weights & rules',
-      builderScoreAria: '%s points each',
+      builderScoreAria: '%s auto points each',
       builderTotalInvalid: 'Total must be exactly 100; currently %s.',
       builderKBHint: 'Curated items are reused; the rest are AI-written from the KB; essays always AI + web.',
       builderTooMany: 'Too many questions: %s selected, maximum is 40.',
@@ -491,6 +504,19 @@
       progressHintFill: 'Answers save automatically; fixed answers are scored locally.',
       builderGeneratingHint: 'Composing from the bank: curated items reused, the rest AI-written; essays web-checked. Please wait.',
       builderGeneratingHintFmt: 'Composing from the %s bank: %s% curated, the rest AI-written; essays web-checked. Please wait.',
+      worldgenAria: 'Generating a new question-paper world',
+      worldgenTitle: 'Creating a new world',
+      worldgenSubTitle: 'Loading world · Building terrain',
+      worldgenStageBuilding: 'Building terrain… %s%',
+      worldgenStagePreparing: 'Preparing spawn area: %s%',
+      worldgenStageFinishing: 'Loading terrain… %s%',
+      worldgenStageDone: 'Joining world…',
+      worldgenTip1: 'Tip: Think of the core concept before writing your answer.',
+      worldgenTip2: 'Tip: Outline your essay points before expanding each one.',
+      worldgenTip3: 'Tip: Eliminate obviously wrong options in multiple choice.',
+      worldgenTip4: 'Tip: Reviewing a wrong answer is worth more than a new question.',
+      worldgenTip5: 'Tip: Bank questions come from the curated pool; essays are always AI-written.',
+      worldgenTip6: 'Tip: Keep DeepSeek Harness running while the world generates.',
       kbSummaryDynamic: 'Knowledge base: %s · %s anchors',
       myLibrariesButton: 'My Libraries',
       myLibrariesTitle: 'My Libraries',
@@ -1898,6 +1924,7 @@
   let examImageDropHandler = null;
   let aiOperationBusy = false;
   let lastAIStateConnected = false;
+  let worldGenSession = null;
 
   /* ------------------------- image persistence -------------------------- */
   const imageMem = new Map();
@@ -2294,6 +2321,47 @@
       : (meta.curatedMinRatio != null ? meta.curatedMinRatio : 0.5);
     const n = Number(raw);
     return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0.5;
+  }
+  // v2.11.0: the six type weights come from the library template's per-question
+  // scores (for Human Geography: 1.5 / 1.5 / 1.5 / 5 / 5 / 40). Changing only
+  // question counts rescales those weights to exactly 100 points, so essays
+  // stay expensive and choice/judgment/fill stay cheap without any manual math.
+  function builderScoreWeights() {
+    const tpl = (HUMAN_KB.meta && HUMAN_KB.meta.template) || {};
+    const src = tpl.perScore || {};
+    const out = {};
+    for (const t of HGK_TYPE_ORDER) {
+      const n = Number(src[t]);
+      out[t] = Number.isFinite(n) && n > 0 ? n : DEFAULT_PER_SCORE[t];
+    }
+    return out;
+  }
+  function computeAutoScorePlan(typeCounts) {
+    const weights = builderScoreWeights();
+    const flatTypes = [];
+    let totalWeight = 0;
+    for (const t of HGK_TYPE_ORDER) {
+      const n = Math.max(0, Math.round(Number(typeCounts && typeCounts[t]) || 0));
+      for (let i = 0; i < n; i++) { flatTypes.push(t); totalWeight += weights[t]; }
+    }
+    const byType = {};
+    const typeTenths = {};
+    for (const t of HGK_TYPE_ORDER) { byType[t] = []; typeTenths[t] = 0; }
+    if (!flatTypes.length || totalWeight <= 0) {
+      return { byType, flatTenths: [], typeTenths, totalTenths: 0 };
+    }
+    const ideals = flatTypes.map(t => (1000 * weights[t]) / totalWeight);
+    const tenths = ideals.map(v => Math.floor(v + 1e-9));
+    const remainders = ideals.map((v, i) => v - tenths[i]);
+    const left = 1000 - tenths.reduce((a, b) => a + b, 0);
+    const order = ideals.map((_, i) => i).sort((a, b) => (remainders[b] - remainders[a]) || (a - b));
+    for (let k = 0; k < left; k++) tenths[order[k % order.length]] += 1;
+    for (let i = 0; i < flatTypes.length; i++) {
+      const t = flatTypes[i];
+      byType[t].push(tenths[i]);
+      typeTenths[t] += tenths[i];
+    }
+    return { byType, flatTenths: tenths, typeTenths, totalTenths: tenths.reduce((a, b) => a + b, 0) };
   }
   function defaultBuilderPlan() {
     const meta = HUMAN_KB.meta || {};
@@ -3043,6 +3111,7 @@
   }
 
   function closeModal() {
+    if (worldGenSession) { try { worldGenSession.stop(); } catch (_) {} worldGenSession = null; }
     const m = document.getElementById('exam-modal');
     if (m) m.remove();
     if (state.modalType === 'ai-connect') pendingAIConnect = null;
@@ -3078,6 +3147,101 @@
     spinner.style.top = '260px';
     modal.appendChild(spinner);
     return modal;
+  }
+
+  // v2.11.0: Minecraft-style "world generation" loading screen for paper
+  // generation. The API has no progress events, so the bar is time-eased and
+  // jumps to 100% only after the real request resolves.
+  function worldGenEstimateMs(plan) {
+    const r = Math.max(0, Math.min(1, Number(plan && plan.curatedRatio) || 0));
+    if (r >= 0.98) return 15000;
+    if (r >= 0.45) return 30000;
+    if (r >= 0.2) return 36000;
+    return 85000;
+  }
+
+  function openWorldGenModal(plan) {
+    if (worldGenSession) { try { worldGenSession.stop(); } catch (_) {} worldGenSession = null; }
+    const { modal, panel } = createModalBase('worldgen', false);
+    modal.classList.add('worldgen-modal');
+    modal.setAttribute('aria-label', tx('worldgenAria'));
+    if (panel) panel.remove();
+    const layer = document.createElement('div');
+    layer.className = 'worldgen-layer';
+    modal.appendChild(layer);
+
+    const titleEl = addCentered(layer, tx('worldgenTitle'), 400, 142, { color: '#ffffff', shadow: '#2f2f2f' });
+    titleEl.style.transform = 'scale(1.45)';
+    titleEl.style.transformOrigin = 'center top';
+    addCentered(layer, tx('worldgenSubTitle'), 400, 181, { color: '#e2e2e2', shadow: '#2d2d2d' });
+    const bar = document.createElement('div');
+    bar.className = 'worldgen-bar';
+    bar.setAttribute('role', 'progressbar');
+    bar.setAttribute('aria-valuemin', '0');
+    bar.setAttribute('aria-valuemax', '100');
+    bar.setAttribute('aria-valuenow', '0');
+    bar.setAttribute('aria-label', tx('worldgenAria'));
+    layer.appendChild(bar);
+    const fill = document.createElement('div');
+    fill.className = 'worldgen-fill';
+    bar.appendChild(fill);
+    const stageEl = addCentered(layer, tx('worldgenStageBuilding', 0), 400, 243, { color: '#ffffff', shadow: '#2e2e2e' });
+    const tips = ['worldgenTip1', 'worldgenTip2', 'worldgenTip3', 'worldgenTip4', 'worldgenTip5', 'worldgenTip6'];
+    let tipIndex = Math.floor(Math.random() * tips.length);
+    const tipEl = addCentered(layer, tx(tips[tipIndex]), 400, 397, { color: '#ffe36e', shadow: '#3a2f08' });
+
+    let stopped = false;
+    let lastPct = -1;
+    const start = performance.now();
+    const expected = worldGenEstimateMs(plan);
+    function stageText(p) {
+      if (p >= 99.5) return tx('worldgenStageDone');
+      if (p >= 90) return tx('worldgenStageFinishing', Math.round(p));
+      if (p >= 28) return tx('worldgenStagePreparing', Math.round(p));
+      return tx('worldgenStageBuilding', Math.round(p));
+    }
+    function paint(p) {
+      p = Math.max(0, Math.min(100, p));
+      fill.style.width = p.toFixed(1) + '%';
+      bar.setAttribute('aria-valuenow', String(Math.round(p)));
+      const rounded = Math.round(p);
+      if (rounded !== lastPct) {
+        lastPct = rounded;
+        repaintCentered(stageEl, stageText(p), 400, 243, { color: '#ffffff', shadow: '#2e2e2e' });
+      }
+    }
+    let tipShown = tipIndex;
+    function tick() {
+      if (stopped) return;
+      const elapsed = performance.now() - start;
+      let p;
+      if (elapsed < expected * 0.82) p = 5 + 80 * Math.pow(elapsed / (expected * 0.82), 0.85);
+      else p = 85 + 10 * (1 - Math.exp(-(elapsed - expected * 0.82) / 18000));
+      if (p > 96) p = 96;
+      paint(p);
+      const nextTip = Math.floor(elapsed / 6500);
+      if (nextTip > tipShown) {
+        tipShown = nextTip;
+        tipIndex = (tipIndex + 1) % tips.length;
+        repaintCentered(tipEl, tx(tips[tipIndex]), 400, 397, { color: '#ffe36e', shadow: '#3a2f08' });
+      }
+    }
+    paint(0);
+    const timer = setInterval(tick, 90);
+    worldGenSession = {
+      stop() { stopped = true; clearInterval(timer); },
+      finish() {
+        return new Promise(resolve => {
+          if (stopped) { resolve(); return; }
+          stopped = true;
+          clearInterval(timer);
+          paint(100);
+          repaintCentered(stageEl, tx('worldgenStageDone'), 400, 243, { color: '#ffffff', shadow: '#2e2e2e' });
+          setTimeout(resolve, 480);
+        });
+      },
+    };
+    return worldGenSession;
   }
 
   function openAIErrorModal(titleText, bodyText, onRetry) {
@@ -3501,15 +3665,14 @@
   async function runAIGeneration(plan) {
     if (aiOperationBusy) return;
     aiOperationBusy = true;
-    const genLib = libraryById(plan && plan.libraryId) || HUMAN_KB;
-    const curatedPct = Math.round((Number(plan && plan.curatedRatio) || 0) * 100);
-    openAIBusyModal(tx('builderGeneratingTitle'), tx('builderGeneratingHintFmt', libraryShortName(genLib), curatedPct));
+    const worldGen = openWorldGenModal(plan);
     try {
       const res = await GeoAI.generatePaper(plan);
       if (!res || !res.paper || !Array.isArray(res.paper.questions) || !res.paper.questions.length) {
         throw Object.assign(new Error('AI 返回的试卷为空'), { code: 'AI_BAD_OUTPUT' });
       }
       const ar = createArchiveFromAIPaper(res.paper, plan, res.meta || {});
+      await worldGen.finish();
       aiOperationBusy = false;
       closeModal();
       openScreen('singleplayer');
@@ -3550,6 +3713,22 @@
     });
     if (cfg.onBlur) inp.addEventListener('blur', () => cfg.onBlur(inp));
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    parent.appendChild(inp);
+    return inp;
+  }
+  function addAutoScoreCell(parent, cfg) {
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'exam-num-input';
+    inp.readOnly = true;
+    inp.tabIndex = -1;
+    inp.style.left = cfg.x + 'px';
+    inp.style.top = cfg.y + 'px';
+    inp.style.width = cfg.w + 'px';
+    inp.style.height = cfg.h + 'px';
+    inp.style.cursor = 'default';
+    inp.value = cfg.value || '';
+    inp.setAttribute('aria-label', cfg.aria || '');
     parent.appendChild(inp);
     return inp;
   }
@@ -3684,15 +3863,10 @@
         x: 352, y: row.top, w: 28, h: 28, text: '+',
         onClick: () => { if (draft.typeCounts[row.key] < MAX_COUNTS[row.key]) { draft.typeCounts[row.key]++; refresh(); } },
       }));
-      scoreInputs.push(addNumberInput(modal, {
-        x: 414, y: row.top, w: 74, h: 28, min: 0, max: 100, step: 0.1,
+      scoreInputs.push(addAutoScoreCell(modal, {
+        x: 414, y: row.top, w: 74, h: 28,
         value: fmtScore(draft.perScore[row.key]),
         aria: tx('builderScoreAria', row.name),
-        onInput: v => {
-          draft.perScore[row.key] = Math.max(0, Math.min(100, Math.round(v * 10) / 10));
-          refresh();
-        },
-        onBlur: el => { el.value = fmtScore(draft.perScore[row.key]); },
       }));
       subLabels.push(addRightLabel(modal, '', 752, row.top + 6, { color: COL.hint, shadow: COL.hintShadow }));
     });
@@ -3724,7 +3898,6 @@
         draft.priorityWeights = { ...d.priorityWeights };
         draft.timeLimit = d.timeLimit;
         draft.curatedRatio = d.curatedRatio;
-        for (const t of HGK_TYPE_ORDER) scoreInputs[HGK_TYPE_ORDER.indexOf(t)].value = fmtScore(draft.perScore[t]);
         slider.setValue(draft.timeLimit);
         mixSlider.setValue(Math.round(draft.curatedRatio * 100));
         refresh();
@@ -3743,15 +3916,23 @@
       x: 472, y: 374, w: 292, h: 38, text: tx('builderConfirm'),
       onClick: () => {
         if (confirmBtn.disabled || aiOperationBusy) return;
-        const totalTenths = HGK_TYPE_ORDER.reduce((s, t) => s + draft.typeCounts[t] * Math.round(draft.perScore[t] * 10), 0);
+        const auto = computeAutoScorePlan(draft.typeCounts);
         const totalCount = HGK_TYPE_ORDER.reduce((s, t) => s + draft.typeCounts[t], 0);
-        if (totalTenths !== 1000 || totalCount < 1 || totalCount > MAX_TOTAL_QUESTIONS) return;
+        if (auto.totalTenths !== 1000 || totalCount < 1 || totalCount > MAX_TOTAL_QUESTIONS) return;
+        const perScore = {};
+        for (const t of HGK_TYPE_ORDER) {
+          const n = draft.typeCounts[t] || 0;
+          perScore[t] = n > 0
+            ? Math.round(auto.typeTenths[t] / n) / 10
+            : (Number(draft.perScore[t]) || DEFAULT_PER_SCORE[t]);
+        }
         const plan = {
           libraryId: lib.id || null,
           template: (lib.meta && lib.meta.template && lib.meta.template.name) || (lib.id || ''),
           totalScore: 100,
           typeCounts: { ...draft.typeCounts },
-          perScore: { ...draft.perScore },
+          perScore,
+          slotScores: auto.flatTenths.map(v => v / 10),
           timeLimit: draft.timeLimit,
           chapterWeights: draft.chapterWeights.slice(),
           priorityWeights: { ...draft.priorityWeights },
@@ -3765,14 +3946,22 @@
     confirmBtn.dataset.action = 'builder-confirm';
 
     function refresh() {
+      const auto = computeAutoScorePlan(draft.typeCounts);
       let totalTenths = 0, totalCount = 0;
       const groupTenths = { A: 0, B: 0, C: 0 };
       rows.forEach((row, i) => {
         const count = draft.typeCounts[row.key];
-        const score = Number(draft.perScore[row.key]) || 0;
-        const tenths = Math.round(score * 10) * count;
+        const tenths = auto.typeTenths[row.key] || 0;
         totalTenths += tenths; totalCount += count;
         for (const g of Object.keys(HGK_GROUPS)) if (HGK_GROUPS[g].includes(row.key)) groupTenths[g] += tenths;
+        const scores = auto.byType[row.key] || [];
+        let scoreText = '—';
+        if (count > 0 && scores.length) {
+          const mn = Math.min(...scores), mx = Math.max(...scores);
+          scoreText = mn === mx ? fmtScore(mn / 10) : (fmtScore(mn / 10) + '–' + fmtScore(mx / 10));
+        }
+        scoreInputs[i].value = scoreText;
+        scoreInputs[i].setAttribute('aria-label', tx('builderScoreAria', row.name) + ' ' + scoreText);
         repaintCentered(countLabels[i], String(count), 329, row.top + 6, { color: COL.white, shadow: COL.whiteShadow });
         repaintRightLabel(subLabels[i], '= ' + fmtScore(tenths / 10) + (state.locale === 'en_us' ? ' pts' : ' 分'), 752, row.top + 6,
           { color: '#d7d7d7', shadow: '#2f2f2f' });
@@ -3809,8 +3998,9 @@
       const mixHint = hasCuratedPool
         ? tx('builderMixHint', bankCount, totalCount - bankCount, draft.typeCounts.essay || 0)
         : tx('builderMixHintNone');
-      if (!scoreValid) repaintCentered(hintLabel, tx('builderTotalInvalid', fmtScore(total)), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
+      if (totalCount < 1) repaintCentered(hintLabel, tx('builderNoQuestions'), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
       else if (totalCount > MAX_TOTAL_QUESTIONS) repaintCentered(hintLabel, tx('builderTooMany', totalCount), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
+      else if (!scoreValid) repaintCentered(hintLabel, tx('builderTotalInvalid', fmtScore(total)), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
       else repaintCentered(hintLabel, mixHint, 400, 350, { color: COL.hint, shadow: COL.hintShadow });
     }
     refresh();
@@ -4544,7 +4734,7 @@
       return;
     }
     if (state.modalType) {
-      if (e.key === 'Escape' && state.modalType !== 'ai-busy') {
+      if (e.key === 'Escape' && state.modalType !== 'ai-busy' && state.modalType !== 'worldgen') {
         e.preventDefault();
         closeModal();
       }

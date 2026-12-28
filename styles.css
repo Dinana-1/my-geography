@@ -355,6 +355,51 @@ img { -webkit-user-drag: none; }
 .exam-modal .sub-divider { z-index: 4; }
 .exam-modal .sub-label, .exam-modal .mc-btn, .exam-modal .mc-slider { z-index: 5; }
 
+/* ------------------- world-generation loading screen ------------------ */
+.worldgen-modal { background: #17110c; }
+.worldgen-modal .exam-modal-backdrop { display: none; }
+.worldgen-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: auto;
+  overflow: hidden;
+  background-color: #17110c;
+  background-image: url("assets/ui/dirt-loading.png");
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 110px 22px rgba(0, 0, 0, 0.58);
+}
+.worldgen-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.26));
+}
+.worldgen-layer .sub-label { z-index: 5; }
+.worldgen-bar {
+  position: absolute;
+  left: 244px;
+  top: 217px;
+  width: 312px;
+  height: 10px;
+  z-index: 6;
+  background: #161616;
+  border: 2px solid #070707;
+  box-shadow: inset 0 1px 0 #3c3c3c, 0 1px 0 #3a3229;
+}
+.worldgen-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: #72c457;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.24), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
 /* --------------------- exam reading / answer surface ------------------- */
 .exam-scroll {
   position: absolute;
