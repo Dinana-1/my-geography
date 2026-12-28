@@ -5,7 +5,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 
 const APP_NAME = '我的地理';
-const APP_VERSION = '2.12.0';
+const APP_VERSION = '2.12.1';
 const APP_ID = 'com.mygeography.desktop';
 const LOCK = app.requestSingleInstanceLock();
 

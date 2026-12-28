@@ -71,12 +71,12 @@ const packagerArgs = [
   '--icon=' + icon,
   '--executable-name=我的地理',
   '--app-version=' + VERSION,
-  '--app-copyright=MY GEOGRAPHY · personal desktop build',
+  '--app-copyright=MY GEOGRAPHY · B站 @几狐学 · 免费分享，禁止盗搬与二次收费',
   '--win32metadata.ProductName=我的地理',
   '--win32metadata.FileDescription=我的地理',
   '--win32metadata.InternalName=MyGeography',
   '--win32metadata.OriginalFilename=我的地理.exe',
-  '--win32metadata.CompanyName=MY GEOGRAPHY',
+  '--win32metadata.CompanyName=B站 @几狐学',
 ];
 const env = { ...process.env, ELECTRON_MIRROR: process.env.ELECTRON_MIRROR || 'https://npmmirror.com/mirrors/electron/' };
 const r = spawnSync(process.execPath, packagerArgs, { stdio: 'inherit', env, cwd: ELECTRON_DIR });
@@ -94,7 +94,7 @@ fs.renameSync(rawOut, PACKAGE_DIR);
 
 step('Add DeepSeek plugin package files at the portable root');
 // Same whitelist as package.json "files" (the root package.json is the plugin manifest).
-for (const item of ['ai-channel', 'knowledge', 'js', 'assets', 'index.html', 'styles.css', 'app.js', 'package.json', 'README.md', 'logo-ai', 'newyear-huage', 'tools']) {
+for (const item of ['ai-channel', 'knowledge', 'js', 'assets', 'index.html', 'styles.css', 'app.js', 'package.json', 'README.md', '创作声明.md', 'logo-ai', 'newyear-huage', 'tools']) {
   const src = path.join(ROOT, item);
   if (!fs.existsSync(src)) continue;
   if (item === 'logo-ai') {

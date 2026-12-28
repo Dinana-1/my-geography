@@ -143,6 +143,8 @@ img { -webkit-user-drag: none; }
 #splash-wrap canvas { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
 
 .floating-label { position: absolute; display: block; pointer-events: none; }
+#creator-footer { pointer-events: auto; cursor: pointer; }
+#creator-footer:focus-visible { outline: 2px solid #ffe36e; outline-offset: 2px; }
 
 /* ------------------------------ buttons ------------------------------ */
 .mc-btn {

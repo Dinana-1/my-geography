@@ -145,6 +145,14 @@
       builderInc: '%s 题量加一',
       builderCreated: '已生成《%s》并创建存档',
       builderNoQuestions: '至少需要选择一道题。',
+      creatorFooter: '创作声明：本软件由B站@几狐学制作，完全免费，坚决拒绝盗搬和二次收费，违者必究！',
+      creatorButton: '创作声明',
+      creatorTitle: '创作声明',
+      creatorByline: '制作者：B站 @几狐学',
+      creatorStatement: '本软件由B站@几狐学制作，完全免费，坚决拒绝盗搬和二次收费，违者必究！',
+      creatorNote: '本软件为作者免费分享作品，不向任何人收取费用。请认准原作者 B站 @几狐学；如你是付费购买的本软件，请立即向卖家维权。',
+      creatorWarning: '未经作者许可，禁止盗搬、转载售卖、二次收费或冒充原作者。请尊重原创，违者必究！',
+      creatorBack: '返回设置',
       confirmDeleteTitle: '删除存档',
       confirmDeleteBody: '确定要删除《%s》吗？\n此操作不可恢复。',
       confirmRedoTitle: '重做套题',
@@ -385,6 +393,14 @@
       builderInc: 'Increase %s count',
       builderCreated: 'Generated “%s” and created an archive.',
       builderNoQuestions: 'Choose at least one question.',
+      creatorFooter: 'Creator: Bilibili @几狐学 · 100% free · No re-upload or paid resale.',
+      creatorButton: 'Creator statement',
+      creatorTitle: 'Creator Statement',
+      creatorByline: 'Creator: Bilibili @几狐学',
+      creatorStatement: 'Created by Bilibili @几狐学. This software is 100% free. Re-uploading or paid resale is prohibited; violators will be held accountable.',
+      creatorNote: 'This software is shared for free by its author. If you paid for it, please seek a refund from the seller.',
+      creatorWarning: 'Do not re-upload, resell, charge for, or impersonate this work. Violators will be held accountable.',
+      creatorBack: 'Back to Options',
       confirmDeleteTitle: 'Delete Archive',
       confirmDeleteBody: 'Delete “%s”?\nThis cannot be undone.',
       confirmRedoTitle: 'Redo Paper',
@@ -1455,6 +1471,15 @@
     cr.style.left = (STAGE_W - rightMargin - cr._advSource * UNIT).toFixed(2) + 'px';
     cr.style.top = '430px';
     cr.setAttribute('aria-label', t('title.credits'));
+
+    const cf = $('#creator-footer');
+    if (cf) {
+      paintCanvas(cf, tx('creatorFooter'), { color: '#ffe36e', shadow: '#4a3b08' });
+      cf.style.left = (STAGE_W / 2 - cf._advSource * UNIT / 2).toFixed(2) + 'px';
+      cf.style.top = '406px';
+      cf.setAttribute('aria-label', tx('creatorFooter'));
+      cf.title = tx('creatorFooter');
+    }
     refreshTooltip();
   }
 
@@ -1469,6 +1494,21 @@
     $('#btn-quit').addEventListener('click', quitGame);
     $('#btn-language').addEventListener('click', () => openScreen('language', 'main'));
     $('#btn-accessibility').addEventListener('click', () => openScreen('accessibility', 'main'));
+    const cf = $('#creator-footer');
+    if (cf) {
+      cf.addEventListener('click', e => {
+        e.stopPropagation();
+        playClick();
+        openScreen('creator', 'main');
+      });
+      cf.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playClick();
+          openScreen('creator', 'main');
+        }
+      });
+    }
 
     for (const sel of ['#btn-language', '#btn-accessibility']) {
       const b = $(sel);
@@ -1549,6 +1589,7 @@
     if (name === 'options') renderOptions();
     else if (name === 'accessibility') renderAccessibility();
     else if (name === 'language') renderLanguage();
+    else if (name === 'creator') renderCreator();
     else if (name === 'singleplayer') renderSingleplayer();
     else if (name === 'multiplayer') renderMultiplayer();
     else if (name === 'libraries') renderLibraries();
@@ -1817,11 +1858,42 @@
     musicTrackBtn.dataset.action = 'toggle-music-track';
     musicTrackBtn.title = tx('musicTrackHint');
 
+    addButton(sub, {
+      x: 265, y: 358, w: 270, h: 30, text: tx('creatorButton'),
+      onClick: () => openScreen('creator', 'options'),
+    }).dataset.action = 'creator-open';
+
     const done = addButton(sub, {
       x: 265, y: 390, w: 270, h: 38, text: t('gui.done'),
       onClick: () => openScreen('main'),
     });
     done.setAttribute('aria-keyshortcuts', 'Escape');
+  }
+
+  /* ---------------------------- creator -------------------------------- */
+  function renderCreator() {
+    title(sub, tx('creatorTitle'));
+    addPanel(sub, 78, 60, 644, 300, 'creator-panel');
+    addCentered(sub, tx('creatorByline'), 400, 82, { color: '#ffe36e', shadow: '#4a3b08' });
+    const en = state.locale === 'en_us';
+    const stmt = addWrappedCentered(sub, tx('creatorStatement'), 400, 116, 620, en ? 27 : 28,
+      { color: COL.white, shadow: COL.whiteShadow });
+    let yy = 116 + stmt.height + 8;
+    addCentered(sub, en ? 'FREE · DO NOT RE-UPLOAD · NO PAID RESALE' : '完全免费 · 拒绝盗搬 · 拒绝二次收费',
+      400, yy, { color: '#9df5a0', shadow: '#173c19' });
+    yy += 30;
+    const note = addWrappedCentered(sub, tx('creatorNote'), 400, yy, 620, 22,
+      { color: COL.hint, shadow: COL.hintShadow });
+    yy += note.height + 5;
+    addWrappedCentered(sub, tx('creatorWarning'), 400, yy, 620, 22,
+      { color: '#ffe36e', shadow: '#4a3b08' });
+    const back = addButton(sub, {
+      x: 265, y: 390, w: 270, h: 38,
+      text: state.returnTo === 'options' ? tx('creatorBack') : tx('backButton'),
+      onClick: () => openScreen(state.returnTo || 'main'),
+    });
+    back.dataset.action = 'creator-back';
+    back.setAttribute('aria-keyshortcuts', 'Escape');
   }
 
   /* --------------------------- accessibility --------------------------- */
@@ -4871,7 +4943,7 @@
         openScreen(state.returnTo || 'singleplayer');
       } else if (state.screen === 'exam-result') {
         openScreen('singleplayer');
-      } else if (state.screen === 'language' || state.screen === 'accessibility') {
+      } else if (state.screen === 'language' || state.screen === 'accessibility' || state.screen === 'creator') {
         openScreen(state.returnTo || 'main');
       } else {
         openScreen('main');
