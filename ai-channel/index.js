@@ -17,7 +17,7 @@ const TOKEN_FILE = path.join(HERE, 'token.txt');
 const TOKEN = fs.readFileSync(TOKEN_FILE, 'utf8').trim();
 const PORT_START = Number(process.env.MY_GEO_AI_PORT || 17890);
 const PORT_COUNT = 10;
-const PLUGIN_VERSION = '2.11.0';
+const PLUGIN_VERSION = '2.12.0';
 const AI_MAX_BODY = 40 * 1024 * 1024;
 
 const LIB_ROOT = path.join(APP_ROOT, 'knowledge', 'libraries');
@@ -173,6 +173,68 @@ function inferThemes(manifest, chapterNums, synthesisChapters) {
   return themes;
 }
 
+// v2.12.0: per-library exam modes. "final" (大学期末版) is the default and
+// keeps chapter weights + curated-pool mixing; "postgrad" (考研版) drops
+// chapter weighting, uses its own blueprint/time limit and can carry a
+// separate guideline document. Unknown/missing configs fall back to one final
+// mode built from the manifest template, so other drop-in banks stay valid.
+function normalizeExamModes(manifest, template, dir) {
+  const raw = Array.isArray(manifest.examModes) ? manifest.examModes : [];
+  const guides = {};
+  const buildMode = (m, fallbackId) => {
+    const id = String(m && m.id || fallbackId).trim() || fallbackId;
+    const label = String(m && m.label || (id === 'postgrad' ? '考研版' : '大学期末版')).trim();
+    const typeCounts = {};
+    const scoreWeights = {};
+    const rawCounts = m && m.typeCounts && typeof m.typeCounts === 'object' ? m.typeCounts : template.typeCounts;
+    const rawWeights = m && (m.scoreWeights || m.perScore) && typeof (m.scoreWeights || m.perScore) === 'object'
+      ? (m.scoreWeights || m.perScore) : template.perScore;
+    for (const t of TYPE_ORDER) {
+      typeCounts[t] = clampInt(rawCounts && rawCounts[t] != null ? rawCounts[t] : template.typeCounts[t], 0, MAX_COUNT[t], template.typeCounts[t]);
+      scoreWeights[t] = round1(clampNum(rawWeights && rawWeights[t] != null ? rawWeights[t] : template.perScore[t], 0.1, 100, template.perScore[t]));
+    }
+    let priorityWeights = null;
+    if (m && m.priorityWeights && typeof m.priorityWeights === 'object') {
+      const pw = m.priorityWeights;
+      priorityWeights = {
+        must: round1(clampNum(pw.must, 0, 10, 3)),
+        reading: round1(clampNum(pw.reading, 0, 10, 2)),
+        reference: round1(clampNum(pw.reference, 0, 10, 1)),
+      };
+    }
+    let guide = null;
+    if (m && m.guidelineFile) {
+      guide = readDocIfFile(dir, String(m.guidelineFile));
+      if (guide) guides[id] = { name: guide.name, text: guide.text };
+    }
+    return {
+      id, label,
+      shortLabel: String(m && m.shortLabel || label).trim(),
+      description: String(m && m.description || '').trim(),
+      useChapterWeights: !(m && m.useChapterWeights === false),
+      curatedMix: !(m && m.curatedMix === false),
+      mustMinRatio: m && m.mustMinRatio != null ? Math.round(clampNum(m.mustMinRatio, 0, 1, 0) * 1000) / 1000 : null,
+      priorityWeights,
+      typeCounts, scoreWeights,
+      timeLimit: clampInt(m && m.timeLimit, 5, 240, template.timeLimit),
+      typeLabels: m && m.typeLabels && typeof m.typeLabels === 'object' ? { ...m.typeLabels } : {},
+      coverage: m && m.coverage && typeof m.coverage === 'object' ? { ...m.coverage } : null,
+      guidelineFile: guide ? guide.name : '',
+    };
+  };
+  let modes;
+  if (raw.length) {
+    modes = raw.map((m, i) => buildMode(m, `mode-${i + 1}`));
+  } else {
+    modes = [buildMode({ id: 'final', label: '大学期末版' }, 'final')];
+  }
+  const requestedDefault = String(manifest.defaultExamMode || '').trim();
+  const defaultId = modes.some(m => m.id === requestedDefault)
+    ? requestedDefault
+    : ((modes.find(m => m.id === 'final') || modes[0]).id);
+  return { modes, defaultId, guides };
+}
+
 function inspectLibraryFolder(folder, dir) {
   const errors = [];
   const warnings = [];
@@ -279,6 +341,9 @@ function inspectLibraryFolder(folder, dir) {
   }
   if (!essayReferenceChapters.length && chapterNums.length) essayReferenceChapters = [chapterNums[chapterNums.length - 1]];
   const essayThemes = inferThemes({ ...manifest, essayThemes: rawThemes }, chapterNums, essayReferenceChapters);
+  const examModeInfo = normalizeExamModes(manifest, template, dir);
+  const examModes = examModeInfo.modes;
+  const defaultExamMode = examModeInfo.defaultId;
 
   const dw = manifest.priorityWeights || {};
   const priorityWeights = {
@@ -346,6 +411,37 @@ function inspectLibraryFolder(folder, dir) {
       warnings.push(`精选池 ${manifest.curatedPoolFile} 读取失败：${err.message}`);
     }
   }
+  // v2.12.0: optional 课后题详解 reference bank. It is used only to inspire
+  // question angles / answer structure for subjective items; knowledge and
+  // grading facts still come from the anchors above.
+  let referenceQA = null;
+  if (manifest.referenceQaFile) {
+    const rf = path.join(dir, String(manifest.referenceQaFile));
+    try {
+      if (fs.existsSync(rf)) {
+        const raw = JSON.parse(fs.readFileSync(rf, 'utf8').replace(/^\uFEFF/, ''));
+        const arr = Array.isArray(raw) ? raw : (Array.isArray(raw && raw.items) ? raw.items : (Array.isArray(raw && raw.questions) ? raw.questions : []));
+        referenceQA = {
+          file: String(manifest.referenceQaFile),
+          count: arr.length,
+          items: arr.map(x => ({
+            id: String(x && (x.id || x.question_id) || ''),
+            chapter: Number(x && x.chapter) || 0,
+            question: String(x && x.question || ''),
+            answer: String(x && x.answer || ''),
+            keyPoints: Array.isArray(x && x.answer_key_points) ? x.answer_key_points.map(String).filter(Boolean) : [],
+            typeHint: String(x && (x.question_type_hint || x.type) || ''),
+            needsVerification: !!(x && (x.needs_verification || x.needsVerification)),
+            answerMissing: !!(x && (x.answer_missing || x.answerMissing)),
+          })).filter(x => x.question && x.chapter >= 1 && x.chapter <= 13),
+        };
+      } else {
+        warnings.push(`manifest 指定了课后题参考文件 ${manifest.referenceQaFile}，但没有找到`);
+      }
+    } catch (err) {
+      warnings.push(`课后题参考 ${manifest.referenceQaFile} 读取失败：${err.message}`);
+    }
+  }
 
   const principlesDoc = findTopDoc(dir, manifest.principles, /(出题原则|命题原则|principles?|guidelines?)/i);
   const templateDoc = findTopDoc(dir, manifest.templateFile, /(标准题组模板|题组模板|template)/i);
@@ -366,8 +462,11 @@ function inspectLibraryFolder(folder, dir) {
     chapters, keyChapters, otherChapters,
     template, priorityWeights, mustMinRatio, curatedMinRatio, curatedMixRatio,
     curatedPool,
+    referenceQa: referenceQA ? { file: referenceQA.file, count: referenceQA.count } : null,
     essayReferenceChapters,
     essayThemes,
+    examModes,
+    defaultExamMode,
     typeOrder: TYPE_ORDER.slice(),
     typeLabels,
     principlesFile: principlesDoc ? principlesDoc.name : '',
@@ -384,6 +483,8 @@ function inspectLibraryFolder(folder, dir) {
     chapters, chapterTitles: Object.fromEntries(chapters.map(c => [String(c.chapter), c.title])),
     priorities: meta.priorities, template, priorityWeights, mustMinRatio, curatedMinRatio, curatedMixRatio,
     curatedQuestions, curatedPool, essayReferenceChapters, essayThemes,
+    examModes, defaultExamMode, examModeGuides: examModeInfo.guides,
+    referenceQA,
     templateId: String(manifest.templateId || id), typeLabels,
     principlesText: principlesDoc ? principlesDoc.text : '', templateText: templateDoc ? templateDoc.text : '', scopeText: scopeDoc ? scopeDoc.text : '',
     meta,
@@ -532,18 +633,60 @@ function weightedOrder(entries, plan, rng, library) {
     return { e, w, key: w > 0 ? Math.pow(Math.max(rng(), 1e-12), 1 / w) : -1 };
   }).filter(x => x.w > 0).sort((a, b) => b.key - a.key).map(x => x.e);
 }
+// Postgraduate mode has no chapter weights. To make the paper comprehensive
+// rather than merely "uniform random", interleave chapters: every chapter gets
+// one item before any chapter gets a second, while priority weights still order
+// candidates inside each chapter.
+function balancedChapterOrder(entries, plan, rng, library) {
+  const buckets = new Map();
+  for (const e of entries) {
+    if (!buckets.has(e.chapter)) buckets.set(e.chapter, []);
+    buckets.get(e.chapter).push(e);
+  }
+  const chapters = Array.from(buckets.keys());
+  for (let i = chapters.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [chapters[i], chapters[j]] = [chapters[j], chapters[i]];
+  }
+  const queues = chapters.map(ch => weightedOrder(buckets.get(ch), plan, rng, library));
+  const out = [];
+  let remaining = true;
+  while (remaining) {
+    remaining = false;
+    for (const q of queues) {
+      if (!q.length) continue;
+      out.push(q.shift());
+      remaining = true;
+    }
+  }
+  return out;
+}
 
 /* ------------------------------ plan parsing ---------------------------- */
 function normalizePlan(body, library) {
   const tpl = library.template || DEFAULT_TEMPLATE;
+  const modes = Array.isArray(library.examModes) && library.examModes.length ? library.examModes : [];
+  const requestedMode = body && body.examMode != null ? String(body.examMode).trim() : '';
+  const fallbackModeId = library.defaultExamMode || (modes[0] && modes[0].id) || 'final';
+  const mode = modes.find(m => m.id === (requestedMode || fallbackModeId)) || null;
+  if (requestedMode && modes.length && !mode) {
+    throw new ApiError(400, 'BAD_PLAN', `不支持的出题模式「${requestedMode}」`);
+  }
+  const activeMode = mode || {
+    id: 'final', label: '大学期末版', useChapterWeights: true, curatedMix: true,
+    typeCounts: tpl.typeCounts, scoreWeights: tpl.perScore, timeLimit: tpl.timeLimit,
+    priorityWeights: null, mustMinRatio: null, typeLabels: {},
+  };
   const srcCounts = body && body.typeCounts && typeof body.typeCounts === 'object' ? body.typeCounts : {};
   const srcScores = body && body.perScore && typeof body.perScore === 'object' ? body.perScore : {};
   const typeCounts = {};
   const perScore = {};
   let totalCount = 0;
   for (const t of TYPE_ORDER) {
-    typeCounts[t] = clampInt(srcCounts[t] != null ? srcCounts[t] : (tpl.typeCounts || {})[t], 0, MAX_COUNT[t], 0);
-    const raw = srcScores[t] != null ? srcScores[t] : (tpl.perScore || {})[t];
+    const modeCount = activeMode.typeCounts && activeMode.typeCounts[t] != null ? activeMode.typeCounts[t] : (tpl.typeCounts || {})[t];
+    typeCounts[t] = clampInt(srcCounts[t] != null ? srcCounts[t] : modeCount, 0, MAX_COUNT[t], 0);
+    const modeWeight = activeMode.scoreWeights && activeMode.scoreWeights[t] != null ? activeMode.scoreWeights[t] : (tpl.perScore || {})[t];
+    const raw = srcScores[t] != null ? srcScores[t] : modeWeight;
     perScore[t] = round1(clampNum(raw, 0.1, 100, 0));
     if (!(perScore[t] >= 0.1) && typeCounts[t] > 0) {
       throw new ApiError(400, 'BAD_PLAN', `${TYPE_LABELS[t]}的每题分值必须大于 0`);
@@ -552,6 +695,7 @@ function normalizePlan(body, library) {
   }
   if (totalCount < 1) throw new ApiError(400, 'BAD_PLAN', '至少要生成 1 道题');
   if (totalCount > MAX_TOTAL_QUESTIONS) throw new ApiError(400, 'BAD_PLAN', `题量偏多：当前共 ${totalCount} 题，最多 ${MAX_TOTAL_QUESTIONS} 题`);
+  const partialFlag = !!(body && body._partial);
   // v2.11.0: the builder auto-balances points from the chosen type counts and
   // sends one score per question (slotScores, in TYPE_ORDER order). Per-question
   // scores may differ by 0.1 when the weights do not divide evenly, so that the
@@ -560,6 +704,29 @@ function normalizePlan(body, library) {
   const srcSlotScores = body && Array.isArray(body.slotScores) ? body.slotScores : null;
   if (srcSlotScores && srcSlotScores.length !== totalCount) {
     throw new ApiError(400, 'BAD_PLAN', `slotScores 数量应为 ${totalCount}，实际为 ${srcSlotScores.length}`);
+  }
+  // API fallback (v2.12.0): if a caller only sends type counts / mode defaults
+  // and no slotScores, derive per-slot tenths from the per-question weights with
+  // the same largest-remainder method the builder uses. A legacy plan whose
+  // uniform perScore values already sum to 100 keeps its exact old allocation.
+  let autoTenths = null;
+  if (!srcSlotScores && !partialFlag) {
+    const flat = [];
+    let totalWeight = 0;
+    let uniformTenths = 0;
+    for (const t of TYPE_ORDER) {
+      for (let i = 0; i < typeCounts[t]; i++) { flat.push(t); totalWeight += perScore[t]; }
+      uniformTenths += typeCounts[t] * Math.round(perScore[t] * 10);
+    }
+    if (totalWeight > 0 && uniformTenths !== 1000) {
+      const ideals = flat.map(t => (1000 * perScore[t]) / totalWeight);
+      const tenths = ideals.map(v => Math.floor(v + 1e-9));
+      const remainders = ideals.map((v, i) => v - tenths[i]);
+      const left = 1000 - tenths.reduce((a, b) => a + b, 0);
+      const order = ideals.map((_, i) => i).sort((a, b) => (remainders[b] - remainders[a]) || (a - b));
+      for (let k = 0; k < left; k++) tenths[order[k % order.length]] += 1;
+      autoTenths = tenths;
+    }
   }
   let slotCursor = 0;
   const slotTenths = [];
@@ -577,6 +744,8 @@ function normalizePlan(body, library) {
         if (!Number.isFinite(v) || tenths < 1) {
           throw new ApiError(400, 'BAD_PLAN', `${TYPE_LABELS[t]}第 ${i + 1} 题分值无效（slotScores）`);
         }
+      } else if (autoTenths) {
+        tenths = autoTenths[slotCursor++];
       } else {
         tenths = Math.round(perScore[t] * 10);
       }
@@ -585,28 +754,29 @@ function normalizePlan(body, library) {
       slotTenths.push(tenths);
       totalTenths += tenths;
     }
-    if (srcSlotScores && typeCounts[t] > 0) perScore[t] = round1(typeTenths[t] / (10 * typeCounts[t]));
+    if ((srcSlotScores || autoTenths) && typeCounts[t] > 0) perScore[t] = round1(typeTenths[t] / (10 * typeCounts[t]));
   }
   // Internal partial plans are used by the v2.10.0 mixed generation flow:
   // curated pool questions cover part of the paper, and the AI only writes the
   // remaining slots. A partial plan's score is below 100; the merged paper is
   // still exactly 100 because the two parts complement each other.
-  const partial = !!(body && body._partial);
+  const partial = partialFlag;
   if (totalTenths !== 1000 && !partial) {
     throw new ApiError(400, 'BAD_PLAN', `整套题总分必须正好是 100 分（当前 ${fmt1(totalTenths / 10)} 分）`);
   }
   if (partial && totalTenths < 10) throw new ApiError(400, 'BAD_PLAN', '题目分值合计必须大于 0');
-  const timeLimit = clampInt(body && body.timeLimit, 5, 240, tpl.timeLimit || 120);
+  const timeLimit = clampInt(body && body.timeLimit, 5, 240, activeMode.timeLimit || tpl.timeLimit || 120);
 
   const chapterWeights = [];
   const srcCW = body && Array.isArray(body.chapterWeights) ? body.chapterWeights : null;
   const libChapters = library.chapters || [];
   for (let i = 0; i < libChapters.length; i++) {
     const c = libChapters[i];
-    chapterWeights.push(round1(clampNum(srcCW && srcCW.length === libChapters.length && srcCW[i] != null ? srcCW[i] : c.defaultWeight, 0, 10, c.defaultWeight)));
+    if (!activeMode.useChapterWeights) chapterWeights.push(1);
+    else chapterWeights.push(round1(clampNum(srcCW && srcCW.length === libChapters.length && srcCW[i] != null ? srcCW[i] : c.defaultWeight, 0, 10, c.defaultWeight)));
   }
   if (!chapterWeights.some(w => w > 0)) throw new ApiError(400, 'BAD_PLAN', '章节权重至少要有一个大于 0');
-  const dw = library.priorityWeights || { must: 3, reading: 2, reference: 1 };
+  const dw = activeMode.priorityWeights || library.priorityWeights || { must: 3, reading: 2, reference: 1 };
   const srcPW = body && body.priorityWeights && typeof body.priorityWeights === 'object' ? body.priorityWeights : {};
   const priorityWeights = {
     must: round1(clampNum(srcPW.must != null ? srcPW.must : dw.must, 0, 10, dw.must)),
@@ -615,7 +785,8 @@ function normalizePlan(body, library) {
   };
   if (!Object.values(priorityWeights).some(w => w > 0)) throw new ApiError(400, 'BAD_PLAN', '优先级权重至少要有一个大于 0');
   if (typeCounts.fill > 0 && priorityWeights.must <= 0) throw new ApiError(400, 'BAD_PLAN', '有填空题时 must 优先级权重不能为 0');
-  const rawMustMin = body && body.mustMinRatio != null ? body.mustMinRatio : (library.mustMinRatio != null ? library.mustMinRatio : 0);
+  const rawMustMin = activeMode.mustMinRatio != null ? activeMode.mustMinRatio
+    : (body && body.mustMinRatio != null ? body.mustMinRatio : (library.mustMinRatio != null ? library.mustMinRatio : 0));
   const mustMinRatio = Math.round(clampNum(rawMustMin, 0, 1, 0) * 1000) / 1000;
   // curatedRatio = requested share of NON-ESSAY questions taken from the
   // approved curated pool (0 = all AI, 0.5 = half/half, 1 = all from pool).
@@ -626,7 +797,7 @@ function normalizePlan(body, library) {
   const rawCurated = body && body.curatedRatio != null
     ? body.curatedRatio
     : (body && body.curatedMinRatio != null ? body.curatedMinRatio : fallbackCurated);
-  const curatedRatio = Math.round(clampNum(rawCurated, 0, 1, 0.5) * 1000) / 1000;
+  const curatedRatio = activeMode.curatedMix === false ? 0 : Math.round(clampNum(rawCurated, 0, 1, 0.5) * 1000) / 1000;
   const availableThemes = (library.essayThemes || []).length;
   if (typeCounts.essay > 0 && availableThemes < typeCounts.essay) {
     throw new ApiError(400, 'BAD_PLAN', `题库《${library.title}》只配置了 ${availableThemes} 个论述主题，最多出 ${availableThemes} 道论述题${availableThemes ? '' : '；请在 manifest.json 的 essayThemes 中补充主题'}`);
@@ -638,6 +809,12 @@ function normalizePlan(body, library) {
   }
   return {
     libraryId: library.id,
+    examMode: activeMode.id,
+    examModeLabel: activeMode.label || activeMode.id,
+    useChapterWeights: activeMode.useChapterWeights !== false,
+    curatedMix: activeMode.curatedMix !== false,
+    typeLabels: { ...TYPE_LABELS, ...(library.typeLabels || {}), ...(activeMode.typeLabels || {}) },
+    coverage: activeMode.coverage || null,
     chapterNumbers: libChapters.map(c => c.chapter),
     typeCounts, perScore, timeLimit, chapterWeights, priorityWeights,
     mustMinRatio,
@@ -677,6 +854,36 @@ function assignPlanQuestionScores(plan, questions) {
     }
   }
 }
+function coverageReport(plan, library, questions) {
+  if (!plan || plan.examMode !== 'postgrad') return {};
+  const target = Array.isArray(plan.chapterNumbers) ? plan.chapterNumbers.slice() : [];
+  const covered = new Set();
+  const perChapter = {};
+  for (const q of questions || []) {
+    if (q.type !== 'essay') {
+      if (q.chapter != null && target.includes(Number(q.chapter))) {
+        covered.add(Number(q.chapter));
+        perChapter[q.chapter] = (perChapter[q.chapter] || 0) + 1;
+      }
+    } else {
+      for (const id of (q.reference_ids || [])) {
+        const e = library.byId.get(String(id));
+        if (e && target.includes(e.chapter)) {
+          covered.add(e.chapter);
+          perChapter[e.chapter] = (perChapter[e.chapter] || 0) + 1;
+        }
+      }
+    }
+  }
+  const missing = target.filter(ch => !covered.has(ch));
+  return {
+    coverage_target: target,
+    coverage_met: missing.length === 0,
+    missing_chapters: missing,
+    primary_chapter_coverage: Array.from(covered).sort((a, b) => a - b),
+    per_chapter_counts: perChapter,
+  };
+}
 
 /* --------------------------- generation planning ------------------------ */
 function createSlide(plan, library, rng, themeOptions) {
@@ -685,6 +892,9 @@ function createSlide(plan, library, rng, themeOptions) {
   const used = new Set(excluded);
   const eligible = kb.entries.filter(e => !isDiagramCentricAnchor(e));
   const eligibleSet = new Set(eligible.map(e => e.id));
+  const orderEntries = entries => (plan.examMode === 'postgrad' && plan.useChapterWeights === false)
+    ? balancedChapterOrder(entries, plan, rng, kb)
+    : weightedOrder(entries, plan, rng, kb);
   const slots = [];
   let slotScoreIndex = 0;
   for (const t of TYPE_ORDER) for (let n = 0; n < plan.typeCounts[t]; n++) {
@@ -732,8 +942,8 @@ function createSlide(plan, library, rng, themeOptions) {
   // extra must does not silently break the mix).
   if (mustMinRatio > 0) {
     const pools = {
-      must: weightedOrder(eligible.filter(e => !excluded.has(e.id) && e.priority === 'must'), plan, rng, kb),
-      non: weightedOrder(eligible.filter(e => !excluded.has(e.id) && e.priority !== 'must'), plan, rng, kb),
+      must: orderEntries(eligible.filter(e => !excluded.has(e.id) && e.priority === 'must')),
+      non: orderEntries(eligible.filter(e => !excluded.has(e.id) && e.priority !== 'must')),
     };
     const cursors = { must: 0, non: 0 };
     const pickFrom = key => {
@@ -755,7 +965,7 @@ function createSlide(plan, library, rng, themeOptions) {
       slot.mustBucket = wantMust ? 'must' : 'non';
     }
   } else {
-    const generalPool = weightedOrder(eligible.filter(e => !excluded.has(e.id)), plan, rng, kb);
+    const generalPool = orderEntries(eligible.filter(e => !excluded.has(e.id)));
     let poolCursor = 0;
     for (const slot of slots) {
       if (slot.type === 'fill' || slot.type === 'essay') continue;
@@ -775,7 +985,7 @@ function createSlide(plan, library, rng, themeOptions) {
   const fillCount = plan.typeCounts.fill;
   const fillCandidates = [];
   if (fillCount > 0) {
-    const fillMustPool = weightedOrder(eligible.filter(e => e.priority === 'must' && !used.has(e.id)), plan, rng, kb);
+    const fillMustPool = orderEntries(eligible.filter(e => e.priority === 'must' && !used.has(e.id)));
     const need = Math.min(fillMustPool.length, Math.max(12, fillCount * 4));
     fillCandidates.push(...fillMustPool.slice(0, need).map(e => e.id));
     if (fillCandidates.length < fillCount) throw new ApiError(400, 'BAD_PLAN', `可用的 must 锚点不足：填空题需要 ${fillCount} 个，仅有 ${fillCandidates.length} 个`);
@@ -863,9 +1073,44 @@ function buildGenerationSystem(library) {
   return `你是《${library.title}》课程的命题教师。你严格依据该题库自带的用户知识库和命题规范工作，不得用知识库以外的内容补知识点。你只输出一个严格合法的 JSON 对象，不使用 Markdown 代码块，不输出任何解释、注释或前后缀文字。`;
 }
 
+function buildReferenceQaBlock(plan, slide, library) {
+  const qa = library.referenceQA;
+  if (!qa || !Array.isArray(qa.items) || !qa.items.length) return [];
+  const chapters = new Set();
+  for (const s of slide.slots) {
+    if ((s.type === 'term' || s.type === 'concept') && s.anchor) chapters.add(Number(s.anchor.chapter));
+    if (s.type === 'essay') {
+      for (const id of (s.anchorIds || [])) { const e = library.byId.get(id); if (e) chapters.add(Number(e.chapter)); }
+      for (const ch of ((s.theme && s.theme.chapters) || [])) chapters.add(Number(ch));
+    }
+  }
+  const perChapter = plan.examMode === 'postgrad' ? 3 : 2;
+  const rows = [];
+  for (const ch of Array.from(chapters).sort((a, b) => a - b)) {
+    const items = qa.items.filter(x => x.chapter === ch && !x.answerMissing && (x.question || '').trim() && (String(x.answer || '').length >= 8 || x.keyPoints.length));
+    if (!items.length) continue;
+    const preferred = items.filter(x => /essay|short|analysis|discussion|comprehensive|论述|简答|分析|综合/i.test(x.typeHint));
+    const use = (preferred.length ? preferred : items).slice(0, perChapter);
+    if (!use.length) continue;
+    rows.push(`第${ch}章｜课后题参考（${use.length} 题）`);
+    for (const it of use) {
+      const kp = it.keyPoints.length ? it.keyPoints.slice(0, 6).join('；') : String(it.answer || '').replace(/\s+/g, ' ').slice(0, 220);
+      rows.push(`- ${it.question}`);
+      rows.push(`  参考角度：${kp}`);
+    }
+  }
+  if (!rows.length) return [];
+  return [
+    '', '【课后题详解参考｜只作名词解释/简答/论述的设问角度、答题层次与展开方式参考】',
+    '以下题目来自用户提供的《人文地理学（第三版）课后题详解》，不是本卷题目，也不是知识边界。可借鉴其设问方式与分析深度；所有事实、概念、得分点仍必须用本卷所列锚点，不得把参考题答案里的额外内容加入题目或评分要点。若参考题与本次蓝图主题重合，须改写题干，不得整题照抄。',
+    ...rows,
+  ];
+}
+
 function buildGenerationUser(plan, slide, library, webResearch) {
-  const labels = { ...TYPE_LABELS, ...(library.typeLabels || {}) };
-  const groupTitles = { A: '选择题、判断题、填空题', B: '名词解释、概念陈述', C: '论述题' };
+  const labels = { ...TYPE_LABELS, ...(library.typeLabels || {}), ...(plan.typeLabels || {}) };
+  const groupTitles = { A: '选择题、判断题、填空题', B: `名词解释、${labels.concept}`, C: '论述题' };
+  const postgrad = plan.examMode === 'postgrad';
   const typeTenthsOf = t => (plan.typeTenths && plan.typeTenths[t] != null)
     ? plan.typeTenths[t]
     : (plan.typeCounts[t] || 0) * Math.round(Number(plan.perScore[t] || 0) * 10);
@@ -877,7 +1122,9 @@ function buildGenerationUser(plan, slide, library, webResearch) {
   }).join('；');
   const groupScores = { A: 0, B: 0, C: 0 };
   for (const t of TYPE_ORDER) groupScores[GROUP_OF[t]] += typeTenthsOf(t) / 10;
-  const cw = plan.chapterWeights.map((w, i) => `${plan.chapterNumbers[i]}:${fmt1(w)}`).join(' ');
+  const cw = postgrad && plan.useChapterWeights === false
+    ? `不设章节权重（第 ${Math.min(...plan.chapterNumbers)}–${Math.max(...plan.chapterNumbers)} 章共 ${plan.chapterNumbers.length} 章等权；非论述题按章轮转、每章至少 1 题，coverage_target=${plan.chapterNumbers.length}/${plan.chapterNumbers.length}；不得按重点章倾斜）`
+    : plan.chapterWeights.map((w, i) => `${plan.chapterNumbers[i]}:${fmt1(w)}`).join(' ');
   const pw = `must=${fmt1(plan.priorityWeights.must)}，reading=${fmt1(plan.priorityWeights.reading)}，reference=${fmt1(plan.priorityWeights.reference)}`;
   const synthesisLabels = (library.essayReferenceChapters || []).map(n => `第${n}章`).join('、') || '综合章节';
   const shortTitle = library.shortTitle || library.title;
@@ -898,20 +1145,43 @@ function buildGenerationUser(plan, slide, library, webResearch) {
   const templateBlock = library.templateText
     ? ['', '【本库题组模板原文（用户提供；示例数字如与本次组卷参数不同，以本次参数为准）】', library.templateText.trim()]
     : [];
+  const modeGuide = library.examModeGuides && library.examModeGuides[plan.examMode];
+  const examModeBlock = postgrad
+    ? [
+        '', '【考研版出题模式｜本次启用；与以下通用规范有冲突时，以本块和考研版出题规范为准】',
+        ...(modeGuide && modeGuide.text ? [modeGuide.text.trim()] : []),
+        'A. 章节权重已关闭：不要按重点章/非重点章加权；题目必须均衡覆盖所涉及的全部章节（蓝图按章节轮转抽取，不要擅自换成单一章节）。',
+        'B. 难度升级：名词解释要写出“定义/构成/特征/意义或评价”，不能只写一句定义；概念陈述按考研简答题要求，需比较、说明机制、列举要点与评价；论述题要理论框架+作用机制+跨章节综合+实例/政策材料，体现争议或评价，不能只是教材要点罗列。',
+        'C. 设问要使用考研常见方式：简述、辨析、比较、说明机制、评价影响、结合理论分析现实问题。不得使用、改写或拼接任何高校历年真题原题或网络考研题，不得标注“某校某年真题”；可借鉴其认知层次与综合度。',
+        'D. 考研版不使用精选旧题池；同一条锚点只作知识与评分依据，题干必须重新创作；不得把锚点原文直接当作题干或答案。',
+        'E. 覆盖全章：按蓝图给定的均衡锚点与主题出题；若论述题有多个主题，必须彼此不同。',
+      ]
+    : [];
 
   const partNotice = plan.partial
     ? `本次只生成整套 100 分题组中尚未由题库提供的部分（共 ${plan.totalCount} 题、${fmt1(plan.totalScore)} 分）；其余题目已由已审核的题库题提供，最终合并后整套仍为 100 分。`
     : '';
+  const referenceQaBlock = buildReferenceQaBlock(plan, slide, library);
+  const subjectiveRule = postgrad
+    ? '5. 【考研版主观题】名词解释（type=term）按「核心定义 + 构成/分类/特征 + 意义/评价」作答，3–5 条评分方面；简答题（type=concept，显示为简答题）按考研简答要求，可用比较/辨析/机制/评价设问，4–6 条评分方面；均不要求逐字复述。评分要点从对应锚点 text 提炼、按可作答方面归并；题面会按 gradingCriteria 条数提示“可从 N 个方面作答”。'
+    : '5. 名词解释 / 概念陈述：不要求逐字复述，按核心意思和要点给分；gradingCriteria 必须给出 2–5 条评分要点（每条简短、可判断是否答到），只能从对应锚点 text 提炼，不得添加锚点之外的知识。评分要点请按“方面”归并：每条对应一个可作答的方面，不要把同一方面拆成多条或把一句话拆碎；题面会按 gradingCriteria 的条数提示“可从 N 个方面作答”，所以条数应等于你希望学生覆盖的方面数。';
+  const essayRule = postgrad
+    ? `6. 【考研版论述】必须包含“理论框架 → 作用机制 → 跨章节证据 → 真实案例/政策 → 评价/局限或建议”；必须参考综合章节（${synthesisLabels}）内容，并结合主题对应的前面章节。题干仍须结合真实国家战略/观念（联网材料已给出）或真实案例，并至少结合两个章节的知识；2 道论述主题必须不同，至少 1 道要求评价局限或提出建议。评分为 5–8 条可评分要点，须能由 required_anchor_ids 的条目支持；国家战略与案例必须真实可核验，不得编造，不得把网页材料当作新的知识库知识点。`
+    : `6. 论述题：必须参考综合章节（${synthesisLabels}）内容，并结合主题对应的前面章节；题干格式采用“结合某某真实国家战略/观念（联网材料已给出）+ 运用本课程中某某章节的知识 + 论述某某问题/影响，可要求结合实例说明”。国家战略、政策名称和提法必须与联网材料一致，不得臆造；论述题的 gradingCriteria 为 4–6 条可评分要点，须能由 required_anchor_ids 的条目支持，不得把网页材料当作新的知识库知识点。`;
+  const directCoreRule = postgrad
+    ? '9. 【考研版设问｜除论述题外】名词解释仍须紧扣锚点核心定义/构成/特征，但要用完整的术语化表达并体现概念边界；概念陈述按考研简答题作答：可在同一锚点及同主题相关锚点范围内进行比较、说明机制/原因、评价意义或辨析易混点，不能只作一句话复述。所有判断必须由所列锚点支持，不得引入锚点外知识；不得用无关情景包装。'
+    : '9. 【直问核心重点｜除论述题外】选择题、判断题、填空题、名词解释、概念陈述必须直接考查该题锚点的核心定义、核心结论、关键分类或核心特征；不得用与知识点无关的情景、人物或故事包装，不得从锚点中的举例、修饰语或边角细节出偏题；一题只对应一个明确重点。填空题只挖该锚点最需要背诵的核心术语、关键词、关键数字或核心结论（优先 1–12 字的核心词），不得把整句描述拆碎挖空；选择题正确项必须直接对应核心结论。论述题仍按第 6 条执行。';
   return [
     `请严格按照题库《${library.title}》自带的出题原则与题组模板，以及下面的具体参数，生成一套满分 ${fmt1(plan.totalScore)} 分的《${shortTitle}》题组。${partNotice ? ' ' + partNotice : ''}`,
     ...principlesBlock,
     ...templateBlock,
+    ...examModeBlock,
     '',
     '【本次组卷参数】',
     `题组名：${shortTitle}题组；建议用时：${plan.timeLimit} 分钟；本部分总分：${fmt1(plan.totalScore)} 分（允许小数点后 1 位给分）。`,
     `题型与配分：${allocationLines}。`,
     `A 类（${groupTitles.A}）合计 ${fmt1(groupScores.A)} 分；B 类（${groupTitles.B}）合计 ${fmt1(groupScores.B)} 分；C 类（${groupTitles.C}）合计 ${fmt1(groupScores.C)} 分。`,
-    `章节权重（按章节号）：${cw}。`,
+    postgrad && plan.useChapterWeights === false ? `章节权重：${cw}。` : `章节权重（按章节号）：${cw}。`,
     `知识点优先级权重：${pw}。`,
     '权重只影响出题多少和抽中概率，不是学生答案的赋分权重，也不写进任何题干。',
     '',
@@ -920,11 +1190,11 @@ function buildGenerationUser(plan, slide, library, webResearch) {
     '2. 每道题必须记录 reference_ids（指向下面知识条目的 id），且所引条目必须支持该题题干、客观题答案/解析或主观题评分要点。不得编造不存在的 id。',
     '3. 填空题：只允许从 priority=must 的条目中选取，而且必须逐条判断其是否属于“严格要求背诵、有明确唯一答案”的知识点。并非所有 must 都适合挖空，不适合的不要选。答案必须确定、无争议，同义可接受写法放入 answers 数组；不要出没有唯一答案的开放空。',
     '4. 客观题（选择题、判断题、填空题）：答案固定、确定，供本地判分。选择题 4 个不同选项，只有 1 个正确；判断题答案为 true/false；填空题可含 1–2 个空——stem 中每个空必须用一个连续的“____”占位，blanks 数组的条目数/顺序必须与 stem 里的“____”一一对应。blanks 的 hint 字段请省略；绝不要把答案、同义答案、答案解释或对答案的描述写进 hint（应用不显示 hint）。',
-    '5. 名词解释 / 概念陈述：不要求逐字复述，按核心意思和要点给分；gradingCriteria 必须给出 2–5 条评分要点（每条简短、可判断是否答到），只能从对应锚点 text 提炼，不得添加锚点之外的知识。评分要点请按“方面”归并：每条对应一个可作答的方面，不要把同一方面拆成多条或把一句话拆碎；题面会按 gradingCriteria 的条数提示“可从 N 个方面作答”，所以条数应等于你希望学生覆盖的方面数。',
-    `6. 论述题：必须参考综合章节（${synthesisLabels}）内容，并结合主题对应的前面章节；题干格式采用“结合某某真实国家战略/观念（联网材料已给出）+ 运用本课程中某某章节的知识 + 论述某某问题/影响，可要求结合实例说明”。国家战略、政策名称和提法必须与联网材料一致，不得臆造；论述题的 gradingCriteria 为 4–6 条可评分要点，须能由 required_anchor_ids 的条目支持，不得把网页材料当作新的知识库知识点。`,
+    subjectiveRule,
+    essayRule,
     '7. 题目题干、答案与解析使用与题库条目一致的语言，题干严谨、原创，不能直接照抄锚点长句当作题目，也不能在题干中出现 reference_ids、权重、知识库文件等内部信息。题目顺序必须严格与下方蓝图一致；同一条锚点不要重复用于不同的题目（填空题在候选池内也不要与其它题锚点重复）。',
     '8. 本系统不能显示任何图片、示意图、地图、图表或表格，试卷不会附图。所有输出字段（题干、选项、填空提示、答题要求、解析、评分要点）必须完全文字自足：严格禁止出现“如图、图中、下图、上图、见图、附图、图1、表1、下表、上表、表中、见表、读图、看图”等任何需要外部图表的说法。非论述题不得考查读图、图示、坐标方位、图例等依赖图表的知识点；若某锚点核心本身就依赖图表，不要拿它出非论述题。',
-    '9. 【直问核心重点｜除论述题外】选择题、判断题、填空题、名词解释、概念陈述必须直接考查该题锚点的核心定义、核心结论、关键分类或核心特征；不得用与知识点无关的情景、人物或故事包装，不得从锚点中的举例、修饰语或边角细节出偏题；一题只对应一个明确重点。填空题只挖该锚点最需要背诵的核心术语、关键词、关键数字或核心结论（优先 1–12 字的核心词），不得把整句描述拆碎挖空；选择题正确项必须直接对应核心结论。论述题仍按第 6 条执行。',
+    directCoreRule,
     '',
     '【本卷题目蓝图｜必须逐行照做，序号即输出顺序】',
     slotLines(slide.slots, library),
@@ -932,6 +1202,7 @@ function buildGenerationUser(plan, slide, library, webResearch) {
     '【论述题主题】',
     essayThemesText,
     ...webBlock,
+    ...referenceQaBlock,
     '',
     '【本次检索到的知识库条目｜只能引用本清单中的 id；引用时必须来自下列条目】',
     formatKnowledgeContext(slide.context),
@@ -1118,6 +1389,18 @@ function validateGeneratedPaper(raw, plan, slide, library) {
   for (const t of TYPE_ORDER) {
     const actual = questions.filter(q => q.type === t).length;
     if (actual !== plan.typeCounts[t]) throw new Error(`${TYPE_LABELS[t]}数量应为 ${plan.typeCounts[t]}，实际为 ${actual}`);
+  }
+  // Postgraduate gate: when the blueprint has enough non-essay slots to cover
+  // every chapter, the generated paper must use a distinct primary anchor from
+  // each chapter (the planner already rotates chapters; this is the safety net).
+  if (plan.examMode === 'postgrad' && plan.coverage && plan.coverage.requireAllChapters) {
+    const target = Array.isArray(plan.chapterNumbers) ? plan.chapterNumbers.slice() : [];
+    const nonEssay = questions.filter(q => q.type !== 'essay');
+    if (target.length && nonEssay.length >= target.length) {
+      const covered = new Set(nonEssay.map(q => Number(q.chapter)));
+      const missing = target.filter(ch => !covered.has(ch));
+      if (missing.length) throw new Error(`考研版全章覆盖未达标：缺第 ${missing.join('、')} 章。请按蓝图逐章出题，不得合并或略去章节`);
+    }
   }
   const defaultTitle = `${library.shortTitle || library.title}题组`;
   const title = String(source.title || defaultTitle).trim().slice(0, 80) || defaultTitle;
@@ -1574,11 +1857,17 @@ async function createBridge(ctx) {
     const nonEssayTenths = TYPE_ORDER.filter(t => t !== 'essay').reduce((s, t) => s + typeTotalTenths(plan, t), 0);
     const quotaCount = plan.mustMinRatio > 0 ? Math.min(nonEssayQuestions.length, Math.ceil(questions.length * plan.mustMinRatio)) : 0;
     const quotaScore = plan.mustMinRatio > 0 ? Math.ceil(nonEssayTenths * plan.mustMinRatio) / 10 : 0;
+    const chapterCoverage = Array.from(new Set(nonEssayQuestions.map(q => q.chapter).filter(n => n != null))).sort((a, b) => a - b);
     return {
       paper: { title, totalPoints: 100, questions },
       library: { id: library.id, title: library.title, shortTitle: library.shortTitle, version: library.version, folder: library.folder },
       generation: {
         template: library.templateId || library.id,
+        exam_mode: plan.examMode || 'final',
+        exam_mode_label: plan.examModeLabel || '',
+        chapter_weighting: plan.useChapterWeights === false ? 'uniform' : 'weighted',
+        chapter_coverage: chapterCoverage,
+        ...coverageReport(plan, library, questions),
         kb_id: library.id, kb_version: library.version,
         library_id: library.id, library_title: library.title, library_folder: library.folder,
         kb_entry_count: library.entries.length, seed: plan.seed,
@@ -1597,7 +1886,10 @@ async function createBridge(ctx) {
           must_score_pct_non_essay: share(mustScore, nonEssayScore),
         },
         diagram_anchors_excluded: library.entries.filter(isDiagramCentricAnchor).map(e => e.id),
-        guideline_files: { principles: library.meta.principlesFile, template: library.meta.templateFile },
+        guideline_files: {
+          principles: library.meta.principlesFile, template: library.meta.templateFile,
+          exam_mode: (library.examModeGuides && library.examModeGuides[plan.examMode] && library.examModeGuides[plan.examMode].name) || '',
+        },
         type_allocation: plan.type_allocation,
         chapter_weights: plan.chapter_weights,
         chapter_numbers: plan.chapterNumbers,
@@ -1685,11 +1977,24 @@ async function createBridge(ctx) {
         }
         const remainingSlotScores = TYPE_ORDER.flatMap(t => remainingByType[t].map(v => v / 10));
         const remainingCount = TYPE_ORDER.reduce((s, t) => s + remainingCounts[t], 0);
+        // v2.12.0: the new practice pool contains more reading-level objective
+        // items than the old five-set pool. If the mixed curated picks contribute
+        // fewer must items than the whole-paper floor needs, ask the AI sub-plan
+        // for the difference so the merged paper still meets the user's ≥75%
+        // 必背 requirement (count quota includes the essay, as before).
+        const curatedMustCount = curatedPick.questions.filter(q => q.primary_priority === 'must').length;
+        const wholeMustTarget = plan.mustMinRatio > 0 ? Math.ceil(plan.totalCount * plan.mustMinRatio) : 0;
+        let subMustMinRatio = plan.mustMinRatio;
+        if (remainingCount > 0 && plan.mustMinRatio > 0) {
+          const needMust = Math.max(0, wholeMustTarget - curatedMustCount);
+          if (needMust > 0) subMustMinRatio = Math.max(subMustMinRatio, Math.min(1, (needMust + 0.0001) / remainingCount));
+        }
         let sub = null;
         if (remainingCount > 0) {
           const remainingNonEssay = TYPE_ORDER.filter(t => t !== 'essay').reduce((s, t) => s + remainingCounts[t], 0);
           const subBody = {
             libraryId: library.id,
+            examMode: plan.examMode || 'final',
             typeCounts: remainingCounts,
             perScore: { ...plan.perScore },
             slotScores: remainingSlotScores,
@@ -1699,7 +2004,7 @@ async function createBridge(ctx) {
             // The combined paper still needs the library's must floor. The AI
             // part carries the same floor over its remaining non-essay slots,
             // while curated picks are intentionally must-heavy as well.
-            mustMinRatio: remainingNonEssay > 0 ? plan.mustMinRatio : 0,
+            mustMinRatio: remainingNonEssay > 0 ? Math.round(subMustMinRatio * 1000) / 1000 : 0,
             curatedRatio: 0,
             essayThemeIds: Array.isArray(body && body.essayThemeIds) ? body.essayThemeIds : undefined,
             excludeAnchorIds: Array.from(new Set([...(plan.excludeAnchorIds || []), ...curatedPick.anchorIds])),
@@ -1754,11 +2059,17 @@ async function createBridge(ctx) {
     const nonEssayScore = round1(nonEssayQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0));
     const mustScore = round1(mustQuestions.reduce((sum, q) => sum + Number(q.score || 0), 0));
     const share = (a, b) => (b > 0 ? Math.round((a / b) * 1000) / 10 : 0);
+    const chapterCoverage = Array.from(new Set(nonEssayQuestions.map(q => q.chapter).filter(n => n != null))).sort((a, b) => a - b);
     return {
       paper: parsedPaper,
       library: { id: library.id, title: library.title, shortTitle: library.shortTitle, version: library.version, folder: library.folder },
       generation: {
         template: library.templateId || library.id,
+        exam_mode: plan.examMode || 'final',
+        exam_mode_label: plan.examModeLabel || '',
+        chapter_weighting: plan.useChapterWeights === false ? 'uniform' : 'weighted',
+        chapter_coverage: chapterCoverage,
+        ...coverageReport(plan, library, parsedPaper.questions),
         kb_id: library.id, kb_version: library.version,
         library_id: library.id, library_title: library.title, library_folder: library.folder,
         kb_entry_count: library.entries.length, seed: plan.seed,
@@ -1774,7 +2085,10 @@ async function createBridge(ctx) {
           must_score_pct_non_essay: share(mustScore, nonEssayScore),
         },
         diagram_anchors_excluded: library.entries.filter(isDiagramCentricAnchor).map(e => e.id),
-        guideline_files: { principles: library.meta.principlesFile, template: library.meta.templateFile },
+        guideline_files: {
+          principles: library.meta.principlesFile, template: library.meta.templateFile,
+          exam_mode: (library.examModeGuides && library.examModeGuides[plan.examMode] && library.examModeGuides[plan.examMode].name) || '',
+        },
         type_allocation: plan.type_allocation,
         chapter_weights: plan.chapter_weights,
         chapter_numbers: plan.chapterNumbers,
@@ -2040,4 +2354,6 @@ export const __test = {
   normalizePlan,
   createSlide,
   selectCuratedMixForPlan,
+  buildGenerationUser,
+  buildReferenceQaBlock,
 };

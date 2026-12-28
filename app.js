@@ -128,6 +128,15 @@
       builderTime: '限时：%s 分钟',
       builderCuratedMixLabel: '题库 %s% / AI %s%',
       builderCuratedMixNone: '此题库没有精选池，全部由 AI 出题',
+      builderExamModeLabel: '出题模式',
+      builderModeFinal: '大学期末版',
+      builderModePostgrad: '考研版',
+      builderModeAria: '切换到%s',
+      builderPostgradHint: '考研版：不设章节权重，全章均衡覆盖；更重比较、机制与跨章节综合。',
+      builderPostgradNoChaptersTitle: '考研版：不设章节权重',
+      builderPostgradNoChaptersBody: '所有章节等权并按章轮转覆盖，不再区分重点章。仍可调整优先级权重；题目更难、更综合，全部 AI 新命题。',
+      builderPostgradWeightSummary: '考研版：全章均衡（无章节权重） ｜ must×%s reading×%s reference×%s',
+      builderCuratedMixPostgrad: '考研版：AI 全新命题（不取用题库旧题）',
       builderMixHint: '题库 %s 题 + AI %s 题（含 %s 道论述）；分值按题量自动配（论述高、选填低），合计 100 分。',
       builderMixHintNone: '此题库未配置精选池，全部由 AI 出题；论述题始终联网命题。',
       builderTimeHint: '作答进度会自动保存；时间到会自动交卷。',
@@ -232,7 +241,7 @@
       termLabel: '名词解释',
       conceptLabel: '概念陈述',
       chapterTag: '第 %s 章 %s',
-      kbSummary: '知识库：人文地理学 · 490 条锚点',
+      kbSummary: '知识库：人文地理学 · 709 条锚点',
       builderSpecBadge: '题库模板 · 满分 100 分',
       builderColType: '题型',
       builderColCount: '题量',
@@ -359,6 +368,15 @@
       builderTime: 'Time limit: %s min',
       builderCuratedMixLabel: 'Bank %s% / AI %s%',
       builderCuratedMixNone: 'No curated pool in this bank — all questions AI-written.',
+      builderExamModeLabel: 'Exam mode',
+      builderModeFinal: 'Final exam',
+      builderModePostgrad: 'Postgraduate',
+      builderModeAria: 'Switch to %s',
+      builderPostgradHint: 'Postgraduate: no chapter weights, balanced all-chapter coverage; harder synthesis and comparison.',
+      builderPostgradNoChaptersTitle: 'Postgraduate: chapter weights are off',
+      builderPostgradNoChaptersBody: 'All chapters are equally weighted and covered in rotation; key/non-key chapters are no longer differentiated. Priority weights remain editable; questions are harder, more comprehensive, all AI-written.',
+      builderPostgradWeightSummary: 'Postgraduate: all chapters equal (no chapter weights)  |  must×%s reading×%s reference×%s',
+      builderCuratedMixPostgrad: 'Postgraduate: all-new AI paper (curated pool not used)',
       builderMixHint: '%s bank + %s AI (incl. %s essays); points auto-balanced by count (essays high, objective low) to 100.',
       builderMixHintNone: 'No curated pool in this bank — all questions AI-written; essays always AI + web.',
       builderTimeHint: 'Progress is saved automatically. The paper auto-submits when time runs out.',
@@ -463,7 +481,7 @@
       termLabel: 'Term Explanation',
       conceptLabel: 'Concept Statement',
       chapterTag: 'Chapter %s · %s',
-      kbSummary: 'Knowledge base: Human Geography · 490 anchors',
+      kbSummary: 'Knowledge base: Human Geography · 709 anchors',
       builderSpecBadge: 'Bank template · 100 pts',
       builderColType: 'Type',
       builderColCount: 'Count',
@@ -2278,6 +2296,11 @@
     if (type === 'essay') return tx('essayLabel');
     return tx('singleChoice');
   }
+  function typeLabelForMode(type, modeId) {
+    const m = examModeDef(modeId);
+    if (state.locale === 'en_us' && m && m.id === 'postgrad' && type === 'concept') return tx('shortAnswerLabel');
+    return (m && m.typeLabels && m.typeLabels[type]) || typeLabel(type);
+  }
   function kbEntry(id, archive = null) {
     if (id == null) return null;
     const key = String(id);
@@ -2322,13 +2345,29 @@
     const n = Number(raw);
     return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0.5;
   }
+  function examModeList(lib = HUMAN_KB) {
+    const raw = lib && lib.meta && Array.isArray(lib.meta.examModes) ? lib.meta.examModes : [];
+    if (raw.length) return raw;
+    const tpl = (lib && lib.meta && lib.meta.template) || {};
+    return [{
+      id: 'final', label: tx('builderModeFinal'), useChapterWeights: true, curatedMix: true,
+      typeCounts: tpl.typeCounts || {}, scoreWeights: tpl.perScore || {}, timeLimit: tpl.timeLimit || 120,
+      priorityWeights: (lib && lib.meta && lib.meta.priorityWeights) || null,
+    }];
+  }
+  function examModeDef(id) {
+    const list = examModeList();
+    return list.find(m => m.id === id) || list.find(m => m.id === (HUMAN_KB.meta && HUMAN_KB.meta.defaultExamMode)) || list[0];
+  }
   // v2.11.0: the six type weights come from the library template's per-question
   // scores (for Human Geography: 1.5 / 1.5 / 1.5 / 5 / 5 / 40). Changing only
   // question counts rescales those weights to exactly 100 points, so essays
   // stay expensive and choice/judgment/fill stay cheap without any manual math.
-  function builderScoreWeights() {
+  // v2.12.0: each exam mode can carry its own weight set (考研版: 6/10/15).
+  function builderScoreWeights(modeId = 'final') {
+    const mode = examModeDef(modeId);
     const tpl = (HUMAN_KB.meta && HUMAN_KB.meta.template) || {};
-    const src = tpl.perScore || {};
+    const src = (mode && (mode.scoreWeights || mode.perScore)) || tpl.perScore || {};
     const out = {};
     for (const t of HGK_TYPE_ORDER) {
       const n = Number(src[t]);
@@ -2336,8 +2375,8 @@
     }
     return out;
   }
-  function computeAutoScorePlan(typeCounts) {
-    const weights = builderScoreWeights();
+  function computeAutoScorePlan(typeCounts, modeId = 'final') {
+    const weights = builderScoreWeights(modeId);
     const flatTypes = [];
     let totalWeight = 0;
     for (const t of HGK_TYPE_ORDER) {
@@ -2363,35 +2402,44 @@
     }
     return { byType, flatTenths: tenths, typeTenths, totalTenths: tenths.reduce((a, b) => a + b, 0) };
   }
-  function defaultBuilderPlan() {
+  function defaultBuilderPlan(modeId = null) {
     const meta = HUMAN_KB.meta || {};
     const tpl = meta.template || {};
+    const modes = examModeList(HUMAN_KB);
+    const fallbackMode = meta.defaultExamMode || (modes[0] && modes[0].id) || 'final';
+    const mode = modes.find(m => m.id === modeId) || modes.find(m => m.id === fallbackMode) || modes[0] || {};
     const counts = {};
     const perScore = {};
     for (const t of HGK_TYPE_ORDER) {
-      counts[t] = Math.max(0, Math.min(MAX_COUNTS[t], Number.isFinite(+((tpl.typeCounts || {})[t])) ? Math.round(+tpl.typeCounts[t]) : DEFAULT_COUNTS[t]));
-      perScore[t] = Number.isFinite(+((tpl.perScore || {})[t])) ? Math.round(+tpl.perScore[t] * 10) / 10 : DEFAULT_PER_SCORE[t];
+      const mc = mode.typeCounts && mode.typeCounts[t] != null ? +mode.typeCounts[t] : (tpl.typeCounts || {})[t];
+      const mw = mode.scoreWeights && mode.scoreWeights[t] != null ? +mode.scoreWeights[t] : (tpl.perScore || {})[t];
+      counts[t] = Math.max(0, Math.min(MAX_COUNTS[t], Number.isFinite(mc) ? Math.round(mc) : DEFAULT_COUNTS[t]));
+      perScore[t] = Number.isFinite(mw) ? Math.round(mw * 10) / 10 : DEFAULT_PER_SCORE[t];
     }
     const chapters = Array.isArray(meta.chapters) && meta.chapters.length ? meta.chapters : [];
-    const chapterWeights = chapters.map(c => c && Number.isFinite(+c.defaultWeight) ? +c.defaultWeight : 1);
-    const pw = meta.priorityWeights || {};
+    const chapterWeights = chapters.map(c => mode.useChapterWeights === false ? 1 : (c && Number.isFinite(+c.defaultWeight) ? +c.defaultWeight : 1));
+    const pw = mode.priorityWeights || meta.priorityWeights || {};
     return {
+      examMode: mode.id || 'final',
       libraryId: HUMAN_KB.id || null,
       template: tpl.name || HUMAN_KB.id || '',
       typeCounts: counts,
       perScore,
-      timeLimit: Number.isFinite(+tpl.timeLimit) ? +tpl.timeLimit : 120,
+      timeLimit: Number.isFinite(+mode.timeLimit) ? +mode.timeLimit : (Number.isFinite(+tpl.timeLimit) ? +tpl.timeLimit : 120),
       chapterWeights,
       priorityWeights: {
         must: Number.isFinite(+pw.must) ? +pw.must : 3,
         reading: Number.isFinite(+pw.reading) ? +pw.reading : 2,
         reference: Number.isFinite(+pw.reference) ? +pw.reference : 1,
       },
-      curatedRatio: defaultCuratedRatio(HUMAN_KB),
+      curatedRatio: mode.curatedMix === false ? 0 : defaultCuratedRatio(HUMAN_KB),
     };
   }
   function coerceBuilderPlan(input) {
-    const base = defaultBuilderPlan();
+    const modes = examModeList(HUMAN_KB);
+    const wantedMode = input && input.examMode && modes.some(m => m.id === input.examMode) ? input.examMode : null;
+    const base = defaultBuilderPlan(wantedMode);
+    const mode = examModeDef(base.examMode);
     if (!input || typeof input !== 'object' || !input.typeCounts || input.typeCounts.term == null || input.typeCounts.concept == null) return base;
     if (input.libraryId && base.libraryId && input.libraryId !== base.libraryId) return base;
     for (const t of HGK_TYPE_ORDER) {
@@ -2400,7 +2448,7 @@
       if (Number.isFinite(ps) && ps > 0) base.perScore[t] = Math.round(Math.min(100, ps) * 10) / 10;
     }
     if (Number.isFinite(+input.timeLimit)) base.timeLimit = Math.max(5, Math.min(240, Math.round(+input.timeLimit / 5) * 5));
-    if (Array.isArray(input.chapterWeights) && input.chapterWeights.length === base.chapterWeights.length) {
+    if (mode.useChapterWeights !== false && Array.isArray(input.chapterWeights) && input.chapterWeights.length === base.chapterWeights.length) {
       base.chapterWeights = input.chapterWeights.map(w => Math.max(0, Math.min(10, Number.isFinite(+w) ? +w : 1)));
     }
     if (input.priorityWeights && typeof input.priorityWeights === 'object') {
@@ -2408,7 +2456,7 @@
         if (Number.isFinite(+input.priorityWeights[p])) base.priorityWeights[p] = Math.max(0, Math.min(10, +input.priorityWeights[p]));
       }
     }
-    if (input.curatedRatio != null && Number.isFinite(+input.curatedRatio)) {
+    if (mode.curatedMix !== false && input.curatedRatio != null && Number.isFinite(+input.curatedRatio)) {
       base.curatedRatio = Math.max(0, Math.min(1, Math.round(+input.curatedRatio * 100) / 100));
     }
     return base;
@@ -2733,7 +2781,8 @@
     return tx('statusNew');
   }
   function archiveRowText(ar) {
-    return archiveName(ar) + '  ·  ' + tx('archiveMeta', ar.questions.length, ar.plan.timeLimit, archiveStatusText(ar));
+    const modeTag = ar.plan && ar.plan.examMode === 'postgrad' ? '[' + tx('builderModePostgrad') + '] ' : '';
+    return modeTag + archiveName(ar) + '  ·  ' + tx('archiveMeta', ar.questions.length, ar.plan.timeLimit, archiveStatusText(ar));
   }
 
   function nextArchiveNumber() {
@@ -2824,6 +2873,7 @@
       library_version: lib && lib.version ? lib.version : '',
       library_snapshot: librarySnapshot,
       plan: {
+        examMode: (plan && plan.examMode) || 'final',
         template: (plan && plan.template) || (lib && lib.meta && lib.meta.template && lib.meta.template.name) || (lib && lib.id) || '', totalScore: 100,
         typeCounts: counts, perScore, timeLimit,
         chapterWeights: Array.isArray(plan && plan.chapterWeights) ? plan.chapterWeights.slice() : null,
@@ -3749,59 +3799,67 @@
   function openWeightsModal(draft) {
     const { modal } = createModalBase('weights');
     const lib = HUMAN_KB;
+    const isPostgrad = draft.examMode === 'postgrad';
     addPanel(modal, 40, 20, 720, 410, 'builder-panel');
     addCentered(modal, tx('builderWeightsTitle'), 400, 34, { color: COL.white, shadow: COL.whiteShadow });
     addCentered(modal, libraryShortName(lib) + ' · ' + tx('builderWeightsHint'), 400, 60, { color: COL.hint, shadow: COL.hintShadow });
-    addLabel(modal, tx('builderChapterWeightsHeading'), 58, 84, { color: COL.yellow, shadow: COL.yellowShadow });
-    addLabel(modal, chapterWeightsHelpText(lib.meta.chapters || []), 58, 105, { color: COL.hint, shadow: COL.hintShadow });
-
-    // Chapter list (2 columns); scrolls if a dropped-in bank has more than 12 chapters.
-    const chapters = (lib.meta && lib.meta.chapters) || [];
-    const chTitle = n => {
-      const c = chapters.find(x => Number(x.chapter) === n);
-      return c ? String(c.title || '').replace(/（[^）]*）/g, '').trim() : '';
-    };
     const chapterInputs = [];
-    const scroller = document.createElement('div');
-    scroller.className = 'exam-scroll';
-    scroller.tabIndex = -1;
-    scroller.style.left = '40px'; scroller.style.top = '126px';
-    scroller.style.width = '720px'; scroller.style.height = '200px';
-    modal.appendChild(scroller);
-    const nCh = chapters.length;
-    const rows = Math.max(1, Math.ceil(nCh / 2));
-    const step = 32;
-    for (let idx = 0; idx < nCh; idx++) {
-      const c = chapters[idx];
-      const n = Number(c.chapter);
-      const col = idx < rows ? 0 : 1;
-      const row = idx < rows ? idx : idx - rows;
-      const lx = col === 0 ? 18 : 354;
-      const ix = col === 0 ? 260 : 628;
-      const yy = 8 + row * step;
-      const title = chTitle(n);
-      addLabel(scroller, state.locale === 'en_us' ? ('Chapter ' + n) : tx('chapterTag', String(n), title), lx, yy + 5, { color: COL.white, shadow: COL.whiteShadow });
-      const inp = addNumberInput(scroller, {
-        x: ix, y: yy, w: 52, h: 28, min: 0, max: 10, step: 1,
-        value: fmtScore(draft.chapterWeights[idx] != null ? draft.chapterWeights[idx] : 1),
-        aria: tx('builderChapterWeightAria', n),
-        onInput: v => { draft.chapterWeights[idx] = Math.max(0, Math.min(10, Math.round(v))); },
-        onBlur: el => { el.value = fmtScore(draft.chapterWeights[idx]); },
-      });
-      chapterInputs.push(inp);
-    }
-    if (rows > 6) addScrollTail(scroller, 8 + rows * step - 40);
+    let prioHeadingY = 330, prioLabelY = 356, prioInputY = 350;
+    if (isPostgrad) {
+      addCentered(modal, tx('builderPostgradNoChaptersTitle'), 400, 128, { color: COL.yellow, shadow: COL.yellowShadow });
+      addWrappedCentered(modal, tx('builderPostgradNoChaptersBody'), 400, 166, 620, 24, { color: COL.hint, shadow: COL.hintShadow });
+      prioHeadingY = 244; prioLabelY = 278; prioInputY = 272;
+    } else {
+      addLabel(modal, tx('builderChapterWeightsHeading'), 58, 84, { color: COL.yellow, shadow: COL.yellowShadow });
+      addLabel(modal, chapterWeightsHelpText(lib.meta.chapters || []), 58, 105, { color: COL.hint, shadow: COL.hintShadow });
 
-    addLabel(modal, tx('builderPriorityWeightsHeading'), 58, 330, { color: COL.yellow, shadow: COL.yellowShadow });
+      // Chapter list (2 columns); scrolls if a dropped-in bank has more than 12 chapters.
+      const chapters = (lib.meta && lib.meta.chapters) || [];
+      const chTitle = n => {
+        const c = chapters.find(x => Number(x.chapter) === n);
+        return c ? String(c.title || '').replace(/（[^）]*）/g, '').trim() : '';
+      };
+      const scroller = document.createElement('div');
+      scroller.className = 'exam-scroll';
+      scroller.tabIndex = -1;
+      scroller.style.left = '40px'; scroller.style.top = '126px';
+      scroller.style.width = '720px'; scroller.style.height = '200px';
+      modal.appendChild(scroller);
+      const nCh = chapters.length;
+      const rows = Math.max(1, Math.ceil(nCh / 2));
+      const step = 32;
+      for (let idx = 0; idx < nCh; idx++) {
+        const c = chapters[idx];
+        const n = Number(c.chapter);
+        const col = idx < rows ? 0 : 1;
+        const row = idx < rows ? idx : idx - rows;
+        const lx = col === 0 ? 18 : 354;
+        const ix = col === 0 ? 260 : 628;
+        const yy = 8 + row * step;
+        const title = chTitle(n);
+        addLabel(scroller, state.locale === 'en_us' ? ('Chapter ' + n) : tx('chapterTag', String(n), title), lx, yy + 5, { color: COL.white, shadow: COL.whiteShadow });
+        const inp = addNumberInput(scroller, {
+          x: ix, y: yy, w: 52, h: 28, min: 0, max: 10, step: 1,
+          value: fmtScore(draft.chapterWeights[idx] != null ? draft.chapterWeights[idx] : 1),
+          aria: tx('builderChapterWeightAria', n),
+          onInput: v => { draft.chapterWeights[idx] = Math.max(0, Math.min(10, Math.round(v))); },
+          onBlur: el => { el.value = fmtScore(draft.chapterWeights[idx]); },
+        });
+        chapterInputs.push(inp);
+      }
+      if (rows > 6) addScrollTail(scroller, 8 + rows * step - 40);
+      addLabel(modal, tx('builderPriorityWeightsHeading'), 58, 330, { color: COL.yellow, shadow: COL.yellowShadow });
+    }
+    if (isPostgrad) addLabel(modal, tx('builderPriorityWeightsHeading'), 58, prioHeadingY, { color: COL.yellow, shadow: COL.yellowShadow });
     const prioInputs = {};
     const prioMeta = [
       ['must', 74, 180], ['reading', 282, 404], ['reference', 500, 650],
     ];
     const enPrio = state.locale === 'en_us';
     for (const [key, lx, ix] of prioMeta) {
-      addLabel(modal, enPrio ? key : (key + ' ' + kbPriorityLabel(key)), lx, 356, { color: COL.white, shadow: COL.whiteShadow });
+      addLabel(modal, enPrio ? key : (key + ' ' + kbPriorityLabel(key)), lx, prioLabelY, { color: COL.white, shadow: COL.whiteShadow });
       prioInputs[key] = addNumberInput(modal, {
-        x: ix, y: 350, w: 56, h: 28, min: 0, max: 10, step: 1,
+        x: ix, y: prioInputY, w: 56, h: 28, min: 0, max: 10, step: 1,
         value: fmtScore(draft.priorityWeights[key]),
         aria: tx('builderPriorityWeightAria', key),
         onInput: v => { draft.priorityWeights[key] = Math.max(0, Math.min(10, Math.round(v))); },
@@ -3812,17 +3870,19 @@
     addButton(modal, {
       x: 100, y: 386, w: 210, h: 38, text: tx('builderResetWeights'),
       onClick: () => {
-        const d = defaultBuilderPlan();
-        draft.chapterWeights = d.chapterWeights.slice();
+        const d = defaultBuilderPlan(draft.examMode);
+        if (!isPostgrad) {
+          draft.chapterWeights = d.chapterWeights.slice();
+          chapterInputs.forEach((inp, i) => { inp.value = fmtScore(draft.chapterWeights[i]); });
+        }
         draft.priorityWeights = { ...d.priorityWeights };
-        chapterInputs.forEach((inp, i) => { inp.value = fmtScore(draft.chapterWeights[i]); });
         for (const key of Object.keys(prioInputs)) prioInputs[key].value = fmtScore(draft.priorityWeights[key]);
       },
     });
     addButton(modal, {
       x: 440, y: 386, w: 230, h: 38, text: tx('builderBackToTypes'),
       onClick: () => {
-        const anyCh = draft.chapterWeights.some(v => Number(v) > 0);
+        const anyCh = isPostgrad ? true : draft.chapterWeights.some(v => Number(v) > 0);
         const anyPr = ['must', 'reading', 'reference'].some(k => Number(draft.priorityWeights[k]) > 0);
         if (!anyCh || !anyPr) { showToast(tx('builderWeightsInvalid')); return; }
         openBuilderModal(draft);
@@ -3837,6 +3897,41 @@
     addPanel(modal, 20, 12, 760, 426, 'builder-panel');
     addCentered(modal, tx('builderTitle'), 400, 24, { color: COL.white, shadow: COL.whiteShadow });
     makeAIBadge(modal, 760, 24);
+    const modeChoices = examModeList(lib);
+    const modeButtons = {};
+    if (modeChoices.length > 1) {
+      addLabel(modal, tx('builderExamModeLabel'), 28, 21, { color: COL.hint, shadow: COL.hintShadow });
+      let mx = 100;
+      for (const m of modeChoices) {
+        const mw = m.id === 'postgrad' ? 80 : 104;
+        const ml = state.locale === 'en_us'
+          ? (m.id === 'final' ? tx('builderModeFinal') : (m.id === 'postgrad' ? tx('builderModePostgrad') : m.label))
+          : (m.label || m.id);
+        const mb = addButton(modal, {
+          x: mx, y: 15, w: mw, h: 27, text: ml,
+          onClick: () => {
+            if (draft.examMode === m.id) return;
+            const d = defaultBuilderPlan(m.id);
+            draft.examMode = m.id;
+            draft.typeCounts = { ...d.typeCounts };
+            draft.perScore = { ...d.perScore };
+            draft.timeLimit = d.timeLimit;
+            draft.chapterWeights = d.chapterWeights.slice();
+            draft.priorityWeights = { ...d.priorityWeights };
+            draft.curatedRatio = d.curatedRatio;
+            slider.setValue(draft.timeLimit);
+            mixSlider.setValue(Math.round(draft.curatedRatio * 100));
+            paintModeButtons();
+            refresh();
+          },
+        });
+        mb.dataset.action = 'builder-mode-' + m.id;
+        mb.dataset.modeLabel = ml;
+        if (m.description) mb.title = m.description;
+        modeButtons[m.id] = mb;
+        mx += mw + 6;
+      }
+    }
     addLabel(modal, tx('kbSummaryDynamic', libraryShortName(lib), lib.entries.length), 36, 48, { color: '#9df5a0', shadow: '#173c19' });
     addRightLabel(modal, tx('builderSpecBadge'), 764, 48, { color: '#ffe36e', shadow: '#4a3b08' });
     addLabel(modal, tx('builderColType'), 40, 72, { color: '#bdbdbd', shadow: '#303030' });
@@ -3848,12 +3943,12 @@
     const rows = HGK_TYPE_ORDER.map((key, i) => ({
       key,
       group: key === 'choice' || key === 'judgment' || key === 'fill' ? 'A' : (key === 'term' || key === 'concept' ? 'B' : 'C'),
-      name: typeLabel(key),
+      name: typeLabelForMode(key, draft.examMode),
       top: rowTops[i],
     }));
-    const minusBtns = [], plusBtns = [], countLabels = [], scoreInputs = [], subLabels = [];
+    const minusBtns = [], plusBtns = [], countLabels = [], scoreInputs = [], subLabels = [], rowLabels = [];
     rows.forEach(row => {
-      addLabel(modal, row.group + ' · ' + row.name, 40, row.top + 6, { color: COL.white, shadow: COL.whiteShadow });
+      rowLabels.push(addLabel(modal, row.group + ' · ' + row.name, 40, row.top + 6, { color: COL.white, shadow: COL.whiteShadow }));
       minusBtns.push(addButton(modal, {
         x: 288, y: row.top, w: 28, h: 28, text: '-',
         onClick: () => { if (draft.typeCounts[row.key] > 0) { draft.typeCounts[row.key]--; refresh(); } },
@@ -3873,12 +3968,13 @@
 
     const summaryLabel = addCentered(modal, '', 400, 272, { color: COL.white, shadow: COL.whiteShadow });
     const weightLabel = addCentered(modal, '', 400, 292, { color: COL.hint, shadow: COL.hintShadow });
-    const hasCuratedPool = libraryCuratedCount(lib) > 0;
+    const hasCuratedBase = libraryCuratedCount(lib) > 0;
     const mixSlider = addSlider(modal, {
       x: 40, y: 310, w: 348, h: 38, min: 0, max: 100, step: 5,
-      get: () => Math.round((Number(draft.curatedRatio) || 0) * 100),
-      set: v => { draft.curatedRatio = Math.round(v) / 100; },
-      label: v => hasCuratedPool ? tx('builderCuratedMixLabel', v, 100 - v) : tx('builderCuratedMixNone'),
+      get: () => draft.examMode === 'postgrad' || !hasCuratedBase ? 0 : Math.round((Number(draft.curatedRatio) || 0) * 100),
+      set: v => { if (draft.examMode === 'postgrad' || !hasCuratedBase) return; draft.curatedRatio = Math.round(v) / 100; },
+      label: v => draft.examMode === 'postgrad' ? tx('builderCuratedMixPostgrad')
+        : (hasCuratedBase ? tx('builderCuratedMixLabel', v, 100 - v) : tx('builderCuratedMixNone')),
     });
     const slider = addSlider(modal, {
       x: 412, y: 310, w: 348, h: 38, min: 5, max: 240, step: 5,
@@ -3891,7 +3987,7 @@
     const resetBtn = addButton(modal, {
       x: 24, y: 374, w: 150, h: 38, text: tx('builderResetTemplate'),
       onClick: () => {
-        const d = defaultBuilderPlan();
+        const d = defaultBuilderPlan(draft.examMode);
         draft.typeCounts = { ...d.typeCounts };
         draft.perScore = { ...d.perScore };
         draft.chapterWeights = d.chapterWeights.slice();
@@ -3900,6 +3996,7 @@
         draft.curatedRatio = d.curatedRatio;
         slider.setValue(draft.timeLimit);
         mixSlider.setValue(Math.round(draft.curatedRatio * 100));
+        paintModeButtons();
         refresh();
       },
     });
@@ -3916,7 +4013,7 @@
       x: 472, y: 374, w: 292, h: 38, text: tx('builderConfirm'),
       onClick: () => {
         if (confirmBtn.disabled || aiOperationBusy) return;
-        const auto = computeAutoScorePlan(draft.typeCounts);
+        const auto = computeAutoScorePlan(draft.typeCounts, draft.examMode);
         const totalCount = HGK_TYPE_ORDER.reduce((s, t) => s + draft.typeCounts[t], 0);
         if (auto.totalTenths !== 1000 || totalCount < 1 || totalCount > MAX_TOTAL_QUESTIONS) return;
         const perScore = {};
@@ -3927,6 +4024,7 @@
             : (Number(draft.perScore[t]) || DEFAULT_PER_SCORE[t]);
         }
         const plan = {
+          examMode: draft.examMode,
           libraryId: lib.id || null,
           template: (lib.meta && lib.meta.template && lib.meta.template.name) || (lib.id || ''),
           totalScore: 100,
@@ -3945,12 +4043,25 @@
     });
     confirmBtn.dataset.action = 'builder-confirm';
 
+    function paintModeButtons() {
+      for (const [id, btn] of Object.entries(modeButtons)) {
+        const active = draft.examMode === id;
+        btn.classList.toggle('mode-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        attachButtonLabel(btn, btn.dataset.modeLabel || id,
+          active ? { color: '#ffe36e', shadow: '#4a3b08' } : {});
+      }
+    }
+
     function refresh() {
-      const auto = computeAutoScorePlan(draft.typeCounts);
+      const isPostgrad = draft.examMode === 'postgrad';
+      const auto = computeAutoScorePlan(draft.typeCounts, draft.examMode);
       let totalTenths = 0, totalCount = 0;
       const groupTenths = { A: 0, B: 0, C: 0 };
       rows.forEach((row, i) => {
         const count = draft.typeCounts[row.key];
+        row.name = typeLabelForMode(row.key, draft.examMode);
+        paintCanvas(rowLabels[i], row.group + ' · ' + row.name, { color: COL.white, shadow: COL.whiteShadow });
         const tenths = auto.typeTenths[row.key] || 0;
         totalTenths += tenths; totalCount += count;
         for (const g of Object.keys(HGK_GROUPS)) if (HGK_GROUPS[g].includes(row.key)) groupTenths[g] += tenths;
@@ -3982,18 +4093,30 @@
       const libChapters = (HUMAN_KB.meta && HUMAN_KB.meta.chapters) || [];
       const keyChapters = (HUMAN_KB.meta && Array.isArray(HUMAN_KB.meta.keyChapters) && HUMAN_KB.meta.keyChapters.length)
         ? HUMAN_KB.meta.keyChapters.map(Number) : libChapters.filter(c => c.key).map(c => Number(c.chapter));
-      const kw = keyChapters.map(n => draft.chapterWeights[libChapters.findIndex(c => Number(c.chapter) === n)]).filter(v => v != null);
-      const ow = libChapters.filter(c => !keyChapters.includes(Number(c.chapter))).map(c => draft.chapterWeights[libChapters.findIndex(x => Number(x.chapter) === Number(c.chapter))]).filter(v => v != null);
       const range = arr => { if (!arr.length) return '—'; const mn = Math.min(...arr), mx = Math.max(...arr); return mn === mx ? fmtScore(mn) : (fmtScore(mn) + '–' + fmtScore(mx)); };
-      const ws = tx('builderWeightSummary', range(kw), range(ow), fmtScore(draft.priorityWeights.must), fmtScore(draft.priorityWeights.reading), fmtScore(draft.priorityWeights.reference));
+      let ws;
+      if (isPostgrad) {
+        ws = tx('builderPostgradWeightSummary', fmtScore(draft.priorityWeights.must), fmtScore(draft.priorityWeights.reading), fmtScore(draft.priorityWeights.reference));
+      } else {
+        const kw = keyChapters.map(n => draft.chapterWeights[libChapters.findIndex(c => Number(c.chapter) === n)]).filter(v => v != null);
+        const ow = libChapters.filter(c => !keyChapters.includes(Number(c.chapter))).map(c => draft.chapterWeights[libChapters.findIndex(x => Number(x.chapter) === Number(c.chapter))]).filter(v => v != null);
+        ws = tx('builderWeightSummary', range(kw), range(ow), fmtScore(draft.priorityWeights.must), fmtScore(draft.priorityWeights.reading), fmtScore(draft.priorityWeights.reference));
+      }
       repaintCentered(weightLabel, ws, 400, 292, { color: COL.hint, shadow: COL.hintShadow });
       // Repaint the mix slider so its label reflects the current type counts
       // while the draft value itself stays unchanged.
-      mixSlider.setValue(Math.round((Number(draft.curatedRatio) || 0) * 100));
+      if (isPostgrad) draft.curatedRatio = 0;
+      mixSlider.setValue(isPostgrad ? 0 : Math.round((Number(draft.curatedRatio) || 0) * 100));
+      const mixLocked = isPostgrad || !hasCuratedBase;
+      mixSlider.el.classList.toggle('is-disabled', mixLocked);
+      mixSlider.el.tabIndex = mixLocked ? -1 : 0;
+      mixSlider.el.style.opacity = mixLocked ? '0.62' : '';
+      mixSlider.el.setAttribute('aria-disabled', mixLocked ? 'true' : 'false');
       confirmBtn.disabled = !scoreValid || !countValid || aiOperationBusy;
       attachButtonLabel(confirmBtn, tx('builderConfirm'), confirmBtn.disabled ? { color: COL.disabled, shadow: COL.disabledShadow } : {});
       confirmBtn.setAttribute('aria-label', tx('builderConfirm'));
       const nonEssayCount = HGK_TYPE_ORDER.filter(t => t !== 'essay').reduce((s, t) => s + (draft.typeCounts[t] || 0), 0);
+      const hasCuratedPool = hasCuratedBase && !isPostgrad;
       const bankCount = hasCuratedPool ? Math.round(nonEssayCount * (Number(draft.curatedRatio) || 0)) : 0;
       const mixHint = hasCuratedPool
         ? tx('builderMixHint', bankCount, totalCount - bankCount, draft.typeCounts.essay || 0)
@@ -4001,7 +4124,8 @@
       if (totalCount < 1) repaintCentered(hintLabel, tx('builderNoQuestions'), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
       else if (totalCount > MAX_TOTAL_QUESTIONS) repaintCentered(hintLabel, tx('builderTooMany', totalCount), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
       else if (!scoreValid) repaintCentered(hintLabel, tx('builderTotalInvalid', fmtScore(total)), 400, 350, { color: '#ff9a9a', shadow: '#4a1515' });
-      else repaintCentered(hintLabel, mixHint, 400, 350, { color: COL.hint, shadow: COL.hintShadow });
+      else repaintCentered(hintLabel, isPostgrad ? tx('builderPostgradHint') : mixHint, 400, 350, { color: COL.hint, shadow: COL.hintShadow });
+      paintModeButtons();
     }
     refresh();
     modal.addEventListener('keydown', e => {
@@ -4158,7 +4282,7 @@
     const CX = 34, CW = 636, TOP = 12, LINE = 23;
     examImageDropHandler = null;
 
-    addLabel(scroller, questionContextLabel(q) + ' · ' + typeLabel(type) + ' · ' + tx('pointEach', fmtScore(q.points)),
+    addLabel(scroller, questionContextLabel(q) + ' · ' + typeLabelForMode(type, ar.plan && ar.plan.examMode) + ' · ' + tx('pointEach', fmtScore(q.points)),
       CX, TOP, { color: '#ffe36e', shadow: '#4a3b08' });
     const stemTop = TOP + 26;
     const stemInfo = addWrappedText(scroller, q.stem, CX, stemTop, CW, LINE,
@@ -4568,7 +4692,7 @@
     results.items.forEach((item, i) => {
       const q = ar.questions[i];
       const type = questionType(q);
-      const text = tx('resultRow', String(i + 1), typeLabel(type), fmtScore(item.score), fmtScore(q.points));
+      const text = tx('resultRow', String(i + 1), typeLabelForMode(type, ar.plan && ar.plan.examMode), fmtScore(item.score), fmtScore(q.points));
       const b = addButton(scroller, {
         x: 20, y, w: 650, h: 32, text,
         onClick: () => {

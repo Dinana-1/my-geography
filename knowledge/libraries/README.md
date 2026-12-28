@@ -87,20 +87,22 @@ knowledge/libraries/<folder>/
 - `template.typeCounts` / `perScore` 是打开组卷时的默认题量和相对分值权重。v2.11.0 起界面只改题量，按 `perScore` 权重自动归一化每题分值（允许 0.1 分微调）使总分恒为 100；`perScore` 仍作为旧接口的固定分值默认值，服务端兼容无 `slotScores` 的请求并继续校验总分 100。
 - `chapters[].defaultWeight` 是章节默认抽题权重（0–10，0 表示不出该章）；`key: true` 的章会标记为重点章。
 - `priorityWeights` 是三档优先级权重（0–10）。
-- `essayReferenceChapters` 是论述题必须结合的“综合章节”，例如人文地理学为 `[11]`；省略时会尝试用所有 `essayThemes` 章节的交集，再不行取最后一章。
+- `essayReferenceChapters` 是论述题必须结合的“综合章节”，例如人文地理学为 `[11, 12]`；省略时会尝试用所有 `essayThemes` 章节的交集，再不行取最后一章。
 - `essayThemes` 是论述题的真实国家战略主题（每个主题：标题、涉及的章节、联网检索词、题干方向）。生成一道论述题需要一个主题；默认模板有 1 道论述题并用联网检索核实国家战略材料；**要出多道论述题就配置多个不同主题**。没有配置时加载器会给一个通用兜底主题，最多能出 1 道论述。
 - `principles` / `templateFile` 指向题库文件夹里的 Markdown 文件名（也可直接叫 `guidelines.md` / `template.md`，加载器会自动识别）。**这些原文会随该题库一起进入 AI 的出题提示**；批改按该题库的 anchors + 评分要点进行。
 - 章节数不固定（默认支持任意章节数，权重界面会按两列滚动）；没有 `essayThemes`、没有 `essayReferenceChapters`、没有说明文档时加载器会给出 warnings，并在题组设置中反映。
+- **出题模式（v2.12.0，可选）**：`defaultExamMode: "final"` + `examModes: [...]`。每个模式可配置 `id/label/description/useChapterWeights/curatedMix/mustMinRatio/priorityWeights/timeLimit/typeCounts/scoreWeights/typeLabels/guidelineFile`。`useChapterWeights:false` 时后端强制 chapterWeights 全1，并按章轮转；`curatedMix:false` 时 curatedRatio=0；`guidelineFile` 指向的 Markdown 会作为该模式专属规范进入生成提示。考研版（人文地理）用 `typeLabels.concept:"简答题"`，不新增题型。`coverage` 对象记录全章覆盖目标；`generation` 输出 `exam_mode/chapter_weighting/chapter_coverage/coverage_target/coverage_met/missing_chapters`。
+- **课后题参考（可选，v2.12.0）**：`referenceQaFile` 指向结构化 JSON（`questions[]`，每项 `chapter/question/answer_key_points/answer_missing/question_type_hint`）；只按蓝图涉及的章节注入 `buildReferenceQaBlock`，作为论述/简答题的设问与层次参考，**不作为知识边界**。`课后题详解` 整理稿 68 题，6 题原答略；详见人文地理库 `课后题参考_2026-12-28.md`。
 
 ## 用户筛选题库（可选：`curatedPoolFile`）
 
-人文地理学题库现在带 **用户已确认的精选池**：`curated_pool.json`（130 道非论述题，来自 2026-12-26 用户确认的 5 套候选稿 v2）。要启用它：
+人文地理学题库在 2026-12-28 已由用户要求 **删除旧五套 130 题**，新 `curated_pool.json` 来自用户《练习题及答案》PDF（118题：选择9/填空29/名词解释35/概念陈述45；无判断题/论述题；答案要点均取自PDF）。要启用它：
 
 1. 把通过审题的题目 JSON 放在题库文件夹里，**扩展名必须是 `.json`，不要用 `.jsonl`**（加载器会递归扫描所有 `*.jsonl` 作为知识锚点，放错会污染锚点库）；
 2. 在 `manifest.json` 写入 `"curatedPoolFile": "curated_pool.json"`，可选 `"curatedMixRatio": 0.5`（非论述题默认从精选池抽的比例，0–1；未写时回退读旧字段 `curatedMinRatio`，再默认 0.5）；
 3. 题目 JSON 结构参考：`{ "id": "...", "counts": {...}, "questions": [ ... ] }`，每题至少有 `candidate_id`、`question_id`、`type`、`stem`、`reference_ids`、`primary_priority`、`score`，以及题型对应的 `options`/`answer`/`blanks`/`gradingCriteria`；`reference_ids` 必须都能在本库锚点中找到。
 
-当前行为（v2.10.0，人文地理默认模板）：`/api/generate-paper` 的 `curatedRatio`（0–1；未传时用 manifest 的 `curatedMixRatio`，默认 **0.5**）控制非论述题中精选池题的比例；生成器界面有 `题库 X% / AI Y%` 滑块（默认 50/50，步进 5%），0% 全部 AI 出题、100% 全部来自精选池（若库存不足则退到部分抽取 + AI 补齐）。题库题按题型配额、章节/优先级权重抽取并优先 `must`；剩余非论述题由 AI 按知识库现场生成后合并，整卷仍校验题型/配分与 `mustMinRatio=0.75`；论述题始终由 AI 联网命题。`generation.curated_reuse` 会写 `ratio`/`target_count`/`used_count`/`used_ratio`/`ai_non_essay_count`/`ai_count`/`candidate_ids`，`slot_plan` 的 `curated:true` 标记来源；`/api/libraries` 的 `curatedCount`、`meta.curatedPool`、`meta.curatedMixRatio` 供「我的题库」/组卷界面使用。
+当前行为（v2.12.0）：`/api/generate-paper` 的 `curatedRatio`（0–1；未传时用 manifest 的 `curatedMixRatio`，默认 **0.5**）控制非论述题中精选池题的比例；生成器界面有 `题库 X% / AI Y%` 滑块（默认 50/50，步进 5%），0% 全部 AI 出题、100% 全部来自精选池（若库存不足则退到部分抽取 + AI 补齐）。题库题按题型配额、章节/优先级权重抽取并优先 `must`；剩余非论述题由 AI 按知识库现场生成后合并，整卷仍校验题型/配分与 `mustMinRatio=0.75`（新池 reading 偏多时会给 AI 子卷提高必背配额补足，实测21/27）；论述题始终由 AI 联网命题。**考研版** `curatedMix:false` 时不走此路径。`generation.curated_reuse` 会写 `ratio`/`target_count`/`used_count`/`used_ratio`/`ai_non_essay_count`/`ai_count`/`candidate_ids`，`slot_plan` 的 `curated:true` 标记来源；`/api/libraries` 的 `curatedCount`、`meta.curatedPool`、`meta.curatedMixRatio` 供「我的题库」/组卷界面使用。
 
 人工筛选 v2 稿里的“作答提示：可从 N 个方面作答”不写入题目字段，由前端按 `gradingCriteria.length` 即时计算；评分要点按方面归并，N 就是方面数。
 

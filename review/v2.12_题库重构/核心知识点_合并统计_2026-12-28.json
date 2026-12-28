@@ -1,0 +1,36 @@
+{
+  "old_entries": 490,
+  "admin_moved_to_ch11": 27,
+  "decisions": {
+    "keep": 49,
+    "merge": 26,
+    "shorten": 16,
+    "downgrade": 20,
+    "delete": 2
+  },
+  "hc_entries": 199,
+  "hc_priority": {
+    "must": 172,
+    "reading": 27
+  },
+  "total_entries": 689,
+  "final_priorities": {
+    "must": 237,
+    "reading": 326,
+    "reference": 126
+  },
+  "by_chapter": {
+    "1": 71,
+    "2": 81,
+    "3": 68,
+    "4": 106,
+    "5": 55,
+    "6": 28,
+    "7": 83,
+    "8": 26,
+    "9": 50,
+    "10": 21,
+    "11": 94,
+    "12": 6
+  }
+}

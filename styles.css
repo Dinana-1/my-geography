@@ -355,6 +355,14 @@ img { -webkit-user-drag: none; }
 .exam-modal .sub-divider { z-index: 4; }
 .exam-modal .sub-label, .exam-modal .mc-btn, .exam-modal .mc-slider { z-index: 5; }
 
+/* exam-mode switch in the builder (v2.12.0) */
+.mc-btn.mode-active {
+  filter: brightness(1.22);
+  box-shadow: 0 0 0 2px #ffe36e, 0 0 16px rgba(255, 227, 110, 0.32);
+  outline: none;
+}
+.mc-slider.is-disabled { pointer-events: none; }
+
 /* ------------------- world-generation loading screen ------------------ */
 .worldgen-modal { background: #17110c; }
 .worldgen-modal .exam-modal-backdrop { display: none; }

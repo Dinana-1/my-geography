@@ -1,0 +1,1117 @@
+{
+  "schema_version": 1,
+  "generated_for": "human-geography core_kb",
+  "old_must_total": 113,
+  "decision_counts": {
+    "keep": 49,
+    "merge": 26,
+    "shorten": 16,
+    "downgrade": 20,
+    "delete": 2
+  },
+  "decisions": {
+    "keep": "旧 must 原样保留 must 身份，文本不动。",
+    "shorten": "旧 must 保留原 id 与 must 身份，text 改为 new_text（压缩改写，无新增事实）。",
+    "merge": "旧 must 的内容并入 replacement_hc_ids 所列 HC 条目；旧 id 不再作为独立 must 保留（建议退役或仅留归档）。",
+    "downgrade": "旧 must 降为 reading，保留原文作展开材料；must 层由 replacement_hc_ids 的 HC 承担。",
+    "delete": "旧 must 无独立保留价值，建议删除（多为导语、重复句）；如列 replacement_hc_ids 则内容由该 HC 承担。"
+  },
+  "summary_by_chapter": {
+    "1": {
+      "keep": 9,
+      "merge": 2,
+      "shorten": 13,
+      "downgrade": 3
+    },
+    "2": {
+      "keep": 5,
+      "merge": 9,
+      "downgrade": 12
+    },
+    "3": {
+      "keep": 15,
+      "merge": 1
+    },
+    "4": {
+      "merge": 9,
+      "delete": 2,
+      "keep": 16,
+      "downgrade": 5,
+      "shorten": 3
+    },
+    "6": {
+      "keep": 1
+    },
+    "7": {
+      "merge": 5,
+      "keep": 3
+    }
+  },
+  "items": [
+    {
+      "old_id": "HG01-01-001",
+      "decision": "keep",
+      "reason": "“地理视角矩阵”是第3版绪论框架，两份 PDF 未涉及；旧条短而清楚，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "地理学者的三重综合研究视角"
+    },
+    {
+      "old_id": "HG01-01-002",
+      "decision": "keep",
+      "reason": "横坐标三方法为矩阵组成部分，PDF 未涉及，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "地理学者的三重综合研究视角"
+    },
+    {
+      "old_id": "HG01-01-003",
+      "decision": "keep",
+      "reason": "纵坐标三大综合领域，PDF 未涉及，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "地理学者的三重综合研究视角"
+    },
+    {
+      "old_id": "HG01-01-004",
+      "decision": "keep",
+      "reason": "竖坐标五种空间表述方法，PDF 未涉及，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "地理学者的三重综合研究视角"
+    },
+    {
+      "old_id": "HG01-03-001",
+      "decision": "merge",
+      "reason": "研究对象定义已分别由 HC01-002（定义）与 HC01-003（研究对象+三大主题）承担，旧条并入后不再单列。",
+      "source": "重点#2；名解#1-2；名解#1-3",
+      "replacement_hc_ids": [
+        "HC01-002",
+        "HC01-003"
+      ],
+      "old_chapter": 1,
+      "old_topic": "人文地理学研究对象"
+    },
+    {
+      "old_id": "HG01-03-002",
+      "decision": "shorten",
+      "reason": "保留人地关系范式，压缩铺陈到一句。两份 PDF 只列三大主题，未给范式定义，故不另设 HC。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "人地关系范式：研究人文现象空间特征与地理环境的关系，揭示自然环境对人类活动、人类活动对地理环境的双向作用及变化规律，探讨如何协调人地关系。",
+      "old_chapter": 1,
+      "old_topic": "人文地理学研究对象"
+    },
+    {
+      "old_id": "HG01-03-003",
+      "decision": "shorten",
+      "reason": "区域研究范式压缩到一句；PDF 未给定义。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "区域研究范式：从地域观点研究人文现象的区域差异、区域分布、区域特征及其形成过程、发展规律和演变趋向。",
+      "old_chapter": 1,
+      "old_topic": "人文地理学研究对象"
+    },
+    {
+      "old_id": "HG01-03-004",
+      "decision": "shorten",
+      "reason": "空间分析范式压缩到一句；PDF 未给定义。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "空间分析范式：关注人文现象的区位与空间变化，说明何地有何种人文活动与特性，探讨演变过程、空间关系并预测变化趋向。",
+      "old_chapter": 1,
+      "old_topic": "人文地理学研究对象"
+    },
+    {
+      "old_id": "HG01-03-005",
+      "decision": "shorten",
+      "reason": "批判地理学范式压缩；保留流派清单，PDF 未涉及。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "批判地理学范式：以回答“应然”为目标，站在人性立场判断空间实践应该如何，旨在促进社会正义与人的解放；马克思主义、激进主义、女性主义、后结构主义、后现代主义地理学属此。",
+      "old_chapter": 1,
+      "old_topic": "人文地理学研究对象"
+    },
+    {
+      "old_id": "HG01-03-006",
+      "decision": "shorten",
+      "reason": "四条范式的总括说明，压缩保留。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "四种范式是研究取向而非并列分支：前三个解释“是什么、在哪里、怎样变”，批判地理学追问“应该怎样”。",
+      "old_chapter": 1,
+      "old_topic": "人文地理学研究对象"
+    },
+    {
+      "old_id": "HG01-04-001",
+      "decision": "merge",
+      "reason": "学科特征总说并入 HC01-004；新条同时保留“交叉学科”和三大特性。",
+      "source": "重点#4；名解#1-4",
+      "replacement_hc_ids": [
+        "HC01-004"
+      ],
+      "old_chapter": 1,
+      "old_topic": "人文地理学的主要学科特性"
+    },
+    {
+      "old_id": "HG01-04-002",
+      "decision": "downgrade",
+      "reason": "社会性的详细论证（123字）降为 reading 作展开；must 由 HC01-004 三特征承担。",
+      "source": "重点#4；名解#1-4",
+      "replacement_hc_ids": [
+        "HC01-004"
+      ],
+      "old_chapter": 1,
+      "old_topic": "人文地理学的主要学科特性"
+    },
+    {
+      "old_id": "HG01-04-004",
+      "decision": "downgrade",
+      "reason": "区域性详细论证降为 reading；must 用 HC01-004 三特征。",
+      "source": "重点#4；名解#1-4",
+      "replacement_hc_ids": [
+        "HC01-004"
+      ],
+      "old_chapter": 1,
+      "old_topic": "人文地理学的主要学科特性"
+    },
+    {
+      "old_id": "HG01-04-007",
+      "decision": "downgrade",
+      "reason": "综合性详细论证降为 reading；must 用 HC01-004 三特征。",
+      "source": "重点#4；名解#1-4",
+      "replacement_hc_ids": [
+        "HC01-004"
+      ],
+      "old_chapter": 1,
+      "old_topic": "人文地理学的主要学科特性"
+    },
+    {
+      "old_id": "HG01-04-009",
+      "decision": "shorten",
+      "reason": "保留“横断学科”判断并压缩列举；PDF 未覆盖。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "综合性使人文地理学具有横断学科性质，与社会学、经济学、政治学、文化学、人口学、心理学、行为科学等密切联系。",
+      "old_chapter": 1,
+      "old_topic": "人文地理学的主要学科特性"
+    },
+    {
+      "old_id": "HG01-05-002",
+      "decision": "keep",
+      "reason": "研究问题三路径为第3版研究设计内容，PDF 未覆盖，旧条已简明，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-003",
+      "decision": "shorten",
+      "reason": "压缩社会实践来源的说明；PDF 未覆盖。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "社会实践是研究问题的主要来源；人文地理学兼具理论性与实践性，在一定意义上是应用科学，需回答在实践中如何做。",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-005",
+      "decision": "keep",
+      "reason": "人文地理学核心问题的一句话概括，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-006",
+      "decision": "shorten",
+      "reason": "保留距离及其派生概念和例子，压缩例子字数。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "距离：距离本身及派生的面积、密度、相邻性、空间隔离度、可进入性、分散度等；如垃圾场与居住区的距离、公交站点密度、农田基本地块大小。",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-007",
+      "decision": "shorten",
+      "reason": "保留形状三指标和两个例子，压缩。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "形状：规则度、紧实度、破碎度等；如国土形状如何影响国防成本、城市街道格局是否必须棋盘状。",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-008",
+      "decision": "shorten",
+      "reason": "保留区位定义与“区域可视为区位点”，删去例子。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "区位：针对某种人类活动，由地理要素“一纵一横”关系共同决定的地点性质；有时区域也可视为一个区位点。",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-009",
+      "decision": "shorten",
+      "reason": "保留地方定义和意义共享例，压缩。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "地方：群体基于对某区位或区域的认识而判定的功能与价值；不同群体认识可能不同；当保护主义者与居民态度一致，即实现地方意义共享。",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-011",
+      "decision": "keep",
+      "reason": "学术问题“一纵一横”提法，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-012",
+      "decision": "keep",
+      "reason": "“一纵”的核心定义，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-013",
+      "decision": "shorten",
+      "reason": "原条208字为全书最长 must，压缩为“资源利用→三观/制度”的因果链；删除重复铺陈。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "“一纵”从人类对自然资源的利用形式与强度切入；决定利用形式与强度的是决策主体的“三观”等意识形态，以及在此指导下建立的正规、非正规制度和组织（合称制度和社会因素）。",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-015",
+      "decision": "keep",
+      "reason": "“一横”及人流、物流、信息流、资本流，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG01-05-018",
+      "decision": "shorten",
+      "reason": "保留方法两类划分，压缩到一句；PDF 未覆盖。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "研究问题也可来自方法改进或颠覆；人文地理学方法分两类：认识论方法（实证主义、人文主义、结构主义等）与技术方法（数据收集、处理、分析）。",
+      "old_chapter": 1,
+      "old_topic": "如何发现人文地理学研究问题"
+    },
+    {
+      "old_id": "HG02-01-001",
+      "decision": "keep",
+      "reason": "五大主题总览是第3版主题框架，旧条简明，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 2,
+      "old_topic": "人文地理学五大主题"
+    },
+    {
+      "old_id": "HG02-01-002",
+      "decision": "merge",
+      "reason": "文化景观定义并入 HC02-017（并补“文化的一面镜子”）。",
+      "source": "重点#18；名解#2-6",
+      "replacement_hc_ids": [
+        "HC02-017"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人文地理学五大主题"
+    },
+    {
+      "old_id": "HG02-01-003",
+      "decision": "keep",
+      "reason": "文化扩散总定义是扩展扩散/迁移扩散的上位概念；新 HC 未另设总条，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 2,
+      "old_topic": "人文地理学五大主题"
+    },
+    {
+      "old_id": "HG02-01-004",
+      "decision": "merge",
+      "reason": "文化区定义并入 HC02-006（含三类型）。",
+      "source": "重点#13；名解#2-2",
+      "replacement_hc_ids": [
+        "HC02-006"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人文地理学五大主题"
+    },
+    {
+      "old_id": "HG02-01-005",
+      "decision": "merge",
+      "reason": "文化整合定义并入 HC02-016。",
+      "source": "重点#17；名解#2-5",
+      "replacement_hc_ids": [
+        "HC02-016"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人文地理学五大主题"
+    },
+    {
+      "old_id": "HG02-01-006",
+      "decision": "merge",
+      "reason": "文化生态学定义并入 HC02-015（并补地域文化系统研究内容）。",
+      "source": "重点#16；名解#2-4",
+      "replacement_hc_ids": [
+        "HC02-015"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人文地理学五大主题"
+    },
+    {
+      "old_id": "HG02-03-001",
+      "decision": "merge",
+      "reason": "文化三层次并入 HC02-002；新条补各层特性，并兼容第3版“生产和生活文化”与重点“物质文化”两个名称。",
+      "source": "重点#10",
+      "replacement_hc_ids": [
+        "HC02-002"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化结构的两种分法"
+    },
+    {
+      "old_id": "HG02-03-002",
+      "decision": "keep",
+      "reason": "物质/非物质文化二分法是第3版的另一分类，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 2,
+      "old_topic": "文化结构的两种分法"
+    },
+    {
+      "old_id": "HG02-03-003",
+      "decision": "keep",
+      "reason": "两种分法交叉的例证，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 2,
+      "old_topic": "文化结构的两种分法"
+    },
+    {
+      "old_id": "HG02-05-001",
+      "decision": "keep",
+      "reason": "文化扩散定义及两大类型为总领条，PDF 未覆盖完整定义，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 2,
+      "old_topic": "文化扩散的定义及分类"
+    },
+    {
+      "old_id": "HG02-05-002",
+      "decision": "downgrade",
+      "reason": "扩展扩散的详细判据（居住地不变、旧区位于新区之内）降为 reading；must 用 HC02-010 精简版。",
+      "source": "重点#15；名解#2-3",
+      "replacement_hc_ids": [
+        "HC02-010"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化扩散的定义及分类"
+    },
+    {
+      "old_id": "HG02-05-003",
+      "decision": "merge",
+      "reason": "接触扩散并入 HC02-011。",
+      "source": "重点#15；名解#2-3",
+      "replacement_hc_ids": [
+        "HC02-011"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化扩散的定义及分类"
+    },
+    {
+      "old_id": "HG02-05-004",
+      "decision": "merge",
+      "reason": "等级扩散并入 HC02-012。",
+      "source": "重点#15；名解#2-3",
+      "replacement_hc_ids": [
+        "HC02-012"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化扩散的定义及分类"
+    },
+    {
+      "old_id": "HG02-05-005",
+      "decision": "merge",
+      "reason": "刺激扩散并入 HC02-013。",
+      "source": "重点#15；名解#2-3",
+      "replacement_hc_ids": [
+        "HC02-013"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化扩散的定义及分类"
+    },
+    {
+      "old_id": "HG02-05-006",
+      "decision": "downgrade",
+      "reason": "迁移扩散旧条含“迁移量越大所带文化越多”等补充，降为 reading；must 用 HC02-014。",
+      "source": "重点#15；名解#2-3",
+      "replacement_hc_ids": [
+        "HC02-014"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化扩散的定义及分类"
+    },
+    {
+      "old_id": "HG02-06-001",
+      "decision": "merge",
+      "reason": "文化区三类型并入 HC02-006。",
+      "source": "重点#13；名解#2-2",
+      "replacement_hc_ids": [
+        "HC02-006"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化区的三种分类"
+    },
+    {
+      "old_id": "HG02-06-002",
+      "decision": "downgrade",
+      "reason": "形式区的核心区/外围区/边缘区细节降为 reading；must 用 HC02-007 精简定义。",
+      "source": "重点#13；名解#2-2",
+      "replacement_hc_ids": [
+        "HC02-007"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化区的三种分类"
+    },
+    {
+      "old_id": "HG02-06-003",
+      "decision": "downgrade",
+      "reason": "功能区的自组织中心、明确边界、与形式区重叠等细节降为 reading；must 用 HC02-008。",
+      "source": "名解#2-2；重点#13",
+      "replacement_hc_ids": [
+        "HC02-008"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化区的三种分类"
+    },
+    {
+      "old_id": "HG02-06-004",
+      "decision": "downgrade",
+      "reason": "乡土区与功能区、形式区的比较细节降为 reading；must 用 HC02-009。",
+      "source": "名解#2-2；重点#13",
+      "replacement_hc_ids": [
+        "HC02-009"
+      ],
+      "old_chapter": 2,
+      "old_topic": "文化区的三种分类"
+    },
+    {
+      "old_id": "HG02-07-001",
+      "decision": "downgrade",
+      "reason": "环境决定论185字长条（含早期代表、孟德斯鸠、豪斯霍弗等）降为 reading 作展开；must 用 HC02-018 精简定义。",
+      "source": "重点#16；名解#2-7",
+      "replacement_hc_ids": [
+        "HC02-018"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人地关系的主要理论"
+    },
+    {
+      "old_id": "HG02-07-002",
+      "decision": "downgrade",
+      "reason": "可能论长条降为 reading；must 用 HC02-019 精简定义。",
+      "source": "重点#16；名解#2-8",
+      "replacement_hc_ids": [
+        "HC02-019"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人地关系的主要理论"
+    },
+    {
+      "old_id": "HG02-07-003",
+      "decision": "downgrade",
+      "reason": "适应论长条降为 reading；must 用 HC02-020。",
+      "source": "重点#16；名解#2-9",
+      "replacement_hc_ids": [
+        "HC02-020"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人地关系的主要理论"
+    },
+    {
+      "old_id": "HG02-07-004",
+      "decision": "downgrade",
+      "reason": "生态论长条降为 reading；must 用 HC02-021。",
+      "source": "名解#2-10",
+      "replacement_hc_ids": [
+        "HC02-021"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人地关系的主要理论"
+    },
+    {
+      "old_id": "HG02-07-005",
+      "decision": "downgrade",
+      "reason": "环境感知论长条（141字）降为 reading；must 用 HC02-022。",
+      "source": "名解#2-11",
+      "replacement_hc_ids": [
+        "HC02-022"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人地关系的主要理论"
+    },
+    {
+      "old_id": "HG02-07-006",
+      "decision": "downgrade",
+      "reason": "文化决定论长条（含培根、洛克、征服自然论）降为 reading；must 用 HC02-023。",
+      "source": "名解#2-12；重点#16",
+      "replacement_hc_ids": [
+        "HC02-023"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人地关系的主要理论"
+    },
+    {
+      "old_id": "HG02-07-007",
+      "decision": "downgrade",
+      "reason": "协调论/和谐论长条降为 reading；must 用 HC02-024。",
+      "source": "名解#2-13",
+      "replacement_hc_ids": [
+        "HC02-024"
+      ],
+      "old_chapter": 2,
+      "old_topic": "人地关系的主要理论"
+    },
+    {
+      "old_id": "HG03-01-004",
+      "decision": "keep",
+      "reason": "经验主义归纳流程为第3版认识论内容，PDF 未给流程，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "经验主义与实证主义"
+    },
+    {
+      "old_id": "HG03-01-005",
+      "decision": "keep",
+      "reason": "归纳的推理方向定义，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "经验主义与实证主义"
+    },
+    {
+      "old_id": "HG03-01-006",
+      "decision": "keep",
+      "reason": "归纳法的五项局限，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "经验主义与实证主义"
+    },
+    {
+      "old_id": "HG03-01-011",
+      "decision": "keep",
+      "reason": "实证主义研究流程图，PDF 未给流程，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "经验主义与实证主义"
+    },
+    {
+      "old_id": "HG03-01-012",
+      "decision": "keep",
+      "reason": "正负反馈回路是流程图细部，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "经验主义与实证主义"
+    },
+    {
+      "old_id": "HG03-01-013",
+      "decision": "merge",
+      "reason": "实证主义“可观察、可检验、普遍规律、演绎逻辑”并入 HC03-002。",
+      "source": "名解#3-2",
+      "replacement_hc_ids": [
+        "HC03-002"
+      ],
+      "old_chapter": 3,
+      "old_topic": "经验主义与实证主义"
+    },
+    {
+      "old_id": "HG03-02-002",
+      "decision": "keep",
+      "reason": "三类数学模型，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "空间分析方法：主要数学模型和应用"
+    },
+    {
+      "old_id": "HG03-02-003",
+      "decision": "keep",
+      "reason": "数学方法十一类应用，PDF 未覆盖；旧条为完整清单，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "空间分析方法：主要数学模型和应用"
+    },
+    {
+      "old_id": "HG03-03-001",
+      "decision": "keep",
+      "reason": "实地调查目的与三类调查，第3版方法内容，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG03-03-002",
+      "decision": "keep",
+      "reason": "调查方案与研究方案对接，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG03-03-003",
+      "decision": "keep",
+      "reason": "调查对象为文化景观及实体/主体两方面，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG03-03-004",
+      "decision": "keep",
+      "reason": "调查方法三大类，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG03-03-005",
+      "decision": "keep",
+      "reason": "数据收集方法清单，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG03-03-006",
+      "decision": "keep",
+      "reason": "问卷法与景观观察步骤，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG03-03-007",
+      "decision": "keep",
+      "reason": "文化景观实体属性清单，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG03-03-008",
+      "decision": "keep",
+      "reason": "文化景观主体性含义，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 3,
+      "old_topic": "实地调查方法步骤"
+    },
+    {
+      "old_id": "HG04-02-001",
+      "decision": "merge",
+      "reason": "人口转变定义与 HC04-001 基本一致，并入。",
+      "source": "名解#4-1；重点#37",
+      "replacement_hc_ids": [
+        "HC04-001"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-005",
+      "decision": "delete",
+      "reason": "Blacker 五阶段的导语（“英国人口学家……依次为”）已整合进 HC04-004，单列无独立信息，删除。",
+      "source": "重点#39",
+      "replacement_hc_ids": [
+        "HC04-004"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-006",
+      "decision": "merge",
+      "reason": "高位静止阶段并入 HC04-004 五阶段一览。",
+      "source": "重点#39",
+      "replacement_hc_ids": [
+        "HC04-004"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-007",
+      "decision": "merge",
+      "reason": "早期扩张阶段并入 HC04-004 五阶段一览。",
+      "source": "重点#39",
+      "replacement_hc_ids": [
+        "HC04-004"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-008",
+      "decision": "merge",
+      "reason": "后期扩张阶段并入 HC04-004 五阶段一览。",
+      "source": "重点#39",
+      "replacement_hc_ids": [
+        "HC04-004"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-009",
+      "decision": "merge",
+      "reason": "低位静止阶段并入 HC04-004 五阶段一览。",
+      "source": "重点#39",
+      "replacement_hc_ids": [
+        "HC04-004"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-010",
+      "decision": "merge",
+      "reason": "减退阶段并入 HC04-004 五阶段一览。",
+      "source": "重点#39",
+      "replacement_hc_ids": [
+        "HC04-004"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-014",
+      "decision": "keep",
+      "reason": "中国人口转变近期判断为第3版数据，PDF 无更新（重点#41 为旧版六阶段，见 conflicts），保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-015",
+      "decision": "keep",
+      "reason": "中国计划生育后阶段判断为第3版内容，PDF 无更新，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-016",
+      "decision": "keep",
+      "reason": "2020年前后低位静止、2030年左右衰减的预测为第3版口径，保留并提示以教材为准。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-02-017",
+      "decision": "keep",
+      "reason": "中国人口转变特点（低经济水平、强生育控制、内部差异大），PDF 无覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口转变理论与模式"
+    },
+    {
+      "old_id": "HG04-03-001",
+      "decision": "merge",
+      "reason": "人口容量定义与 HC04-006 一致，并入。",
+      "source": "名解#4-2；重点#47",
+      "replacement_hc_ids": [
+        "HC04-006"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-002",
+      "decision": "keep",
+      "reason": "短板效应是人口容量核心原理，PDF 无覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-003",
+      "decision": "downgrade",
+      "reason": "人口容量的时空界定属 HC04-006 的展开，降为 reading。",
+      "source": "名解#4-2；重点#47",
+      "replacement_hc_ids": [
+        "HC04-006"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-004",
+      "decision": "downgrade",
+      "reason": "自然环境界定（土地、气候、水）属 HC04-006 展开，降为 reading。",
+      "source": "名解#4-2；重点#47",
+      "replacement_hc_ids": [
+        "HC04-006"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-005",
+      "decision": "downgrade",
+      "reason": "经济社会支持要素属 HC04-006 展开，降为 reading。",
+      "source": "名解#4-2；重点#47",
+      "replacement_hc_ids": [
+        "HC04-006"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-006",
+      "decision": "downgrade",
+      "reason": "承载基本目标属 HC04-006 展开，降为 reading。",
+      "source": "名解#4-2；重点#47",
+      "replacement_hc_ids": [
+        "HC04-006"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-007",
+      "decision": "delete",
+      "reason": "“容量上限”仅重复人口容量定义，无新增信息，删除。",
+      "source": "名解#4-2；重点#47",
+      "replacement_hc_ids": [
+        "HC04-006"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-008",
+      "decision": "downgrade",
+      "reason": "综合结论属 HC04-006 的展开，降为 reading。",
+      "source": "名解#4-2；重点#47",
+      "replacement_hc_ids": [
+        "HC04-006"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-03-009",
+      "decision": "merge",
+      "reason": "适度人口定义并入 HC04-007（并补意义）。",
+      "source": "名解#4-3；重点#46",
+      "replacement_hc_ids": [
+        "HC04-007"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口容量与适度人口"
+    },
+    {
+      "old_id": "HG04-04-001",
+      "decision": "keep",
+      "reason": "人口收缩的人力资本/创新能力影响，第3版专题，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口收缩的可能影响"
+    },
+    {
+      "old_id": "HG04-04-002",
+      "decision": "keep",
+      "reason": "人口收缩的规模效应/集聚效应影响，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口收缩的可能影响"
+    },
+    {
+      "old_id": "HG04-04-003",
+      "decision": "keep",
+      "reason": "人口收缩的经济竞争力影响，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口收缩的可能影响"
+    },
+    {
+      "old_id": "HG04-04-004",
+      "decision": "keep",
+      "reason": "人口收缩的可持续发展影响，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口收缩的可能影响"
+    },
+    {
+      "old_id": "HG04-05-001",
+      "decision": "keep",
+      "reason": "人口金字塔定义，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口的自然结构和人口金字塔"
+    },
+    {
+      "old_id": "HG04-05-002",
+      "decision": "keep",
+      "reason": "年龄结构静态/动态分类，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口的自然结构和人口金字塔"
+    },
+    {
+      "old_id": "HG04-05-003",
+      "decision": "keep",
+      "reason": "年轻型阈值，PDF 未覆盖；数据性条目，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口的自然结构和人口金字塔"
+    },
+    {
+      "old_id": "HG04-05-004",
+      "decision": "keep",
+      "reason": "成年型阈值，PDF 未覆盖；保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口的自然结构和人口金字塔"
+    },
+    {
+      "old_id": "HG04-05-005",
+      "decision": "keep",
+      "reason": "老年型阈值，PDF 未覆盖；保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口的自然结构和人口金字塔"
+    },
+    {
+      "old_id": "HG04-07-001",
+      "decision": "keep",
+      "reason": "人口社会经济结构（行业、职业、城乡、民族）与 HC04-015 的自然/社会构成互补，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口的社会经济结构"
+    },
+    {
+      "old_id": "HG04-08-001",
+      "decision": "merge",
+      "reason": "人口分布定义与 HC04-008 一致，并入。",
+      "source": "名解#4-4",
+      "replacement_hc_ids": [
+        "HC04-008"
+      ],
+      "old_chapter": 4,
+      "old_topic": "人口分布"
+    },
+    {
+      "old_id": "HG04-08-002",
+      "decision": "keep",
+      "reason": "人口分布多因素综合总论，PDF 未覆盖，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 4,
+      "old_topic": "人口分布"
+    },
+    {
+      "old_id": "HG04-08-003",
+      "decision": "shorten",
+      "reason": "自然因素169字长条，压缩保留主结论与主要因素。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "自然因素：生产力水平越低，自然因素影响越明显；气候（过寒、干燥、湿热地区人口少）、地形（平原低地稠密、高原稀疏）、土壤、水体、矿产、灾害等影响人口分布。",
+      "old_chapter": 4,
+      "old_topic": "人口分布"
+    },
+    {
+      "old_id": "HG04-08-004",
+      "decision": "shorten",
+      "reason": "经济因素长条压缩，保留“经济决定性、自然只提供可能性”。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "经济因素：生产力水平和生产布局是人口分布的决定性因素；自然因素只提供可能性，社会经济因素决定实际格局（采集渔猎分散、农业集中、工业化向城市集中）。",
+      "old_chapter": 4,
+      "old_topic": "人口分布"
+    },
+    {
+      "old_id": "HG04-08-005",
+      "decision": "shorten",
+      "reason": "社会因素长条压缩，保留因素清单与三个历史例证。",
+      "source": "旧must原文（压缩改写）",
+      "new_text": "社会因素：历史惯性、战争、自然灾害、人口与经济政策、政治关系、疆域变动、文化（尤其宗教）等；如永嘉之乱、安史之乱、靖康之变引起人口南迁，印巴分治引起大规模迁移。",
+      "old_chapter": 4,
+      "old_topic": "人口分布"
+    },
+    {
+      "old_id": "HG06-01-001",
+      "decision": "keep",
+      "reason": "第3版七类因素含“区域协作和全球一体化”，重点#64 只列六类，不能覆盖；保留旧 must 七类。HC06-009 仅为旧版六类阅读条。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 6,
+      "old_topic": "影响工业分布的因素"
+    },
+    {
+      "old_id": "HG07-01-001",
+      "decision": "merge",
+      "reason": "现代城市发展五动力并入 HC07-010，并补各动力的角色（原生、直接、后续、决定性、延续）及政策调节。",
+      "source": "名解#7-8",
+      "replacement_hc_ids": [
+        "HC07-010"
+      ],
+      "old_chapter": 7,
+      "old_topic": "现代城市发展的动力"
+    },
+    {
+      "old_id": "HG07-04-001",
+      "decision": "keep",
+      "reason": "城市发展宏观四阶段（向心、郊区、大都市区、再城市化），PDF 未涉及，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 7,
+      "old_topic": "城市发展过程"
+    },
+    {
+      "old_id": "HG07-04-006",
+      "decision": "keep",
+      "reason": "城市发展微观三阶段（外溢—专业化、分散—多样化、填充—多核化），PDF 未涉及，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 7,
+      "old_topic": "城市发展过程"
+    },
+    {
+      "old_id": "HG07-06-001",
+      "decision": "merge",
+      "reason": "旧条仅“名称+伯吉斯+1923+芝加哥”，并入 HC07-017 完整五带；年份取第3版1923，名解1929见 conflicts。",
+      "source": "名解#7-13；重点#128",
+      "replacement_hc_ids": [
+        "HC07-017"
+      ],
+      "old_chapter": 7,
+      "old_topic": "城市内部空间结构模型"
+    },
+    {
+      "old_id": "HG07-06-002",
+      "decision": "merge",
+      "reason": "扇形模型旧条并入 HC07-018（含成因）。",
+      "source": "名解#7-13；重点#128",
+      "replacement_hc_ids": [
+        "HC07-018"
+      ],
+      "old_chapter": 7,
+      "old_topic": "城市内部空间结构模型"
+    },
+    {
+      "old_id": "HG07-06-003",
+      "decision": "merge",
+      "reason": "多核模型旧条并入 HC07-019（含成因）。",
+      "source": "名解#7-13；重点#128",
+      "replacement_hc_ids": [
+        "HC07-019"
+      ],
+      "old_chapter": 7,
+      "old_topic": "城市内部空间结构模型"
+    },
+    {
+      "old_id": "HG07-07-001",
+      "decision": "keep",
+      "reason": "城市地域结构三种扩展形式（圈层、轴向、多核跳跃），PDF 未涉及，保留。",
+      "source": "旧must原文（两份PDF未直接覆盖）",
+      "old_chapter": 7,
+      "old_topic": "城市地域结构：扩展形式与动力"
+    },
+    {
+      "old_id": "HG07-07-002",
+      "decision": "merge",
+      "reason": "两大动力并入 HC07-016，并按名解/重点#127补“摩擦力”为第三力。",
+      "source": "名解#7-12；重点#127",
+      "replacement_hc_ids": [
+        "HC07-016"
+      ],
+      "old_chapter": 7,
+      "old_topic": "城市地域结构：扩展形式与动力"
+    }
+  ]
+}

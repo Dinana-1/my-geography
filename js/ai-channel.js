@@ -158,6 +158,7 @@
   async function generatePaper(plan) {
     return request('/api/generate-paper', {
       libraryId: plan.libraryId || null,
+      examMode: plan.examMode || 'final',
       typeCounts: plan.typeCounts,
       perScore: plan.perScore,
       slotScores: plan.slotScores,

@@ -1,0 +1,4050 @@
+{
+  "id": "human-geography-practice-short-answers-ref-v1",
+  "title": "《人文地理学》练习题 · 问答／分析题参考答案（结构化参考，非客观题库）",
+  "version": "2026-12-28",
+  "sourceLibraryId": "human-geography-v1",
+  "sourceDocument": {
+    "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+    "pdfPath": "C:\\Users\\laojun\\Desktop\\《人文地理学》练习题及答案【10页】(4).pdf",
+    "txtPath": "C:\\Users\\laojun\\AppData\\Local\\Temp\\《人文地理学》练习题及答案【10页】(4).txt",
+    "pageCount": 10,
+    "lineReference": "source.line / source.answer_line 为所给 .txt 的行号；source.page / answer_page 为 PDF 页码。"
+  },
+  "purpose": "供生成简答／概念陈述／论述参考或后续人工命题使用；不等同于已验证的客观题。",
+  "caution": "answer_status=not_provided 或 partial 的条目不得直接用于自动评分；考研提高部分与第6–10章 PDF 未给答案要点。",
+  "unmappedCount": 9,
+  "counts": {
+    "total": 123,
+    "by_answer_status": {
+      "partial": 10,
+      "provided": 35,
+      "not_provided": 77,
+      "mismatched": 1
+    },
+    "by_source_chapter": {
+      "1": 13,
+      "2": 10,
+      "3": 9,
+      "4": 8,
+      "5": 11,
+      "6": 3,
+      "7": 6,
+      "8": 6,
+      "9": 6,
+      "10": 10,
+      "11": 39,
+      "12": 2
+    },
+    "by_chapter": {
+      "1": 7,
+      "2": 32,
+      "3": 7,
+      "4": 22,
+      "5": 1,
+      "6": 1,
+      "7": 7,
+      "8": 2,
+      "9": 3,
+      "10": 5,
+      "11": 11,
+      "12": 25
+    },
+    "by_question_type": {
+      "问答题": 66,
+      "分析题": 16,
+      "考研·填空题": 5,
+      "考研·术语解释": 5,
+      "考研·辨析": 9,
+      "考研·辨析题": 11,
+      "考研·论述题": 9,
+      "补遗·问答题": 2
+    },
+    "by_difficulty": {
+      "exam": 101,
+      "basic": 22
+    },
+    "by_exam_mode_tags": {
+      "final+postgrad": 84,
+      "postgrad": 39
+    },
+    "unmapped": 9
+  },
+  "mappingNote": "2026-12-28：额外条目已用 HC 优先补映射，考研/宗教/城市概念/旅游等条目已更新；仍 unmapped 的条目见 gaps.md。",
+  "items": [
+    {
+      "ref_id": "PR-SA-001",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第1题",
+      "question": "详述人文地理学的研究对象，主要内容及主要特征。",
+      "answer_points": [
+        "研究对象：地表人文现象的空间分布、形成演化过程及产生原因。",
+        "分析维度包括空间分析、时间序列分析、人地关系分析。",
+        "主要内容包括基本理论（元人文地理学、人文地理学基本理论、人文地理学方法论）。",
+        "主要内容还包括应用理论（区域人文地理学、部门人文地理学）和应用学科（综合人文地理学）。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF答案未回应题干中的‘主要特征’；‘主要内容’三层次现有锚点未覆盖",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 44,
+        "answer_page": 5,
+        "answer_line": 261,
+        "original_number": "四、问答题第1题"
+      },
+      "reference_ids": [
+        "HG01-03-001",
+        "HG01-04-001",
+        "HG01-04-004",
+        "HG01-04-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案未回应题干中的‘主要特征’；‘主要内容’三层次现有锚点未覆盖",
+      "from_pool_candidate": "PR-01-24"
+    },
+    {
+      "ref_id": "PR-SA-002",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第2题",
+      "question": "什么是生产关系决定论？分析其产生的时代背景。",
+      "answer_points": [
+        "生产关系决定论全面夸大生产关系对生产力发展的反作用，认为人的意志可以决定一切。",
+        "时代背景：科学技术的飞速发展。",
+        "时代背景：对马克思主义的曲解。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "‘生产关系决定论’及其时代背景现有锚点未收，待新核心锚点映射",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 45,
+        "answer_page": 5,
+        "answer_line": 266,
+        "original_number": "四、问答题第2题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；‘生产关系决定论’及其时代背景现有锚点未收，待新核心锚点映射",
+      "from_pool_candidate": "PR-01-25"
+    },
+    {
+      "ref_id": "PR-SA-003",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第3题",
+      "question": "试对人地相关论与人地协调论进行分析比较。",
+      "answer_points": [
+        "相同点：两者都承认人地相关，都认为人在人地关系中是主要因素。",
+        "人地相关论：人地互为因果，或持或然论因果观。",
+        "人地协调论：人地相互作用和影响，人是最关键因素，人地关系对立统一。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF表格错位且有OCR；按可读内容整理，并以锚点核对‘或然论因果观’",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 46,
+        "answer_page": 5,
+        "answer_line": 269,
+        "original_number": "四、问答题第3题"
+      },
+      "reference_ids": [
+        "HG02-07-002",
+        "HG02-07-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF表格错位且有OCR；按可读内容整理，并以锚点核对‘或然论因果观’",
+      "from_pool_candidate": "PR-01-26"
+    },
+    {
+      "ref_id": "PR-SA-004",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第4题",
+      "question": "试举出具有代表性的地理环境决定论的观点，并对其进行分析和评价。",
+      "answer_points": [
+        "拉采尔地理决定论的观点包括：直接生理影响、心理影响、对社会组织和经济的影响、对人类迁移和最后分配的影响。",
+        "进步意义：反对神权（PDF原文作‘反种权’，疑为OCR误字），促进人地关系研究，具有现实意义。",
+        "消极方面：否定人地相关，否定人的主观能动性，把人地关系直线化。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "‘反种权’疑为‘反神权’；‘否定的能动性’应为‘否定人的能动性’；已按文意校字并在评分点标注",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 47,
+        "answer_page": 6,
+        "answer_line": 274,
+        "original_number": "四、问答题第4题"
+      },
+      "reference_ids": [
+        "HG02-07-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；‘反种权’疑为‘反神权’；‘否定的能动性’应为‘否定人的能动性’；已按文意校字并在评分点标注",
+      "from_pool_candidate": "PR-01-27"
+    },
+    {
+      "ref_id": "PR-SA-005",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第5题",
+      "question": "什么是现代人文地理学的主要特征？",
+      "answer_points": [
+        "新的科学理论和方法论。",
+        "新的研究方法和手段。",
+        "新的研究内容和方向。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF答案仅列三个方向，未展开",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 48,
+        "answer_page": 6,
+        "answer_line": 279,
+        "original_number": "四、问答题第5题"
+      },
+      "reference_ids": [
+        "HC01-012"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案仅列三个方向，未展开",
+      "from_pool_candidate": "PR-01-28"
+    },
+    {
+      "ref_id": "PR-SA-006",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第6题",
+      "question": "正确阐述人地协调的基本观点。",
+      "answer_points": [
+        "人类活动必须遵循环境自身的演变规律，人与环境协调发展。",
+        "人必须约束自身的行为，以取得人地协调。",
+        "人地之间不是简单的因果关系，而是对立统一的。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF‘简单的因素关系’应为‘简单的因果关系’，已按文意校读",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 49,
+        "answer_page": 6,
+        "answer_line": 281,
+        "original_number": "四、问答题第6题"
+      },
+      "reference_ids": [
+        "HG02-07-007"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF‘简单的因素关系’应为‘简单的因果关系’，已按文意校读",
+      "from_pool_candidate": "PR-01-29"
+    },
+    {
+      "ref_id": "PR-SA-007",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第7题",
+      "question": "建国以来，我国人文地理学发展的阶段特征是什么？",
+      "answer_points": [
+        "地理繁荣阶段。",
+        "否定人文地理阶段。",
+        "人文地理的复兴。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "现有锚点未收中国人文地理学发展三阶段，待新核心锚点映射",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 50,
+        "answer_page": 6,
+        "answer_line": 284,
+        "original_number": "四、问答题第7题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；现有锚点未收中国人文地理学发展三阶段，待新核心锚点映射",
+      "from_pool_candidate": "PR-01-30"
+    },
+    {
+      "ref_id": "PR-SA-008",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第8题",
+      "question": "如何理解广义的地理环境？",
+      "answer_points": [
+        "广义的地理环境包括古地理环境（地质时期、纯自然环境）。",
+        "现代地理环境包括自然地理环境。",
+        "现代地理环境还包括人文地理环境。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 51,
+        "answer_page": 6,
+        "answer_line": 286,
+        "original_number": "四、问答题第8题"
+      },
+      "reference_ids": [
+        "HC01-001",
+        "HC01-019"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-01-31"
+    },
+    {
+      "ref_id": "PR-SA-009",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第9题",
+      "question": "试述人文地理综合研究的主要内容。",
+      "answer_points": [
+        "人文地理与全球问题研究。",
+        "区域综合研究。",
+        "特定社会现象和问题研究。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "现有锚点未收‘三个层次综合’的表述，待新核心锚点映射",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 52,
+        "answer_page": 6,
+        "answer_line": 288,
+        "original_number": "四、问答题第9题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；现有锚点未收‘三个层次综合’的表述，待新核心锚点映射",
+      "from_pool_candidate": "PR-01-32"
+    },
+    {
+      "ref_id": "PR-SA-010",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_type": "问答题",
+      "original_number": "四、问答题第10题",
+      "question": "正确分析人地关系研究与人文地理研究之间的关系。",
+      "answer_points": [
+        "人地关系研究是人文地理研究的中心之一，也是重要的发展方面之一。",
+        "人地关系研究不是人文地理研究的唯一课题。",
+        "并非人地关系的所有方面都是人文地理的研究对象。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 53,
+        "answer_page": 6,
+        "answer_line": 291,
+        "original_number": "四、问答题第10题"
+      },
+      "reference_ids": [
+        "HG01-03-001",
+        "HG01-03-003",
+        "HG01-05-012"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-01-33"
+    },
+    {
+      "ref_id": "PR-SA-011",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "分析题",
+      "original_number": "五、分析题第1题",
+      "question": "为什么说人地关系论是人文地理学的基本理论？人地关系有何特征？",
+      "answer_points": [
+        "人地关系是人类社会的基本关系。",
+        "人地关系研究是人文地理的中心课题。",
+        "人地关系是人文地理学的理论基础；人地关系具有相对性、多样性、动态发展三大特征。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "题干PDF作‘人类地理学’，按文意校为‘人文地理学’；‘相对性、多样性、动态发展’三大特征现有锚点未逐条列出",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 55,
+        "answer_page": 6,
+        "answer_line": 296,
+        "original_number": "五、分析题第1题"
+      },
+      "reference_ids": [
+        "HG01-03-002",
+        "HG01-05-012"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；题干PDF作‘人类地理学’，按文意校为‘人文地理学’；‘相对性、多样性、动态发展’三大特征现有锚点未逐条列出",
+      "from_pool_candidate": "PR-01-34"
+    },
+    {
+      "ref_id": "PR-SA-012",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "分析题",
+      "original_number": "五、分析题第2题",
+      "question": "试析地理环境决定论与生产关系决定论的异同。",
+      "answer_points": [
+        "相同点：都把人地关系简化为单向因果关系（PDF表述为‘否定人地关系’，‘人地之间是因果关系’）。",
+        "地理环境决定论：地理环境为因、人类社会为果；否认人的主观能动性。",
+        "生产关系决定论：人的意志为因、环境发展为果；否认地理环境的自然基础。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF答案表格排版错位，‘地理环境为因了人类社会为果’应为‘地理环境为因，人类社会为果’；‘否定人地关系’按原文保留，需复核",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 56,
+        "answer_page": 6,
+        "answer_line": 300,
+        "original_number": "五、分析题第2题"
+      },
+      "reference_ids": [
+        "HG02-07-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案表格排版错位，‘地理环境为因了人类社会为果’应为‘地理环境为因，人类社会为果’；‘否定人地关系’按原文保留，需复核",
+      "from_pool_candidate": "PR-01-35"
+    },
+    {
+      "ref_id": "PR-SA-013",
+      "source_chapter": 1,
+      "source_chapter_title": "第一章 绪论",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "分析题",
+      "original_number": "五、分析题第3题",
+      "question": "什么是人地相关论？详细阐述人地相关论的代表性观点，并加以分析和评价。",
+      "answer_points": [
+        "人地相关论认为自然环境为人类提供了多种可能，如何利用取决于人的选择能力，人地关系是一种或多种关系。",
+        "白吕纳的观点：人可以能动地改造环境；人地相互作用形成的（人文）地理事实分为三纲六目；心理因素是地理事实的源泉。",
+        "评价：较为完善和正确的人地观，认为人地相关而人是积极因素；全面强调心理因素的作用；持或然论因果观。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "‘人生地理事实’疑为‘人文地理事实’；‘三纲六目’具体内容PDF未展开",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 1,
+        "line": 57,
+        "answer_page": 6,
+        "answer_line": 306,
+        "original_number": "五、分析题第3题"
+      },
+      "reference_ids": [
+        "HG02-07-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；‘人生地理事实’疑为‘人文地理事实’；‘三纲六目’具体内容PDF未展开",
+      "from_pool_candidate": "PR-01-36"
+    },
+    {
+      "ref_id": "PR-SA-014",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "三、问答题第1题",
+      "question": "什么是文化景观？详述文化景观的主要组成成份。",
+      "answer_points": [
+        "文化景观是附着在自然景观之上的人类活动的烙印。",
+        "四个组成要素：自然地理背景、具象材料、非具象材料、氛围。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "四组成要素现有锚点未收；PDF‘界象／非界象’应作‘具象／非具象’，已按填空答案校正",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 70,
+        "answer_page": 7,
+        "answer_line": 335,
+        "original_number": "三、问答题第1题"
+      },
+      "reference_ids": [
+        "HG02-01-002"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；四组成要素现有锚点未收；PDF‘界象／非界象’应作‘具象／非具象’，已按填空答案校正",
+      "from_pool_candidate": "PR-02-16"
+    },
+    {
+      "ref_id": "PR-SA-015",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "三、问答题第2题",
+      "question": "文化地理学研究的主要课题是什么？",
+      "answer_points": [
+        "文化景观。",
+        "文化生态。",
+        "文化起源和传播。",
+        "文化区。",
+        "文化综合。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF五方面表述（文化起源和传播、文化综合）与现行锚点五大主题（文化扩散、文化整合等）不完全一致，需复核",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 71,
+        "answer_page": 7,
+        "answer_line": 338,
+        "original_number": "三、问答题第2题"
+      },
+      "reference_ids": [
+        "HG02-01-001"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF五方面表述（文化起源和传播、文化综合）与现行锚点五大主题（文化扩散、文化整合等）不完全一致，需复核",
+      "from_pool_candidate": "PR-02-17"
+    },
+    {
+      "ref_id": "PR-SA-016",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "三、问答题第3题",
+      "question": "文化景观与自然景观有何联系？",
+      "answer_points": [
+        "自然景观是文化景观的底色。",
+        "同一自然景观可以产生不同的文化景观。",
+        "纯粹的自然景观几乎不存在。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "三句结论现有锚点无逐字对应，仅有‘自然与人类文化结合’‘自然内化到文化景观’等相关表述",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 72,
+        "answer_page": 7,
+        "answer_line": 340,
+        "original_number": "三、问答题第3题"
+      },
+      "reference_ids": [
+        "HG02-01-002",
+        "HG02-01-009"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；三句结论现有锚点无逐字对应，仅有‘自然与人类文化结合’‘自然内化到文化景观’等相关表述",
+      "from_pool_candidate": "PR-02-18"
+    },
+    {
+      "ref_id": "PR-SA-017",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "三、问答题第4题",
+      "question": "简述文化与地理环境的关系。",
+      "answer_points": [
+        "地理环境影响生产方式。",
+        "生产方式影响生活方式，进而形成文化。",
+        "不同地域形成不同的文化景观。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF答案仅为箭头式链条，未展开论证；现有锚点有‘四层一体’等相关表述",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 73,
+        "answer_page": 7,
+        "answer_line": 343,
+        "original_number": "三、问答题第4题"
+      },
+      "reference_ids": [
+        "HG02-01-009",
+        "HG02-07-008"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案仅为箭头式链条，未展开论证；现有锚点有‘四层一体’等相关表述",
+      "from_pool_candidate": "PR-02-19"
+    },
+    {
+      "ref_id": "PR-SA-018",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "三、问答题第5题",
+      "question": "阐述文化扩散的主要形式。",
+      "answer_points": [
+        "文化扩散分为扩展扩散和迁移扩散两大基本类型。",
+        "扩展扩散包括传染扩散（接触扩散）、等级扩散、刺激扩散三种类型。",
+        "迁移扩散指拥有某种文化事象的人或集团迁移到新地方，把文化传播到该地。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF答案将‘迁移扩散’列入‘扩展扩散’，与现行锚点（扩展扩散与迁移扩散并列）冲突；评分点按锚点校正，需复核",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 74,
+        "answer_page": 7,
+        "answer_line": 345,
+        "original_number": "三、问答题第5题"
+      },
+      "reference_ids": [
+        "HG02-05-001",
+        "HG02-05-002",
+        "HG02-05-003",
+        "HG02-05-004",
+        "HG02-05-005",
+        "HG02-05-006"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案将‘迁移扩散’列入‘扩展扩散’，与现行锚点（扩展扩散与迁移扩散并列）冲突；评分点按锚点校正，需复核",
+      "from_pool_candidate": "PR-02-20"
+    },
+    {
+      "ref_id": "PR-SA-019",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "三、问答题第6题",
+      "question": "任意写出我国 4 个综合文化圈及其风俗文化特点。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 75,
+        "answer_page": 7,
+        "answer_line": 346,
+        "original_number": "三、问答题第6题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF答案仅写‘略’，无答案要点；现有锚点未收‘综合文化圈’，待新核心锚点映射。"
+    },
+    {
+      "ref_id": "PR-SA-020",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "分析题",
+      "original_number": "四、分析题第1题",
+      "question": "以我国三个地区的民居建筑为例，说明环境影响人们的生活方式。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 77,
+        "answer_page": 7,
+        "answer_line": 348,
+        "original_number": "四、分析题第1题"
+      },
+      "reference_ids": [
+        "HC08-007",
+        "HG08-03-004"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF答案仅写‘略’，无答案要点"
+    },
+    {
+      "ref_id": "PR-SA-021",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "分析题",
+      "original_number": "四、分析题第2题",
+      "question": "举例说明形式文化区与功能文化区有什么区别。",
+      "answer_points": [
+        "形式文化区：核心区位于中部或接近几何中心，是该文化特征表现较典型的地方。",
+        "外围区：在核心区周围，文化典型性随距离增加而逐渐减弱。",
+        "边缘区：文化上的过渡带，开始出现另一种文化特征，形成两种文化相混现象。",
+        "功能文化区：中心位置明确，是对该区内某种功能起协调和指导作用的所在地。",
+        "功能文化区内部因某种功能活动而相互联系（功能联系）。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF答案未举例；题干要求‘举例说明’，已标待补；‘形成两种化相混’已校为‘两种文化相混’",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 78,
+        "answer_page": 7,
+        "answer_line": 350,
+        "original_number": "四、分析题第2题"
+      },
+      "reference_ids": [
+        "HG02-06-001",
+        "HG02-06-002",
+        "HG02-06-003",
+        "HG02-06-005",
+        "HG02-06-006"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案未举例；题干要求‘举例说明’，已标待补；‘形成两种化相混’已校为‘两种文化相混’",
+      "from_pool_candidate": "PR-02-21"
+    },
+    {
+      "ref_id": "PR-SA-022",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "分析题",
+      "original_number": "四、分析题第3题",
+      "question": "什么是环境感知？举例说明环境感知在人类活动中的具体表现。",
+      "answer_points": [
+        "环境感知是生活在一定环境中的人，受环境及文化影响，在头脑中形成的对环境的印象。",
+        "环境感知是文化地理学从心理学角度分析文化与地理环境关系。",
+        "环境感知为该环境中共同文化集团内所有成员共有。",
+        "人们形成环境感知后，对现实环境的认识与理解会受已有感知影响，难以十分准确地理解现实环境；其反应和决策以不全面的理解为依据。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF答案未举例；‘分析分析’重复字已校",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 79,
+        "answer_page": 7,
+        "answer_line": 360,
+        "original_number": "四、分析题第3题"
+      },
+      "reference_ids": [
+        "HG02-07-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案未举例；‘分析分析’重复字已校",
+      "from_pool_candidate": "PR-02-22"
+    },
+    {
+      "ref_id": "PR-SA-023",
+      "source_chapter": 2,
+      "source_chapter_title": "第二章 文化",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "分析题",
+      "original_number": "四、分析题第4题",
+      "question": "举例说明文化的迁移扩散与扩展扩散有何不同。",
+      "answer_points": [
+        "扩展扩散：文化现象出现后，通过居民从源地向四周不断传递，所占据空间越来越大；空间上连续，新分布区由旧分布区扩大形成，旧分布区较小且位于新分布区内。",
+        "迁移扩散：某种文化现象与拥有它的人或集团紧密联系，随人口迁移把文化传播到新地方；速度快，易于保持原有文化特点，与原文化区在空间上不连续。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF答案两段首句均脱主语：首段应为‘扩展扩散’，次段应为‘迁移扩散’，已按文意补；未举例",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 80,
+        "answer_page": 7,
+        "answer_line": 368,
+        "original_number": "四、分析题第4题"
+      },
+      "reference_ids": [
+        "HG02-05-002",
+        "HG02-05-006"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案两段首句均脱主语：首段应为‘扩展扩散’，次段应为‘迁移扩散’，已按文意补；未举例",
+      "from_pool_candidate": "PR-02-23"
+    },
+    {
+      "ref_id": "PR-SA-024",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第1题",
+      "question": "影响人口空间分布的因素是什么？",
+      "answer_points": [
+        "自然因素：气候、地形、土壤、水体、矿产资源等。",
+        "社会经济因素：生产方式和生产力水平、经济发展水平、经济活动方式、交通运输条件。",
+        "历史和政治因素：历史因素、政治因素。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF自然因素列‘五大资源’，锚点气候／地形／土壤／水体／矿产等可对应；社会经济与历史政治因素在锚点中分散",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 91,
+        "answer_page": 7,
+        "answer_line": 388,
+        "original_number": "三、问答题第1题"
+      },
+      "reference_ids": [
+        "HG04-08-002",
+        "HG04-08-003",
+        "HG04-08-004",
+        "HG04-08-005"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF自然因素列‘五大资源’，锚点气候／地形／土壤／水体／矿产等可对应；社会经济与历史政治因素在锚点中分散",
+      "from_pool_candidate": "PR-03-11"
+    },
+    {
+      "ref_id": "PR-SA-025",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第2题",
+      "question": "世界人口分布特征及一般规律是什么？",
+      "answer_points": [
+        "分布特征：极不平衡。",
+        "四大人口密集区（人类大陆）：东亚和东南亚、南亚、欧洲、北美洲东部。",
+        "四类人口稀疏区：高纬、高海拔、湿热、干旱。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF‘东亚和东南亚、亚、欧洲、北美洲东部’中‘亚’应为‘南亚’（锚点HG04-09-004），已补",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 92,
+        "answer_page": 8,
+        "answer_line": 392,
+        "original_number": "三、问答题第2题"
+      },
+      "reference_ids": [
+        "HG04-09-003",
+        "HG04-09-004"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF‘东亚和东南亚、亚、欧洲、北美洲东部’中‘亚’应为‘南亚’（锚点HG04-09-004），已补",
+      "from_pool_candidate": "PR-03-12"
+    },
+    {
+      "ref_id": "PR-SA-026",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第3题",
+      "question": "中国人口分布有什么特点？",
+      "answer_points": [
+        "东西差异：以胡焕庸线（瑷珲—腾冲线）为界，存在沿海与内地差异。",
+        "垂直差异：低地指向。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "‘胡焕庸线’现有锚点未收；HG04-09-005可支撑中国人口分布不平衡及向东部沿海集中",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 93,
+        "answer_page": 8,
+        "answer_line": 396,
+        "original_number": "三、问答题第3题"
+      },
+      "reference_ids": [
+        "HG04-09-005"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；‘胡焕庸线’现有锚点未收；HG04-09-005可支撑中国人口分布不平衡及向东部沿海集中",
+      "from_pool_candidate": "PR-03-13"
+    },
+    {
+      "ref_id": "PR-SA-027",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第4题",
+      "question": "人口的空间移动有什么社会经济意义？",
+      "answer_points": [
+        "发达地区人口增长的主要方式。",
+        "发展中地区的城市化。",
+        "发达地区的逆城市化。",
+        "促进发展中地区人口空间分布与资源、经济空间分布的协调。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 94,
+        "answer_page": 8,
+        "answer_line": 399,
+        "original_number": "三、问答题第4题"
+      },
+      "reference_ids": [
+        "HC04-013",
+        "HC04-014"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-03-14"
+    },
+    {
+      "ref_id": "PR-SA-028",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第5题",
+      "question": "现代国际人口迁移有什么特点？",
+      "answer_points": [
+        "永久性国际移民规模下降，非永久性劳务输出成为主流。",
+        "国际难民增加：政治难民、生态难民。",
+        "发展中地区智力（人才）外流不断扩大。",
+        "人口迁移空间发生转移：主要迁入区为北美洲、大洋洲，主要迁出区为欧洲、拉丁美洲、亚洲。",
+        "主流是落后地区向发达地区迁移。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 95,
+        "answer_page": 8,
+        "answer_line": 402,
+        "original_number": "三、问答题第5题"
+      },
+      "reference_ids": [
+        "HC04-009",
+        "HC04-012"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-03-15"
+    },
+    {
+      "ref_id": "PR-SA-029",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第6题",
+      "question": "现代国内人口迁移的主要特点是什么？",
+      "answer_points": [
+        "规模不断扩大。",
+        "组织性移民增加。",
+        "城乡间迁移是主流：发达地区为逆城市化，发展中地区为城市化。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 96,
+        "answer_page": 8,
+        "answer_line": 409,
+        "original_number": "三、问答题第6题"
+      },
+      "reference_ids": [
+        "HC04-013",
+        "HC04-014"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-03-16"
+    },
+    {
+      "ref_id": "PR-SA-030",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第7题",
+      "question": "人口迁移的主要机制是什么？",
+      "answer_points": [
+        "环境变化产生的刺激性因素（生态环境的变化、环境移民）。",
+        "经济因素。",
+        "政治因素。",
+        "社会文化因素。",
+        "个人动机变化产生的因素。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF表述较散（‘环境变化产生的刺激性因素……个人动机变化’）；锚点HG04-09-009列自然／经济／社会因素，可作参照",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 97,
+        "answer_page": 8,
+        "answer_line": 412,
+        "original_number": "三、问答题第7题"
+      },
+      "reference_ids": [
+        "HG04-09-009",
+        "HG04-09-008"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF表述较散（‘环境变化产生的刺激性因素……个人动机变化’）；锚点HG04-09-009列自然／经济／社会因素，可作参照",
+      "from_pool_candidate": "PR-03-17"
+    },
+    {
+      "ref_id": "PR-SA-031",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "分析题",
+      "original_number": "四、分析题第1题",
+      "question": "从中国自然环境特征分析出发，谈谈其对人口空间分布的影响。",
+      "answer_points": [
+        "中国三大地形单元，典型季风气候。",
+        "东南部、沿海地区及平原地区土地资源、水热资源丰富，人口稠密。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF答案较简略，未展开各自然环境要素",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 99,
+        "answer_page": 8,
+        "answer_line": 415,
+        "original_number": "四、分析题第1题"
+      },
+      "reference_ids": [
+        "HG04-08-003",
+        "HG04-09-004"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案较简略，未展开各自然环境要素",
+      "from_pool_candidate": "PR-03-18"
+    },
+    {
+      "ref_id": "PR-SA-032",
+      "source_chapter": 3,
+      "source_chapter_title": "第三章 人口分布",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "分析题",
+      "original_number": "四、分析题第2题",
+      "question": "以周围一定区域范围为基础，设计一份调查问卷，并通过实际调查，分析该区域人口空间流动的原因。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 2,
+        "line": 100,
+        "answer_page": 8,
+        "answer_line": 417,
+        "original_number": "四、分析题第2题"
+      },
+      "reference_ids": [
+        "HG03-03-006",
+        "HG04-09-009"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF答案仅写‘略’；锚点HG03-03-006问卷步骤、HG04-09-009人口迁移影响因素可作设计参考，但无标准答案。"
+    },
+    {
+      "ref_id": "PR-SA-033",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第1题",
+      "question": "人口增长有何地区差异？其所造成的后果是什么？",
+      "answer_points": [
+        "地区差异：发展中国家人口高速增长，发达国家人口增长缓慢。",
+        "后果：南北经济差距扩大、南北冲突尖锐。",
+        "后果：发展中国家人口过剩，发达国家劳动力不足。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 113,
+        "answer_page": 8,
+        "answer_line": 430,
+        "original_number": "三、问答题第1题"
+      },
+      "reference_ids": [
+        "HC04-004",
+        "HC04-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-04-11"
+    },
+    {
+      "ref_id": "PR-SA-034",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第2题",
+      "question": "试分析中国的人口增长转变模式有什么特点？为什么？",
+      "answer_points": [
+        "中国人口转变历程包括：加速增长阶段（AG）、负增长阶段（NG）、高速增长阶段（HG）、减速增长阶段（DG）、波动增长阶段（FG）、持续增长阶段（SG）。",
+        "原因：经济发展、人口控制、社会经济变革对人口政策的冲击。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF六阶段（AG/NG/HG/DG/FG/SG）与锚点布莱克五阶段、中国模式三阶段口径不一致；答案未解释各阶段，需复核",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 114,
+        "answer_page": 8,
+        "answer_line": 434,
+        "original_number": "三、问答题第2题"
+      },
+      "reference_ids": [
+        "HG04-02-014",
+        "HG04-02-015",
+        "HG04-02-016",
+        "HG04-02-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF六阶段（AG/NG/HG/DG/FG/SG）与锚点布莱克五阶段、中国模式三阶段口径不一致；答案未解释各阶段，需复核",
+      "from_pool_candidate": "PR-04-12"
+    },
+    {
+      "ref_id": "PR-SA-035",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第3题",
+      "question": "试分析工业革命以来，世界人口迅速增长的具体表现及其引发的问题。",
+      "answer_points": [
+        "表现：世界人口大幅度增长；人口增长的地区差异日趋显著。",
+        "问题：人口问题、资源问题、环境问题。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 115,
+        "answer_page": 8,
+        "answer_line": 443,
+        "original_number": "三、问答题第3题"
+      },
+      "reference_ids": [
+        "HC04-004",
+        "HC02-024"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-04-13"
+    },
+    {
+      "ref_id": "PR-SA-036",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第4题",
+      "question": "原始社会时期的人口发展有什么特征？",
+      "answer_points": [
+        "人口迁移特征：渔猎采集经济活动、人口繁衍带来人口迁移。",
+        "人口分布特征：覆盖全球大部分地区，疏散分布与相对集中，人口密度极低。",
+        "人口发展特征：高出生率与高死亡率。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 116,
+        "answer_page": 8,
+        "answer_line": 446,
+        "original_number": "三、问答题第4题"
+      },
+      "reference_ids": [
+        "HC04-002"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-04-14"
+    },
+    {
+      "ref_id": "PR-SA-037",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第5题",
+      "question": "农业社会时期的人口发展有什么特征？",
+      "answer_points": [
+        "高出生、高死亡。",
+        "长期缓慢增长。",
+        "波动性增长：受自然灾害、疾病、战争等影响。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 117,
+        "answer_page": 9,
+        "answer_line": 450,
+        "original_number": "三、问答题第5题"
+      },
+      "reference_ids": [
+        "HC04-002"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-04-15"
+    },
+    {
+      "ref_id": "PR-SA-038",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "问答题",
+      "original_number": "三、问答题第6题",
+      "question": "兰迪的人口转变模式的基本特点是什么？",
+      "answer_points": [
+        "原始阶段：极高出生、极高死亡、极低增长。",
+        "中间过渡阶段：高出生、高死亡、低增长。",
+        "现代阶段：低出生、低死亡、低增长。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF译名‘兰迪’对应锚点‘兰德里’；PDF第三阶段表述较锚点简略；‘过度’应为‘过渡’",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 118,
+        "answer_page": 9,
+        "answer_line": 452,
+        "original_number": "三、问答题第6题"
+      },
+      "reference_ids": [
+        "HG04-02-002"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF译名‘兰迪’对应锚点‘兰德里’；PDF第三阶段表述较锚点简略；‘过度’应为‘过渡’",
+      "from_pool_candidate": "PR-04-16"
+    },
+    {
+      "ref_id": "PR-SA-039",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "分析题",
+      "original_number": "四、分析题第1题",
+      "question": "以具体的区域为例，分析影响人口增长的主要因素是什么？",
+      "answer_points": [
+        "影响人口增长的主要因素包括自然资源与环境：土地资源、淡水资源、森林资源、矿产资源。",
+        "人口的自然构成、社会构成、性别构成、年龄构成、文化构成。",
+        "人口政策：鼓励人口增长的政策、抑制人口增长的政策。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "答案不完整：未具体举例，多个构成条目为空；保留但需复核／补写",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 120,
+        "answer_page": 9,
+        "answer_line": 457,
+        "original_number": "四、分析题第1题"
+      },
+      "reference_ids": [
+        "HC04-005",
+        "HC04-016",
+        "HC04-012"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；答案不完整：未具体举例，多个构成条目为空；保留但需复核／补写",
+      "from_pool_candidate": "PR-04-17"
+    },
+    {
+      "ref_id": "PR-SA-040",
+      "source_chapter": 4,
+      "source_chapter_title": "第四章 人口增长",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "分析题",
+      "original_number": "四、分析题第2题",
+      "question": "从中国的国情出发，探讨适度人口对中国社会经济的发展的意义。",
+      "answer_points": [
+        "意义：为区域社会经济发展战略的制定提供依据。",
+        "意义：为国家人口战略的制定提供依据。",
+        "意义：影响人口转变。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF答案较简略，仅列三项意义，未展开论证；现有锚点仅可支撑适度人口概念",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 121,
+        "answer_page": 9,
+        "answer_line": 466,
+        "original_number": "四、分析题第2题"
+      },
+      "reference_ids": [
+        "HG04-03-009"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF答案较简略，仅列三项意义，未展开论证；现有锚点仅可支撑适度人口概念",
+      "from_pool_candidate": "PR-04-18"
+    },
+    {
+      "ref_id": "PR-SA-041",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "三、问答题第1题",
+      "question": "如何理解资源问题？",
+      "answer_points": [
+        "短期资源问题：资源贸易上的冲突引起的暂时性资源短缺。",
+        "长期资源问题：可再生资源再生速度和能力下降；不可再生资源枯竭。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 149,
+        "answer_page": 9,
+        "answer_line": 482,
+        "original_number": "三、问答题第1题"
+      },
+      "reference_ids": [
+        "HC06-008"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-05-16"
+    },
+    {
+      "ref_id": "PR-SA-042",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "三、问答题第2题",
+      "question": "环境问题的地区差异及形成原因是什么？",
+      "answer_points": [
+        "发展中国家：生态环境质量下降，贫困、不合理利用自然资源。",
+        "发达国家：环境污染，自然资源过度需求，大量消耗资源。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "PDF只列地区表现，未系统解释形成原因，题干‘形成原因’部分答案不完整",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 150,
+        "answer_page": 9,
+        "answer_line": 485,
+        "original_number": "三、问答题第2题"
+      },
+      "reference_ids": [
+        "HC02-024"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF只列地区表现，未系统解释形成原因，题干‘形成原因’部分答案不完整",
+      "from_pool_candidate": "PR-05-17"
+    },
+    {
+      "ref_id": "PR-SA-043",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "三、问答题第3题",
+      "question": "从不同角度分析自然资源的类型。",
+      "answer_points": [
+        "按要素构成：土地、森林、海洋、水、气候、矿藏等。",
+        "按经济利用：可重复利用（耗竭性、非耗竭性）、不可重复利用。",
+        "按持续性：可再生、不可再生。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF‘从经济利用，包括可重复利用（耗竭性、非耗竭性）不可重复利用’缺连接词，已按原意分点",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 151,
+        "answer_page": 9,
+        "answer_line": 488,
+        "original_number": "三、问答题第3题"
+      },
+      "reference_ids": [
+        "HC06-008"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF‘从经济利用，包括可重复利用（耗竭性、非耗竭性）不可重复利用’缺连接词，已按原意分点",
+      "from_pool_candidate": "PR-05-18"
+    },
+    {
+      "ref_id": "PR-SA-044",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "三、问答题第4题",
+      "question": "我国的人口问题主要表现在什么方面？",
+      "answer_points": [
+        "人口数量方面：人口基数庞大；劳动力就业压力持久；农村剩余劳动力规模增长；流动性民工潮的冲击。",
+        "人口质量方面：教育投入不足、人口文化科技素质低；人口老龄化发展迅速；人口出生性别比失衡；城市迅速发展。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF把‘人口老龄化、出生性别比失衡、城市迅速发展’列入‘人口质量方面’，口径较特殊，按PDF原文保留，建议复核",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 152,
+        "answer_page": 9,
+        "answer_line": 492,
+        "original_number": "三、问答题第4题"
+      },
+      "reference_ids": [
+        "HC12-004",
+        "HC12-005",
+        "HC12-006"
+      ],
+      "unmapped": false,
+      "difficulty": "basic",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF把‘人口老龄化、出生性别比失衡、城市迅速发展’列入‘人口质量方面’，口径较特殊，按PDF原文保留，建议复核",
+      "from_pool_candidate": "PR-05-19"
+    },
+    {
+      "ref_id": "PR-SA-045",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "三、问答题第5题",
+      "question": "人类对环境问题的共识主要有哪些？",
+      "answer_points": [
+        "充分重视资源问题，并采取相应措施。",
+        "合理利用技术进步的成果，提高资源综合开发和利用能力。",
+        "寻求合理保护和有效利用资源的方法和措施。",
+        "寻求公正解决资源实际调配和交换问题的共同原则和途径。"
+      ],
+      "answer_status": "mismatched",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 153,
+        "answer_page": 9,
+        "answer_line": 497,
+        "original_number": "三、问答题第5题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF答案实际作答‘人类对资源问题的共识’，与题干‘环境问题’不符，疑为题干或答案错位；原样保留，不建议直接用于自动评分。"
+    },
+    {
+      "ref_id": "PR-SA-046",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "三、问答题第6题",
+      "question": "资源危机论和资源无限论各自观点如何？两者有何共识？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 154,
+        "original_number": "三、问答题第6题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF仅有题干，无答案要点；待ch12新核心锚点映射。"
+    },
+    {
+      "ref_id": "PR-SA-047",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "分析题",
+      "original_number": "四、分析题第1题",
+      "question": "试以你所熟悉的某一区域为例，针对区域的自然、经济、人文特点分析其人口、环境、资源与发展的关系。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 156,
+        "original_number": "四、分析题第1题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF无答案要点；待ch12新核心锚点映射。"
+    },
+    {
+      "ref_id": "PR-SA-048",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "分析题",
+      "original_number": "四、分析题第2题",
+      "question": "可持续发展的基本原则是什么？分析比较区域可持续发展的基本类型。",
+      "answer_points": [
+        "基本原则：发展的原则、平等的原则、均衡的原则、多样性原则。",
+        "区域可持续发展类型及目标—模式：贫困型—脱贫—只污染不治理、大污染小治理；温饱型—巩固脱贫、谋求发展—边污染边治理；小康型—中等持续发展—小污染大治理；高度型—高级持续发展—不污染只治理、能优化。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF表格文字‘大污染小治理’等按原文录入，疑有简写／笔误，建议复核",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 158,
+        "answer_page": 10,
+        "answer_line": 506,
+        "original_number": "四、分析题第2题"
+      },
+      "reference_ids": [
+        "HC02-024",
+        "HG02-07-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF表格文字‘大污染小治理’等按原文录入，疑有简写／笔误，建议复核",
+      "from_pool_candidate": "PR-05-20"
+    },
+    {
+      "ref_id": "PR-SA-049",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "分析题",
+      "original_number": "四、分析题第3题",
+      "question": "什么是持续发展？持续发展的现实背景是什么？在持续发展研究中，如何发挥地理学的优势？",
+      "answer_points": [
+        "持续发展：既满足当代人又不损害后代人利益的发展；既满足局部人口利益又不损害全球利益的发展。",
+        "现实背景：全球性问题日益突出；人类生存空间的多维有限性；人类社会发展的重要转型期。",
+        "地理学优势：可持续发展理论；区域可持续发展研究；可持续发展教育。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "PDF两处‘人力’应为‘人类’，已按文意校读",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 159,
+        "answer_page": 10,
+        "answer_line": 514,
+        "original_number": "四、分析题第3题"
+      },
+      "reference_ids": [
+        "HC02-024",
+        "HG02-07-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；PDF两处‘人力’应为‘人类’，已按文意校读",
+      "from_pool_candidate": "PR-05-21"
+    },
+    {
+      "ref_id": "PR-SA-050",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "分析题",
+      "original_number": "四、分析题第4题",
+      "question": "导致资源问题产生的原因是什么？我国的资源问题主要表现在哪些方面？",
+      "answer_points": [
+        "原因：资源供需不平衡，包括人口过度增长、经济高速发展、环境破坏与生态污染、资源有限性；以及资源的不合理利用。",
+        "我国资源问题：人均资源占有量低；后备资源不足；原材料进口量不断增加；资源需求量不断上升。"
+      ],
+      "answer_status": "provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 161,
+        "answer_page": 10,
+        "answer_line": 518,
+        "original_number": "四、分析题第4题"
+      },
+      "reference_ids": [
+        "HC06-008",
+        "HC02-024"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF。",
+      "from_pool_candidate": "PR-05-22"
+    },
+    {
+      "ref_id": "PR-SA-051",
+      "source_chapter": 5,
+      "source_chapter_title": "第五章 人口、资源与环境",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "分析题",
+      "original_number": "四、分析题第5题",
+      "question": "综合福建自然、人文、经济的发展特点，试述21世纪福建可持续发展战略的原则和措施。",
+      "answer_points": [
+        "福建问题：耕地减少、粮食保障困难；水土资源不合理利用；矿产资源缺乏；环境污染、生态破坏；海洋资源不合理利用。",
+        "措施和原则：保护耕地；增加科技投入、提高资源利用率；对外开放、参与国际经济循环；增加教育投入、提高人口素质；合理利用科技成果、建立节约型清洁生产体系；完善政府调节机制；综合调查、评估海洋资源、有效利用。"
+      ],
+      "answer_status": "partial",
+      "answer_notes": "待ch12新核心锚点映射；PDF‘志破坏’应为‘生态破坏’；措施编号重复（两个4，缺5），按内容整理；题干要‘原则’，答案未明确单列原则",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 162,
+        "answer_page": 10,
+        "answer_line": 523,
+        "original_number": "四、分析题第5题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "答案要点取自PDF；待ch12新核心锚点映射；PDF‘志破坏’应为‘生态破坏’；措施编号重复（两个4，缺5），按内容整理；题干要‘原则’，答案未明确单列原则",
+      "from_pool_candidate": "PR-05-23"
+    },
+    {
+      "ref_id": "PR-SA-052",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_type": "考研·填空题",
+      "original_number": "考研提高部分·一、填空题第1.1题",
+      "question": "地理学的特性主要是（ ）、（ ）；",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 166,
+        "original_number": "考研提高部分·一、填空题第1.1题"
+      },
+      "reference_ids": [
+        "HG01-04-001",
+        "HG01-04-004",
+        "HG01-04-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 现有锚点只覆盖人文地理学的区域性、综合性等特性，不能确定原题所问‘地理学的特性’标准答案。"
+    },
+    {
+      "ref_id": "PR-SA-053",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·填空题",
+      "original_number": "考研提高部分·一、填空题第1.2题",
+      "question": "文化由（ ）、（ ）、（ ）三个层次组成。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 167,
+        "original_number": "考研提高部分·一、填空题第1.2题"
+      },
+      "reference_ids": [
+        "HG02-03-001",
+        "HG02-03-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 现有锚点有文化结构的两种分法，可作复习参考。"
+    },
+    {
+      "ref_id": "PR-SA-054",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "考研·填空题",
+      "original_number": "考研提高部分·一、填空题第1.3题",
+      "question": "第一产业指（ ）；第二产业指（ ）；第三产业指（ ）。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 3,
+        "line": 168,
+        "original_number": "考研提高部分·一、填空题第1.3题"
+      },
+      "reference_ids": [
+        "HG04-07-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点HG04-07-002有三次产业划分的简要说明（第一产业取自自然界，第二产业对初级产品再加工，第三产业提供各种服务）。"
+    },
+    {
+      "ref_id": "PR-SA-055",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 6,
+      "chapter_title": "工业的出现与工业区位",
+      "question_type": "考研·填空题",
+      "original_number": "考研提高部分·一、填空题第1.4题",
+      "question": "高新技术产业主要指（ ）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 170,
+        "original_number": "考研提高部分·一、填空题第1.4题"
+      },
+      "reference_ids": [
+        "HG06-03-004"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点HG06-03-004提及高技术产业兴起，但未给‘高新技术产业’的定义。"
+    },
+    {
+      "ref_id": "PR-SA-056",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 10,
+      "chapter_title": "宗教地理与宗教景观",
+      "question_type": "考研·填空题",
+      "original_number": "考研提高部分·一、填空题第1.5题",
+      "question": "原始宗教主要指（ ），民族宗教主要有（ ），世界三大宗教是（ ）。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 171,
+        "original_number": "考研提高部分·一、填空题第1.5题"
+      },
+      "reference_ids": [
+        "HC10-003",
+        "HC10-010",
+        "HC10-011",
+        "HC10-012"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-057",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·术语解释",
+      "original_number": "考研提高部分·二、解释下列术语第2.1题",
+      "question": "文化",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 173,
+        "original_number": "考研提高部分·二、解释下列术语第2.1题"
+      },
+      "reference_ids": [
+        "HG02-02-001",
+        "HG02-02-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有文化的广义／狭义及泰勒定义，可作复习参考。"
+    },
+    {
+      "ref_id": "PR-SA-058",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·术语解释",
+      "original_number": "考研提高部分·二、解释下列术语第2.2题",
+      "question": "拉采尔",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 173,
+        "original_number": "考研提高部分·二、解释下列术语第2.2题"
+      },
+      "reference_ids": [
+        "HG02-07-001",
+        "HG11-01-004",
+        "HG11-03-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有拉采尔与环境决定论、政治地理学、国家有机体学说等相关条目。"
+    },
+    {
+      "ref_id": "PR-SA-059",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "考研·术语解释",
+      "original_number": "考研提高部分·二、解释下列术语第2.3题",
+      "question": "人口容量（人口承载力）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 173,
+        "original_number": "考研提高部分·二、解释下列术语第2.3题"
+      },
+      "reference_ids": [
+        "HG04-03-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点HG04-03-001有人口容量定义。"
+    },
+    {
+      "ref_id": "PR-SA-060",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "考研·术语解释",
+      "original_number": "考研提高部分·二、解释下列术语第2.4题",
+      "question": "综合国力",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 173,
+        "original_number": "考研提高部分·二、解释下列术语第2.4题"
+      },
+      "reference_ids": [
+        "HC11-006"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-061",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "考研·术语解释",
+      "original_number": "考研提高部分·二、解释下列术语第2.5题",
+      "question": "领土",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 173,
+        "original_number": "考研提高部分·二、解释下列术语第2.5题"
+      },
+      "reference_ids": [
+        "HG11-02-006",
+        "HG11-03-001",
+        "HG11-03-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有领域／领土及相关国家领域构成。"
+    },
+    {
+      "ref_id": "PR-SA-062",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.1题",
+      "question": "形式文化区、功能文化区、与乡土文化区",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 175,
+        "original_number": "考研提高部分·三、辨析下列术语第3.1题"
+      },
+      "reference_ids": [
+        "HG02-06-001",
+        "HG02-06-002",
+        "HG02-06-003",
+        "HG02-06-004",
+        "HG02-06-005",
+        "HG02-06-006"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有文化区三种类型及区别。"
+    },
+    {
+      "ref_id": "PR-SA-063",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.2题",
+      "question": "地理环境决定论、文化决定论，可能论",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 176,
+        "original_number": "考研提高部分·三、辨析下列术语第3.2题"
+      },
+      "reference_ids": [
+        "HG02-07-001",
+        "HG02-07-006",
+        "HG02-07-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有环境决定论、文化决定论、或然论（可能论）。"
+    },
+    {
+      "ref_id": "PR-SA-064",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 5,
+      "chapter_title": "农业起源、发展和分布",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.3题",
+      "question": "原始农业、传统农业、现代农业（石油农业、生态农业）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 177,
+        "original_number": "考研提高部分·三、辨析下列术语第3.3题"
+      },
+      "reference_ids": [
+        "HG05-04-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点HG05-04-003仅列原始农业／传统农业／现代农业三阶段，未展开石油农业、生态农业。"
+    },
+    {
+      "ref_id": "PR-SA-065",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.4题",
+      "question": "种族、民族、国民",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 178,
+        "original_number": "考研提高部分·三、辨析下列术语第3.4题"
+      },
+      "reference_ids": [
+        "HG04-05-011",
+        "HG04-05-012",
+        "HG11-03-004",
+        "HG11-03-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有种族／民族区分及民族国家、公民权利条目；‘国民’无单列定义。"
+    },
+    {
+      "ref_id": "PR-SA-066",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.5题",
+      "question": "旅游的客源地与目的地",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 178,
+        "original_number": "考研提高部分·三、辨析下列术语第3.5题"
+      },
+      "reference_ids": [
+        "HC01-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-067",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.6题",
+      "question": "文化景观与文化区",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 178,
+        "original_number": "考研提高部分·三、辨析下列术语第3.6题"
+      },
+      "reference_ids": [
+        "HG02-01-002",
+        "HG02-01-004",
+        "HG02-06-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有文化景观、文化区定义与分类。"
+    },
+    {
+      "ref_id": "PR-SA-068",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.7题",
+      "question": "城市化与逆城市化",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 179,
+        "original_number": "考研提高部分·三、辨析下列术语第3.7题"
+      },
+      "reference_ids": [
+        "HG07-04-001",
+        "HG07-04-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有城市发展四阶段及逆城市化（郊区城市化的变体）说明。"
+    },
+    {
+      "ref_id": "PR-SA-069",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.8题",
+      "question": "环境、资源、能源",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 179,
+        "original_number": "考研提高部分·三、辨析下列术语第3.8题"
+      },
+      "reference_ids": [
+        "HC06-008",
+        "HC02-024"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-070",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 8,
+      "chapter_title": "民间文化和流行文化",
+      "question_type": "考研·辨析",
+      "original_number": "考研提高部分·三、辨析下列术语第3.9题",
+      "question": "传统文化与流行文化",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 179,
+        "original_number": "考研提高部分·三、辨析下列术语第3.9题"
+      },
+      "reference_ids": [
+        "HG08-01-001",
+        "HG08-02-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 锚点有民间文化、流行文化定义；‘传统文化’与‘民间文化’的对应需复核。"
+    },
+    {
+      "ref_id": "PR-SA-071",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(1)题",
+      "question": "中国的地方志；传统的区域地理学——指出下列问题研究基本属于哪种研究方法，为什么？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 182,
+        "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(1)题"
+      },
+      "reference_ids": [
+        "HG03-01-002",
+        "HG03-01-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照经验主义／区域描述与归纳法条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-072",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(2)题",
+      "question": "中心地理论、区位论——指下列问题研究基本属于哪种研究方法，为什么？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 183,
+        "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(2)题"
+      },
+      "reference_ids": [
+        "HG03-01-013",
+        "HG03-01-014",
+        "HG03-01-015"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照实证主义、空间分析与区位论条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-073",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(3)题",
+      "question": "一批激进地理学家研究认为城乡地域差别是资本主义本身造成的——指下列问题研究基本属于哪种研究方法，为什么？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 184,
+        "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(3)题"
+      },
+      "reference_ids": [
+        "HG03-04-007",
+        "HG03-04-009"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照结构主义、马克思主义地理学条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-074",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(4)题",
+      "question": "行为地理研究，文化地理研究、历史地理研究——指下列问题研究基本属于哪种研究方法，为什么？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 185,
+        "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(4)题"
+      },
+      "reference_ids": [
+        "HG03-04-001",
+        "HG03-04-012"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照人文主义地理学、行为地理学条目；‘文化地理研究、历史地理研究’的归类无锚点定论。"
+    },
+    {
+      "ref_id": "PR-SA-075",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(5)题",
+      "question": "利用数理模型说明区域发展的社会经济结构——指下列问题研究基本属于哪种研究方法，为什么？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 186,
+        "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(5)题"
+      },
+      "reference_ids": [
+        "HG03-01-011",
+        "HG03-02-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照实证主义分析框架、数学方法条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-076",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(6)题",
+      "question": "通过研究人的行为偏好，探讨生产力布局特点——指下列问题研究基本属于哪种研究方法，为什么？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 187,
+        "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(6)题"
+      },
+      "reference_ids": [
+        "HG03-04-012",
+        "HG03-04-013"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照行为地理学条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-077",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(7)题",
+      "question": "通过调查研究找出某一区域与其他区域的不同——指下列问题研究基本属于哪种研究方法，为什么？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 188,
+        "original_number": "考研提高部分·四、辨析题（研究方法）第4.1(7)题"
+      },
+      "reference_ids": [
+        "HG03-01-003",
+        "HG03-03-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照经验主义归纳法与实地调查条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-078",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(1)题",
+      "question": "传染病的扩散——指出下列现象属于哪种扩散，说明原因。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 190,
+        "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(1)题"
+      },
+      "reference_ids": [
+        "HG02-05-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照传染扩散（接触扩散）条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-079",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(2)题",
+      "question": "巴黎、罗马发布新时装的流行趋势，之后在香港、东京、上海开始流行，在以后在各省会大城市开始流行；最后在中小城市乃至农村流行——指出下列现象属于哪种扩散，说明原因。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 191,
+        "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(2)题"
+      },
+      "reference_ids": [
+        "HG02-05-004"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照等级扩散条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-080",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(3)题",
+      "question": "在没有现代媒介以前，新生产技术新生产工艺的流行——指出下列现象属于哪种扩散，说明原因。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 193,
+        "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(3)题"
+      },
+      "reference_ids": [
+        "HG02-05-003",
+        "HG02-05-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照传染扩散／刺激扩散条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-081",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·辨析题",
+      "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(4)题",
+      "question": "中国饮食文化在欧美、东南亚的流行——指出下列现象属于哪种扩散，说明原因。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 194,
+        "original_number": "考研提高部分·四、辨析题（扩散类型）第4.2(4)题"
+      },
+      "reference_ids": [
+        "HG02-05-006"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照迁移扩散条目，但无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-082",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.1题",
+      "question": "利用文化整合的思想论证推广普通话的重要性。（6分）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 196,
+        "original_number": "考研提高部分·五、论述题第5.1题"
+      },
+      "reference_ids": [
+        "HG02-01-005",
+        "HG09-05-004"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照文化整合、语言与国家／文字条目；无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-083",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.2题",
+      "question": "利用人口地理理论说明我国改革开放后人口“孔雀东南飞”的现象的原因，对中西部发展的影响。谈谈你对解决西部人才匮乏的办法（12分）。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 197,
+        "original_number": "考研提高部分·五、论述题第5.2题"
+      },
+      "reference_ids": [
+        "HG04-09-007",
+        "HG04-09-008",
+        "HG04-09-009",
+        "HG04-06-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照人口迁移类型、拉文斯法则、迁移影响因素、人口结构影响条目；无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-084",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 9,
+      "chapter_title": "语言的类型、分布和景观",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.3题",
+      "question": "我国为什么南方的方言比北方的方言多。？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 199,
+        "original_number": "考研提高部分·五、论述题第5.3题"
+      },
+      "reference_ids": [
+        "HG09-02-006",
+        "HG09-02-007",
+        "HG09-02-008",
+        "HG09-05-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照七大方言、南北方言差异、地理隔离等条目；无官方答案。"
+    },
+    {
+      "ref_id": "PR-SA-085",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 10,
+      "chapter_title": "宗教地理与宗教景观",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.4题",
+      "question": "分析中东地区和欧洲巴尔干地域冲突的潜在宗教影响因素。（8分）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 200,
+        "original_number": "考研提高部分·五、论述题第5.4题"
+      },
+      "reference_ids": [
+        "HC10-014"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-086",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.5题",
+      "question": "分析上海社会经济发展的地理优势。（10分）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 201,
+        "original_number": "考研提高部分·五、论述题第5.5题"
+      },
+      "reference_ids": [
+        "HC07-022",
+        "HC07-023",
+        "HC07-010",
+        "HG07-03-003",
+        "HG07-03-004",
+        "HG07-01-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点",
+      "chapter_note": "综合题，暂拟 ch12；也可视为跨 ch7/ch11 的区域分析题，待主代理确认。"
+    },
+    {
+      "ref_id": "PR-SA-087",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 8,
+      "chapter_title": "民间文化和流行文化",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.6题",
+      "question": "试论保护文化多样性对人类文明发展的重要意义。（12分）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 202,
+        "original_number": "考研提高部分·五、论述题第5.6题"
+      },
+      "reference_ids": [
+        "HC08-005",
+        "HC02-005",
+        "HG08-03-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-088",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.7题",
+      "question": "为什么说种族、民族没有优劣之分？为什么各种族、民族之间经济发展状况、文明程度又有很大差别？（12分）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 203,
+        "original_number": "考研提高部分·五、论述题第5.7题"
+      },
+      "reference_ids": [
+        "HG04-05-011",
+        "HG04-05-012"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 可参照种族／民族定义条目；关于‘优劣’与差别的论证无锚点答案。"
+    },
+    {
+      "ref_id": "PR-SA-089",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.8题",
+      "question": "全球化将产生怎样的社会影响？反全球化的社会动因是什么？（12分）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 205,
+        "original_number": "考研提高部分·五、论述题第5.8题"
+      },
+      "reference_ids": [
+        "HC12-001",
+        "HC12-002",
+        "HC12-003",
+        "HG11-03-006",
+        "HG11-03-016",
+        "HG08-03-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-090",
+      "source_chapter": 11,
+      "source_chapter_title": "考研提高部分",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "考研·论述题",
+      "original_number": "考研提高部分·五、论述题第5.9题",
+      "question": "分析西部大开发的社会、经济与政治意义。（10分）",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 206,
+        "original_number": "考研提高部分·五、论述题第5.9题"
+      },
+      "reference_ids": [],
+      "unmapped": true,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "postgrad"
+      ],
+      "notes": "《考研提高部分》PDF只给题目，未附答案要点；仅作题目参考，未进入主池可评分题。 现有锚点无西部大开发条目，待新核心锚点映射。"
+    },
+    {
+      "ref_id": "PR-SA-091",
+      "source_chapter": 12,
+      "source_chapter_title": "语言补遗",
+      "chapter": 9,
+      "chapter_title": "语言的类型、分布和景观",
+      "question_type": "补遗·问答题",
+      "original_number": "补遗·语言题（PDF 中无章节标题）第7题",
+      "question": "我国七大方言的分布状况如何？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 207,
+        "original_number": "补遗·语言题（PDF 中无章节标题）第7题"
+      },
+      "reference_ids": [
+        "HG09-02-006",
+        "HG09-02-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 中夹在考研提高部分与第六章之间、无章节标题的两题，按内容归 ch9；PDF 未附答案要点。现有锚点有七大方言说及南北方言差异。"
+    },
+    {
+      "ref_id": "PR-SA-092",
+      "source_chapter": 12,
+      "source_chapter_title": "语言补遗",
+      "chapter": 9,
+      "chapter_title": "语言的类型、分布和景观",
+      "question_type": "补遗·问答题",
+      "original_number": "补遗·语言题（PDF 中无章节标题）第8题",
+      "question": "语言的传播主要受哪些因素的影响？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 208,
+        "original_number": "补遗·语言题（PDF 中无章节标题）第8题"
+      },
+      "reference_ids": [
+        "HG09-04-002",
+        "HG09-04-004",
+        "HG09-05-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 中夹在考研提高部分与第六章之间、无章节标题的两题，按内容归 ch9；PDF 未附答案要点。现有锚点有语言传播影响因素、语言扩散、地理隔离等条目。"
+    },
+    {
+      "ref_id": "PR-SA-093",
+      "source_chapter": 6,
+      "source_chapter_title": "第六章 宗教地理学",
+      "chapter": 10,
+      "chapter_title": "宗教地理与宗教景观",
+      "question_type": "问答题",
+      "original_number": "第六章 宗教地理学第1题",
+      "question": "宗教的本质是什么",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 210,
+        "original_number": "第六章 宗教地理学第1题"
+      },
+      "reference_ids": [
+        "HC10-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第六章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-094",
+      "source_chapter": 6,
+      "source_chapter_title": "第六章 宗教地理学",
+      "chapter": 10,
+      "chapter_title": "宗教地理与宗教景观",
+      "question_type": "问答题",
+      "original_number": "第六章 宗教地理学第2题",
+      "question": "宗教对社会经济发展有哪些影响？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 210,
+        "original_number": "第六章 宗教地理学第2题"
+      },
+      "reference_ids": [
+        "HC10-014",
+        "HC10-019"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第六章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-095",
+      "source_chapter": 6,
+      "source_chapter_title": "第六章 宗教地理学",
+      "chapter": 10,
+      "chapter_title": "宗教地理与宗教景观",
+      "question_type": "问答题",
+      "original_number": "第六章 宗教地理学第3题",
+      "question": "导致宗教传播的因素有哪些？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 210,
+        "original_number": "第六章 宗教地理学第3题"
+      },
+      "reference_ids": [
+        "HC10-013",
+        "HC10-018"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第六章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-096",
+      "source_chapter": 7,
+      "source_chapter_title": "第七章 聚落地理学",
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_type": "问答题",
+      "original_number": "第七章 聚落地理学第1题",
+      "question": "城市的概念？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 212,
+        "original_number": "第七章 聚落地理学第1题"
+      },
+      "reference_ids": [
+        "HC07-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第七章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-097",
+      "source_chapter": 7,
+      "source_chapter_title": "第七章 聚落地理学",
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_type": "问答题",
+      "original_number": "第七章 聚落地理学第2题",
+      "question": "城市体系有着怎样的等级规律？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 213,
+        "original_number": "第七章 聚落地理学第2题"
+      },
+      "reference_ids": [
+        "HG07-08-001",
+        "HG07-08-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第七章只列题目，未附答案要点；按第3版 ch7‘聚落与城市发展’现有锚点作参考映射。 锚点有中心地理论、城市体系条目，可作参考。"
+    },
+    {
+      "ref_id": "PR-SA-098",
+      "source_chapter": 7,
+      "source_chapter_title": "第七章 聚落地理学",
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_type": "问答题",
+      "original_number": "第七章 聚落地理学第3题",
+      "question": "城市的形成发展与地理环境之间有什么关系？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 214,
+        "original_number": "第七章 聚落地理学第3题"
+      },
+      "reference_ids": [
+        "HG07-03-001",
+        "HG07-03-003",
+        "HG07-03-007",
+        "HG07-03-008",
+        "HG07-03-009",
+        "HG07-03-010"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第七章只列题目，未附答案要点；按第3版 ch7‘聚落与城市发展’现有锚点作参考映射。 锚点有聚落选址的防卫、交通、地形、气候、水源、生态等考量，可作参考。"
+    },
+    {
+      "ref_id": "PR-SA-099",
+      "source_chapter": 7,
+      "source_chapter_title": "第七章 聚落地理学",
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_type": "问答题",
+      "original_number": "第七章 聚落地理学第4题",
+      "question": "我国为什么要坚持严格控制大城市的规模、合理发展中等城市、积极发展小城镇的原则？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 215,
+        "original_number": "第七章 聚落地理学第4题"
+      },
+      "reference_ids": [
+        "HG07-02-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第七章只列题目，未附答案要点；按第3版 ch7‘聚落与城市发展’现有锚点作参考映射。 仅锚点HG07-02-005‘大中小城市协调发展’部分相关；政策依据无锚点答案。"
+    },
+    {
+      "ref_id": "PR-SA-100",
+      "source_chapter": 7,
+      "source_chapter_title": "第七章 聚落地理学",
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_type": "问答题",
+      "original_number": "第七章 聚落地理学第5题",
+      "question": "简述城市内部地域的有关理论（3 个模型）。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 216,
+        "original_number": "第七章 聚落地理学第5题"
+      },
+      "reference_ids": [
+        "HG07-06-001",
+        "HG07-06-002",
+        "HG07-06-003",
+        "HG07-06-004",
+        "HG07-06-005",
+        "HG07-06-006"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第七章只列题目，未附答案要点；按第3版 ch7‘聚落与城市发展’现有锚点作参考映射。 锚点有同心圆模型、扇形模型、多核模型及其提出者和内容。"
+    },
+    {
+      "ref_id": "PR-SA-101",
+      "source_chapter": 7,
+      "source_chapter_title": "第七章 聚落地理学",
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_type": "问答题",
+      "original_number": "第七章 聚落地理学第6题",
+      "question": "简要分析村落呈集聚现象的原因。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 217,
+        "original_number": "第七章 聚落地理学第6题"
+      },
+      "reference_ids": [
+        "HC07-025"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第七章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-102",
+      "source_chapter": 8,
+      "source_chapter_title": "第八章 旅游地理学",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第八章 旅游地理学第1题",
+      "question": "旅游作为一个系统，它的基本构成要素有哪些？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 219,
+        "original_number": "第八章 旅游地理学第1题"
+      },
+      "reference_ids": [
+        "HC01-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第八章只列题目，未附答案要点。第3版无独立旅游地理章，暂拟归 ch12（21世纪议题），待主代理确认",
+      "chapter_note": "旧版第八章旅游地理学；第3版无独立旅游章，暂拟归 ch12，待确认。"
+    },
+    {
+      "ref_id": "PR-SA-103",
+      "source_chapter": 8,
+      "source_chapter_title": "第八章 旅游地理学",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第八章 旅游地理学第2题",
+      "question": "什么是旅游决策，影响旅游决策的主要因素有哪些？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 220,
+        "original_number": "第八章 旅游地理学第2题"
+      },
+      "reference_ids": [
+        "HC01-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第八章只列题目，未附答案要点。第3版无独立旅游地理章，暂拟归 ch12（21世纪议题），待主代理确认",
+      "chapter_note": "旧版第八章旅游地理学；暂拟归 ch12，待确认。"
+    },
+    {
+      "ref_id": "PR-SA-104",
+      "source_chapter": 8,
+      "source_chapter_title": "第八章 旅游地理学",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第八章 旅游地理学第3题",
+      "question": "什么是旅游资源？旅游资源形成必须具备什么条件？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 221,
+        "original_number": "第八章 旅游地理学第3题"
+      },
+      "reference_ids": [
+        "HC01-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第八章只列题目，未附答案要点。第3版无独立旅游地理章，暂拟归 ch12（21世纪议题），待主代理确认",
+      "chapter_note": "旧版第八章旅游地理学；暂拟归 ch12，待确认。"
+    },
+    {
+      "ref_id": "PR-SA-105",
+      "source_chapter": 8,
+      "source_chapter_title": "第八章 旅游地理学",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第八章 旅游地理学第4题",
+      "question": "到2003年止，我国已有4A以上景区愈千家。请你列举10个以上你所在省4A景区的名称，并把它们按旅游地的开发类型进行分类。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 4,
+        "line": 222,
+        "original_number": "第八章 旅游地理学第4题"
+      },
+      "reference_ids": [
+        "HC01-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第八章只列题目，未附答案要点。第3版无独立旅游地理章，暂拟归 ch12（21世纪议题），待主代理确认",
+      "chapter_note": "旧版第八章旅游地理学；暂拟归 ch12，待确认；数据过时。"
+    },
+    {
+      "ref_id": "PR-SA-106",
+      "source_chapter": 8,
+      "source_chapter_title": "第八章 旅游地理学",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第八章 旅游地理学第5题",
+      "question": "结合你所在地的一个旅游景点的开发，谈谈该旅游景点开发对本区域的影响。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 224,
+        "original_number": "第八章 旅游地理学第5题"
+      },
+      "reference_ids": [
+        "HC01-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第八章只列题目，未附答案要点。第3版无独立旅游地理章，暂拟归 ch12（21世纪议题），待主代理确认",
+      "chapter_note": "旧版第八章旅游地理学；暂拟归 ch12，待确认。"
+    },
+    {
+      "ref_id": "PR-SA-107",
+      "source_chapter": 8,
+      "source_chapter_title": "第八章 旅游地理学",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第八章 旅游地理学第6题",
+      "question": "什么是旅游“示范效应”？你对旅游“示范效应”有什么看法。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 225,
+        "original_number": "第八章 旅游地理学第6题"
+      },
+      "reference_ids": [
+        "HC01-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第八章只列题目，未附答案要点。第3版无独立旅游地理章，暂拟归 ch12（21世纪议题），待主代理确认",
+      "chapter_note": "旧版第八章旅游地理学；暂拟归 ch12，待确认。"
+    },
+    {
+      "ref_id": "PR-SA-108",
+      "source_chapter": 9,
+      "source_chapter_title": "第九章 政治地理学",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第九章 政治地理学第1题",
+      "question": "政治地理要素有哪些组成？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 227,
+        "original_number": "第九章 政治地理学第1题"
+      },
+      "reference_ids": [
+        "HG11-01-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第九章只列题目，未附答案要点；按第3版 ch11‘尺度、领域、边界和地缘’现有锚点作参考映射；旧版政治地理学口径可能与新教材不同。 锚点有政治地理学研究对象，但未列‘要素组成’，部分映射。"
+    },
+    {
+      "ref_id": "PR-SA-109",
+      "source_chapter": 9,
+      "source_chapter_title": "第九章 政治地理学",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第九章 政治地理学第2题",
+      "question": "如何理解政治地理过程？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 227,
+        "original_number": "第九章 政治地理学第2题"
+      },
+      "reference_ids": [
+        "HG11-01-001",
+        "HG11-02-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第九章只列题目，未附答案要点；按第3版 ch11‘尺度、领域、边界和地缘’现有锚点作参考映射；旧版政治地理学口径可能与新教材不同。 锚点有政治地理学研究对象、领域化／再领域化／去领域化，部分对应。"
+    },
+    {
+      "ref_id": "PR-SA-110",
+      "source_chapter": 9,
+      "source_chapter_title": "第九章 政治地理学",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第九章 政治地理学第3题",
+      "question": "国家政治地理哪些特征，如何体现？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 228,
+        "original_number": "第九章 政治地理学第3题"
+      },
+      "reference_ids": [
+        "HG11-03-001",
+        "HG11-03-002",
+        "HG11-03-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第九章只列题目，未附答案要点；按第3版 ch11‘尺度、领域、边界和地缘’现有锚点作参考映射；旧版政治地理学口径可能与新教材不同。 锚点有主权／领域／民族、国家领域构成、威斯特伐利亚体系。"
+    },
+    {
+      "ref_id": "PR-SA-111",
+      "source_chapter": 9,
+      "source_chapter_title": "第九章 政治地理学",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第九章 政治地理学第4题",
+      "question": "如何分析一个国家的实力？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 228,
+        "original_number": "第九章 政治地理学第4题"
+      },
+      "reference_ids": [
+        "HG11-02-005"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第九章只列题目，未附答案要点；按第3版 ch11‘尺度、领域、边界和地缘’现有锚点作参考映射；旧版政治地理学口径可能与新教材不同。 锚点有海权、陆权、空权、太空权、信息权等权力来源，但未给‘综合国力’分析框架。"
+    },
+    {
+      "ref_id": "PR-SA-112",
+      "source_chapter": 9,
+      "source_chapter_title": "第九章 政治地理学",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第九章 政治地理学第5题",
+      "question": "论述当代全球政治格局的形成过程，并阐述当代的全球政治格局对我国的影响。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 229,
+        "original_number": "第九章 政治地理学第5题"
+      },
+      "reference_ids": [
+        "HG11-03-013",
+        "HG11-03-015",
+        "HG11-03-016"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第九章只列题目，未附答案要点；按第3版 ch11‘尺度、领域、边界和地缘’现有锚点作参考映射；旧版政治地理学口径可能与新教材不同。 锚点有世界体系、康德拉季耶夫周期、冷战后世界秩序；无‘对我国影响’的答案。"
+    },
+    {
+      "ref_id": "PR-SA-113",
+      "source_chapter": 9,
+      "source_chapter_title": "第九章 政治地理学",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第九章 政治地理学第6题",
+      "question": "论述现代国际政治格局发展的趋势，以及中国在这个问题上的主张。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 230,
+        "original_number": "第九章 政治地理学第6题"
+      },
+      "reference_ids": [
+        "HG11-03-006",
+        "HG11-03-016"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第九章只列题目，未附答案要点；按第3版 ch11‘尺度、领域、边界和地缘’现有锚点作参考映射；旧版政治地理学口径可能与新教材不同。 锚点有全球化与国家、冷战后世界秩序；无中国主张的答案。"
+    },
+    {
+      "ref_id": "PR-SA-114",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第1题",
+      "question": "人口的过快增长给人类带来什么问题？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 232,
+        "original_number": "第十章 人文地理学所面临的问题第1题"
+      },
+      "reference_ids": [
+        "HC12-004",
+        "HC12-005",
+        "HC02-024"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-115",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第2题",
+      "question": "可持续发展是怎么样提出来的？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 232,
+        "original_number": "第十章 人文地理学所面临的问题第2题"
+      },
+      "reference_ids": [
+        "HC02-024",
+        "HG02-07-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-116",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第3题",
+      "question": "什么是可持续发展？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 233,
+        "original_number": "第十章 人文地理学所面临的问题第3题"
+      },
+      "reference_ids": [
+        "HC02-024",
+        "HG02-07-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点"
+    },
+    {
+      "ref_id": "PR-SA-117",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第4题",
+      "question": "世纪之交的政治格局有哪些表现？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 233,
+        "original_number": "第十章 人文地理学所面临的问题第4题"
+      },
+      "reference_ids": [
+        "HG11-03-015",
+        "HG11-03-016"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点；按第3版内容归章，无答案部分仅作参考。 按内容归 ch11；锚点有康德拉季耶夫周期、冷战后世界秩序，可作参考。"
+    },
+    {
+      "ref_id": "PR-SA-118",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第5题",
+      "question": "新的政治地理的有哪些特点？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 234,
+        "original_number": "第十章 人文地理学所面临的问题第5题"
+      },
+      "reference_ids": [
+        "HG11-01-007",
+        "HG11-01-008",
+        "HG11-02-012",
+        "HG11-02-013"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点；按第3版内容归章，无答案部分仅作参考。 按内容归 ch11；锚点有战后政治地理学转向、多尺度新政治地理学、尺度等，可作参考。"
+    },
+    {
+      "ref_id": "PR-SA-119",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第6题",
+      "question": "政治格局与人地关系有什么样的关系？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 234,
+        "original_number": "第十章 人文地理学所面临的问题第6题"
+      },
+      "reference_ids": [
+        "HG11-03-015",
+        "HG02-07-007"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点；按第3版内容归章，无答案部分仅作参考。 按内容归 ch11；锚点仅有世界政治格局与协调论等分散条目，无直接答案。"
+    },
+    {
+      "ref_id": "PR-SA-120",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第7题",
+      "question": "什么是文化景观？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 235,
+        "original_number": "第十章 人文地理学所面临的问题第7题"
+      },
+      "reference_ids": [
+        "HG02-01-002"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点；按第3版内容归章，无答案部分仅作参考。 按内容归 ch2；锚点HG02-01-002有文化景观定义。"
+    },
+    {
+      "ref_id": "PR-SA-121",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第8题",
+      "question": "简述当前文化景观研究进展。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 235,
+        "original_number": "第十章 人文地理学所面临的问题第8题"
+      },
+      "reference_ids": [
+        "HG02-09-001",
+        "HG02-09-002",
+        "HG02-09-003"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点；按第3版内容归章，无答案部分仅作参考。 按内容归 ch2；锚点只有文化景观意义、相继占据等，未系统给研究进展。"
+    },
+    {
+      "ref_id": "PR-SA-122",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第9题",
+      "question": "当前文化景观建设表现在哪些方面？",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 236,
+        "original_number": "第十章 人文地理学所面临的问题第9题"
+      },
+      "reference_ids": [
+        "HG02-09-001"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点；按第3版内容归章，无答案部分仅作参考。 按内容归 ch2；现有锚点未收文化景观建设内容，待新核心锚点映射。"
+    },
+    {
+      "ref_id": "PR-SA-123",
+      "source_chapter": 10,
+      "source_chapter_title": "第十章 人文地理学所面临的问题",
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_type": "问答题",
+      "original_number": "第十章 人文地理学所面临的问题第10题",
+      "question": "结合实例，分析某个地方的文化景观建设情况。",
+      "answer_points": [],
+      "answer_status": "not_provided",
+      "answer_notes": "",
+      "source": {
+        "file": "《人文地理学》练习题及答案【10页】(4).pdf",
+        "page": 5,
+        "line": 236,
+        "original_number": "第十章 人文地理学所面临的问题第10题"
+      },
+      "reference_ids": [
+        "HC02-017"
+      ],
+      "unmapped": false,
+      "difficulty": "exam",
+      "exam_mode_tags": [
+        "final",
+        "postgrad"
+      ],
+      "notes": "PDF 第十章只列题目，未附答案要点"
+    }
+  ]
+}

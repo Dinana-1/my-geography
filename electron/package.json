@@ -1,6 +1,6 @@
 {
   "name": "my-geography-desktop",
-  "version": "2.11.0",
+  "version": "2.12.0",
   "private": true,
   "description": "我的地理 — MY GEOGRAPHY 桌面版（Electron 便携版）",
   "main": "main.cjs",

@@ -2,27 +2,28 @@
   "id": "human-geography-v1",
   "title": "人文地理学（第三版）· 用户知识库",
   "shortTitle": "人文地理学",
-  "description": "用户制作的《人文地理学（第三版）》复习知识库：11 章 490 条知识锚点，配套出题原则与标准题组模板 v1。",
-  "version": "2026-12-26",
-  "source": "人文地理学_复习/AI版（用户制作）",
-  "entryCount": 490,
+  "description": "《人文地理学（第三版）》12章709条知识锚点；含206条HC核心、练习题新池118题、考研/期末双模式。",
+  "version": "2026-12-28",
+  "source": "周尚意《人文地理学》第3版；用户提供《重点整理》《名解汇总》《练习题及答案》《第3版课后题详解》（2026-12-28 并入）",
+  "entryCount": 709,
   "entriesByChapter": {
-    "1": 52,
-    "2": 55,
-    "3": 56,
-    "4": 79,
-    "5": 38,
-    "6": 19,
-    "7": 55,
-    "8": 17,
-    "9": 34,
-    "10": 27,
-    "11": 58
+    "1": 75,
+    "2": 82,
+    "3": 68,
+    "4": 109,
+    "5": 55,
+    "6": 28,
+    "7": 83,
+    "8": 26,
+    "9": 50,
+    "10": 21,
+    "11": 94,
+    "12": 18
   },
   "priorities": {
-    "must": 113,
-    "reading": 251,
-    "reference": 126
+    "must": 237,
+    "reading": 333,
+    "reference": 139
   },
   "keyChapters": [
     1,
@@ -37,7 +38,8 @@
     5,
     8,
     9,
-    10
+    10,
+    12
   ],
   "chapters": [
     {
@@ -45,11 +47,11 @@
       "title": "绪论",
       "key": true,
       "defaultWeight": 3,
-      "entryCount": 52,
+      "entryCount": 75,
       "priorities": {
-        "must": 27,
-        "reading": 8,
-        "reference": 17
+        "must": 36,
+        "reading": 18,
+        "reference": 21
       }
     },
     {
@@ -57,11 +59,11 @@
       "title": "研究主题和核心理论",
       "key": true,
       "defaultWeight": 3,
-      "entryCount": 55,
+      "entryCount": 82,
       "priorities": {
-        "must": 26,
-        "reference": 15,
-        "reading": 14
+        "must": 29,
+        "reading": 37,
+        "reference": 16
       }
     },
     {
@@ -69,10 +71,10 @@
       "title": "认识论和分析技术",
       "key": true,
       "defaultWeight": 3,
-      "entryCount": 56,
+      "entryCount": 68,
       "priorities": {
-        "reading": 21,
-        "must": 16,
+        "must": 26,
+        "reading": 23,
         "reference": 19
       }
     },
@@ -81,11 +83,11 @@
       "title": "人口和区域发展",
       "key": true,
       "defaultWeight": 3,
-      "entryCount": 79,
+      "entryCount": 109,
       "priorities": {
-        "reading": 28,
-        "must": 35,
-        "reference": 16
+        "must": 39,
+        "reading": 51,
+        "reference": 19
       }
     },
     {
@@ -93,8 +95,9 @@
       "title": "农业起源、发展和分布",
       "key": false,
       "defaultWeight": 1,
-      "entryCount": 38,
+      "entryCount": 55,
       "priorities": {
+        "must": 17,
         "reading": 31,
         "reference": 7
       }
@@ -104,10 +107,10 @@
       "title": "工业的出现与工业区位",
       "key": true,
       "defaultWeight": 3,
-      "entryCount": 19,
+      "entryCount": 28,
       "priorities": {
-        "must": 1,
-        "reading": 12,
+        "must": 7,
+        "reading": 15,
         "reference": 6
       }
     },
@@ -116,10 +119,10 @@
       "title": "聚落与城市发展",
       "key": true,
       "defaultWeight": 3,
-      "entryCount": 55,
+      "entryCount": 83,
       "priorities": {
-        "must": 8,
-        "reading": 41,
+        "must": 30,
+        "reading": 47,
         "reference": 6
       }
     },
@@ -128,9 +131,10 @@
       "title": "民间文化和流行文化",
       "key": false,
       "defaultWeight": 1,
-      "entryCount": 17,
+      "entryCount": 26,
       "priorities": {
-        "reading": 11,
+        "must": 8,
+        "reading": 12,
         "reference": 6
       }
     },
@@ -139,19 +143,22 @@
       "title": "语言的类型、分布和景观",
       "key": false,
       "defaultWeight": 1,
-      "entryCount": 34,
+      "entryCount": 50,
       "priorities": {
+        "must": 12,
+        "reading": 4,
         "reference": 34
       }
     },
     {
       "chapter": 10,
-      "title": "行政区域的基本概念（网络补充）",
+      "title": "宗教地理与宗教景观",
       "key": false,
       "defaultWeight": 1,
-      "entryCount": 27,
+      "entryCount": 21,
       "priorities": {
-        "reading": 27
+        "must": 19,
+        "reading": 2
       }
     },
     {
@@ -159,9 +166,22 @@
       "title": "尺度、领域、边界和地缘",
       "key": true,
       "defaultWeight": 3,
-      "entryCount": 58,
+      "entryCount": 94,
       "priorities": {
-        "reading": 58
+        "must": 9,
+        "reading": 85
+      }
+    },
+    {
+      "chapter": 12,
+      "title": "人文地理学关注的21世纪议题",
+      "key": false,
+      "defaultWeight": 1,
+      "entryCount": 18,
+      "priorities": {
+        "must": 5,
+        "reading": 8,
+        "reference": 5
       }
     }
   ],
@@ -186,9 +206,9 @@
       "essay": 40
     }
   },
-  "templateId": "human-geography-v1",
-  "principles": "出题原则_用户提供_v1.md",
-  "templateFile": "标准题组模板_v1.md",
+  "templateId": "human-geography-v2",
+  "principles": "出题原则_用户提供_v2.md",
+  "templateFile": "标准题组模板_v2.md",
   "scopeFile": "00_范围与进度.md",
   "priorityWeights": {
     "must": 9,
@@ -204,7 +224,8 @@
     "other": 1
   },
   "essayReferenceChapters": [
-    11
+    11,
+    12
   ],
   "essayThemes": [
     {
@@ -279,6 +300,28 @@
       ],
       "searchQuery": "site:gov.cn 共建一带一路 人类命运共同体 2025 政策",
       "focus": "运用教材中工业区位、城市体系与区域发展知识，结合第11章地缘政治、领域和边界视角，论述共建“一带一路”的空间影响与治理意义，并举例说明。"
+    },
+    {
+      "id": "culture-language-identity",
+      "title": "文化传播、语言景观与地方认同",
+      "chapters": [
+        2,
+        8,
+        9,
+        11
+      ],
+      "searchQuery": "site:gov.cn 文化传承发展 语言资源保护 2025 政策",
+      "focus": "运用文化扩散、文化景观、语言景观与尺度/地方理论，论述文化传播与语言景观变化对地方认同的影响，并结合实例说明。"
+    },
+    {
+      "id": "admin-scale-governance",
+      "title": "行政区划、尺度治理与区域协调发展",
+      "chapters": [
+        10,
+        11
+      ],
+      "searchQuery": "site:gov.cn 行政区划 区域协调发展 治理现代化 2025 政策",
+      "focus": "运用行政区域、尺度、领域与边界理论，分析行政区划调整与跨区域治理对区域协调发展的影响，并结合实例说明。"
     }
   ],
   "typeOrder": [
@@ -296,5 +339,77 @@
     "term": "名词解释",
     "concept": "概念陈述",
     "essay": "论述题"
-  }
+  },
+  "defaultExamMode": "final",
+  "examModes": [
+    {
+      "id": "final",
+      "label": "大学期末版",
+      "shortLabel": "期末",
+      "description": "按章节权重与必背重点组卷，题量自动配分，适合大学期末复习。",
+      "useChapterWeights": true,
+      "curatedMix": true,
+      "timeLimit": 120,
+      "typeCounts": {
+        "choice": 10,
+        "judgment": 5,
+        "fill": 5,
+        "term": 4,
+        "concept": 2,
+        "essay": 1
+      },
+      "scoreWeights": {
+        "choice": 1.5,
+        "judgment": 1.5,
+        "fill": 1.5,
+        "term": 5,
+        "concept": 5,
+        "essay": 40
+      },
+      "typeLabels": {}
+    },
+    {
+      "id": "postgrad",
+      "label": "考研版",
+      "shortLabel": "考研",
+      "description": "不设章节权重；12 章等权、按章轮转覆盖全部章节；重理论辨析、机制与跨章节综合；全部由 AI 新命题。",
+      "useChapterWeights": false,
+      "curatedMix": false,
+      "mustMinRatio": 0,
+      "priorityWeights": {
+        "must": 3,
+        "reading": 2,
+        "reference": 1
+      },
+      "timeLimit": 180,
+      "typeCounts": {
+        "choice": 0,
+        "judgment": 0,
+        "fill": 0,
+        "term": 5,
+        "concept": 7,
+        "essay": 2
+      },
+      "scoreWeights": {
+        "choice": 1.5,
+        "judgment": 1.5,
+        "fill": 1.5,
+        "term": 5,
+        "concept": 8,
+        "essay": 18
+      },
+      "typeLabels": {
+        "concept": "简答题"
+      },
+      "guidelineFile": "考研版出题规范.md",
+      "coverage": {
+        "mode": "all-chapters",
+        "requireAllChapters": true,
+        "minPerChapter": 1,
+        "countEssays": true,
+        "requireNonEssayAnchorCount": true
+      }
+    }
+  ],
+  "referenceQaFile": "reference_qa.json"
 }

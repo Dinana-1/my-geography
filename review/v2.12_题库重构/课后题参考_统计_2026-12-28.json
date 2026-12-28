@@ -1,0 +1,379 @@
+{
+  "generated_on": "2026-12-28",
+  "source_pdf_pages": 29,
+  "total_questions": 68,
+  "answered_questions": 62,
+  "answer_missing_count": 6,
+  "question_type_hint_counts": {
+    "term": 2,
+    "short": 16,
+    "essay": 9,
+    "analysis": 17,
+    "case": 24
+  },
+  "needs_web_research_count": 15,
+  "needs_verification_count": 12,
+  "quality_flag_count": 9,
+  "answer_key_points_total": 284,
+  "prompt_reference_items_total": 71,
+  "answer_missing_ids": [
+    "HGREF-01-04",
+    "HGREF-01-07",
+    "HGREF-03-01",
+    "HGREF-06-05",
+    "HGREF-09-02",
+    "HGREF-11-05"
+  ],
+  "needs_web_research_ids": [
+    "HGREF-01-06",
+    "HGREF-01-07",
+    "HGREF-02-06",
+    "HGREF-03-01",
+    "HGREF-04-01",
+    "HGREF-05-03",
+    "HGREF-06-05",
+    "HGREF-07-04",
+    "HGREF-11-02",
+    "HGREF-11-03",
+    "HGREF-11-04",
+    "HGREF-11-05",
+    "HGREF-12-01",
+    "HGREF-12-04",
+    "HGREF-12-05"
+  ],
+  "needs_verification_ids": [
+    "HGREF-04-01",
+    "HGREF-05-03",
+    "HGREF-05-04",
+    "HGREF-06-01",
+    "HGREF-07-04",
+    "HGREF-07-05",
+    "HGREF-11-02",
+    "HGREF-11-03",
+    "HGREF-11-10",
+    "HGREF-12-01",
+    "HGREF-12-04",
+    "HGREF-12-05"
+  ],
+  "quality_flag_ids": [
+    "HGREF-02-06",
+    "HGREF-03-03",
+    "HGREF-05-03",
+    "HGREF-06-04",
+    "HGREF-08-05",
+    "HGREF-09-01",
+    "HGREF-11-04",
+    "HGREF-11-06",
+    "HGREF-11-09"
+  ],
+  "per_chapter": [
+    {
+      "chapter": 1,
+      "chapter_title": "绪论",
+      "question_count": 7,
+      "answered_question_count": 5,
+      "answer_missing_count": 2,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 3,
+        "essay": 0,
+        "analysis": 1,
+        "case": 3
+      },
+      "question_chars": 175,
+      "answer_chars": 1726,
+      "answer_key_points_chars": 977,
+      "prompt_reference_items": 7,
+      "source_page_span": [
+        1,
+        2
+      ],
+      "missing_ids": [
+        "HGREF-01-04",
+        "HGREF-01-07"
+      ]
+    },
+    {
+      "chapter": 2,
+      "chapter_title": "研究主题和核心理论",
+      "question_count": 6,
+      "answered_question_count": 6,
+      "answer_missing_count": 0,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 2,
+        "essay": 0,
+        "analysis": 1,
+        "case": 3
+      },
+      "question_chars": 150,
+      "answer_chars": 2858,
+      "answer_key_points_chars": 1046,
+      "prompt_reference_items": 6,
+      "source_page_span": [
+        3,
+        4
+      ],
+      "missing_ids": []
+    },
+    {
+      "chapter": 3,
+      "chapter_title": "认识论和分析技术",
+      "question_count": 3,
+      "answered_question_count": 2,
+      "answer_missing_count": 1,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 1,
+        "essay": 0,
+        "analysis": 1,
+        "case": 1
+      },
+      "question_chars": 95,
+      "answer_chars": 1160,
+      "answer_key_points_chars": 424,
+      "prompt_reference_items": 5,
+      "source_page_span": [
+        5,
+        5
+      ],
+      "missing_ids": [
+        "HGREF-03-01"
+      ]
+    },
+    {
+      "chapter": 4,
+      "chapter_title": "人口和区域发展",
+      "question_count": 5,
+      "answered_question_count": 5,
+      "answer_missing_count": 0,
+      "question_type_hint_counts": {
+        "term": 1,
+        "short": 1,
+        "essay": 0,
+        "analysis": 1,
+        "case": 2
+      },
+      "question_chars": 129,
+      "answer_chars": 2668,
+      "answer_key_points_chars": 973,
+      "prompt_reference_items": 5,
+      "source_page_span": [
+        6,
+        7
+      ],
+      "missing_ids": []
+    },
+    {
+      "chapter": 5,
+      "chapter_title": "农业起源、发展和分布",
+      "question_count": 4,
+      "answered_question_count": 4,
+      "answer_missing_count": 0,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 0,
+        "essay": 1,
+        "analysis": 2,
+        "case": 1
+      },
+      "question_chars": 189,
+      "answer_chars": 2674,
+      "answer_key_points_chars": 883,
+      "prompt_reference_items": 5,
+      "source_page_span": [
+        8,
+        10
+      ],
+      "missing_ids": []
+    },
+    {
+      "chapter": 6,
+      "chapter_title": "工业的出现与工业区位",
+      "question_count": 5,
+      "answered_question_count": 4,
+      "answer_missing_count": 1,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 2,
+        "essay": 1,
+        "analysis": 1,
+        "case": 1
+      },
+      "question_chars": 96,
+      "answer_chars": 2256,
+      "answer_key_points_chars": 874,
+      "prompt_reference_items": 5,
+      "source_page_span": [
+        11,
+        13
+      ],
+      "missing_ids": [
+        "HGREF-06-05"
+      ]
+    },
+    {
+      "chapter": 7,
+      "chapter_title": "聚落与城市发展",
+      "question_count": 6,
+      "answered_question_count": 6,
+      "answer_missing_count": 0,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 1,
+        "essay": 3,
+        "analysis": 1,
+        "case": 1
+      },
+      "question_chars": 149,
+      "answer_chars": 4115,
+      "answer_key_points_chars": 1201,
+      "prompt_reference_items": 6,
+      "source_page_span": [
+        14,
+        16
+      ],
+      "missing_ids": []
+    },
+    {
+      "chapter": 8,
+      "chapter_title": "民间文化和流行文化",
+      "question_count": 6,
+      "answered_question_count": 6,
+      "answer_missing_count": 0,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 1,
+        "essay": 0,
+        "analysis": 0,
+        "case": 5
+      },
+      "question_chars": 165,
+      "answer_chars": 2736,
+      "answer_key_points_chars": 961,
+      "prompt_reference_items": 6,
+      "source_page_span": [
+        17,
+        19
+      ],
+      "missing_ids": []
+    },
+    {
+      "chapter": 9,
+      "chapter_title": "语言的类型、分布和景观",
+      "question_count": 5,
+      "answered_question_count": 4,
+      "answer_missing_count": 1,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 2,
+        "essay": 0,
+        "analysis": 1,
+        "case": 2
+      },
+      "question_chars": 126,
+      "answer_chars": 2423,
+      "answer_key_points_chars": 701,
+      "prompt_reference_items": 5,
+      "source_page_span": [
+        20,
+        21
+      ],
+      "missing_ids": [
+        "HGREF-09-02"
+      ]
+    },
+    {
+      "chapter": 10,
+      "chapter_title": "宗教地理与宗教景观",
+      "question_count": 5,
+      "answered_question_count": 5,
+      "answer_missing_count": 0,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 3,
+        "essay": 0,
+        "analysis": 1,
+        "case": 1
+      },
+      "question_chars": 118,
+      "answer_chars": 1846,
+      "answer_key_points_chars": 767,
+      "prompt_reference_items": 5,
+      "source_page_span": [
+        22,
+        23
+      ],
+      "missing_ids": []
+    },
+    {
+      "chapter": 11,
+      "chapter_title": "尺度、领域、边界和地缘",
+      "question_count": 10,
+      "answered_question_count": 9,
+      "answer_missing_count": 1,
+      "question_type_hint_counts": {
+        "term": 0,
+        "short": 0,
+        "essay": 2,
+        "analysis": 4,
+        "case": 4
+      },
+      "question_chars": 435,
+      "answer_chars": 5213,
+      "answer_key_points_chars": 1899,
+      "prompt_reference_items": 10,
+      "source_page_span": [
+        24,
+        27
+      ],
+      "missing_ids": [
+        "HGREF-11-05"
+      ]
+    },
+    {
+      "chapter": 12,
+      "chapter_title": "人文地理学关注的21世纪议题",
+      "question_count": 6,
+      "answered_question_count": 6,
+      "answer_missing_count": 0,
+      "question_type_hint_counts": {
+        "term": 1,
+        "short": 0,
+        "essay": 2,
+        "analysis": 3,
+        "case": 0
+      },
+      "question_chars": 147,
+      "answer_chars": 2659,
+      "answer_key_points_chars": 1103,
+      "prompt_reference_items": 6,
+      "source_page_span": [
+        28,
+        29
+      ],
+      "missing_ids": []
+    }
+  ],
+  "character_counts": {
+    "source_extracted_text_chars": 35719,
+    "reference_qa_question_chars": 1974,
+    "reference_qa_answer_chars": 32334,
+    "reference_qa_answer_key_points_chars": 11809,
+    "reference_qa_json_chars": 89115,
+    "reference_qa_json_bytes": 184576,
+    "reference_qa_json_cjk_chars": 42615,
+    "prompt_reference_by_chapter_md_chars": 6299,
+    "prompt_reference_by_chapter_md_cjk_chars": 3791,
+    "prompt_reference_by_chapter_md_under_18000": true,
+    "summary_md_chars": 5073,
+    "summary_md_cjk_chars": 2019,
+    "stats_json_chars": 8771
+  },
+  "notes": {
+    "per_chapter_counts_order": "chapter 1..12; types order term/short/essay/analysis/case",
+    "prompt_length_rule": "总长度（含标点/Markdown）<= 18000 字符；本文件同时给出中文字符数。",
+    "answer_missing": "原资料作“答：略”；answer 置空、answer_key_points 置空，未补写。",
+    "char_counts_definition": "字符数按 Python len(str) 计（含标点、空白与 Markdown 标记）；CJK 仅统计 U+4E00–U+9FFF。"
+  }
+}
